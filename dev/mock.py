@@ -40,7 +40,7 @@ MOCK = r"""<script>
       return j({content:b64(JSON.stringify(data)),sha:'s'});
     }
     if(url.includes('my-data/contents/mail/')) return j({message:'Not Found'},404);
-    for(const f of ['gcal','history','apt','prices']) if(url.includes(`/contents/${f}.json`)) return file(`mock-${f}.json`);
+    for(const f of ['gcal','history','apt','prices','movers']) if(url.includes(`/contents/${f}.json`)) return file(`mock-${f}.json`);
     if(url.includes('news-feed/contents/')) return file(url.split('/contents/')[1].split('?')[0]);
     if(url.includes('/dispatches')) return new Response(null,{status:204});
     return j({permissions:{push:true}});
@@ -74,4 +74,15 @@ deals = [{"apt": f"테스트 {random.choice([1, 2])}단지", "date": (today - da
           "price": random.randint(118, 135) * 10_000_000, "floor": random.randint(2, 25), "dong": "", "kind": "중개거래", "canceled": i == 3, "firstSeen": "init"} for i in range(20)]
 dump("mock-apt.json", {"updatedAt": datetime.datetime.utcnow().isoformat() + "Z", "targets": [{"name": "테스트단지", "found": True, "minArea": 80, "maxArea": 90,
      "avg1m": {"avg": 1265000000, "n": 3, "since": (today - datetime.timedelta(days=30)).isoformat()}, "avg1mByArea": {}, "deals": deals}]})
+dump("mock-movers.json", {"updatedAt": datetime.datetime.utcnow().isoformat() + "Z", "priceAt": datetime.datetime.utcnow().isoformat() + "Z", "threshold": 1,
+     "market": {"코스피": 0.97, "코스닥": 0.7, "나스닥": 1.45, "S&P500": 0.65},
+     "items": [{"key": "kr:000001", "type": "kr", "symbol": "000001", "name": "테스트전자", "changePct": 3.21,
+                "summary": "테스트전자가 +3.21% 상승했습니다. 같은 기준 코스피 +0.97%, 코스닥 +0.70%로, 시장 흐름보다 종목 자체의 움직임이 큽니다. 관련 기사에서는 '테스트전자, 대규모 수주 공시' 등이 거론됐습니다. 최근 증권사 리포트(가나증권, 11/28) '실적 개선 본격화' — 목표주가 상향.",
+                "news": [{"title": "테스트전자, 대규모 수주 공시에 강세", "office": "가짜일보", "url": "https://example.com/1", "time": ""}, {"title": "외국인, 테스트전자 3거래일 연속 순매수", "office": "목업경제", "url": "https://example.com/2", "time": ""}],
+                "reports": [{"title": "실적 개선 본격화", "broker": "가나증권", "date": "2026-11-28", "url": "https://example.com/r"}]},
+               {"key": "coin:BTC", "type": "coin", "symbol": "BTC", "name": "비트코인", "changePct": -2.4,
+                "summary": "비트코인이 -2.40% 하락했습니다. 관련 기사에서는 '비트코인 ETF 순유출 이어져' 등이 거론됐습니다.",
+                "news": [{"title": "비트코인 ETF 순유출 이어져…8주 연속 약세", "office": "코인뉴스", "url": "https://example.com/3", "time": ""}], "reports": []},
+               {"key": "us:TEST", "type": "us", "symbol": "TEST", "name": "TEST", "changePct": 1.12, "summary": "TEST가 +1.12% 상승했습니다. 최근 3일 안에 이 종목을 직접 다룬 기사를 찾지 못했습니다.", "news": [], "reports": []},
+               {"key": "gold:gold", "type": "gold", "symbol": "gold", "name": "국내 금", "changePct": -1.05, "summary": "국내 금이 -1.05% 하락했습니다.", "news": [], "reports": []}]})
 print(f"목업 준비 완료: python3 -m http.server 8765 -d {os.path.relpath(OUT, os.getcwd())}")

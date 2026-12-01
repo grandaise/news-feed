@@ -139,18 +139,20 @@ const EMPTY = () => ({ events: [], todos: [], holdings: [] });
 async function loadPrivate() {
   if (!cfg.token || !cfg.dataRepo) { state.priv = null; return; }
   try {
-    const [d, p, g, hi, ap] = await Promise.all([
+    const [d, p, g, hi, ap, mv] = await Promise.all([
       ghFile(cfg.dataRepo, "data.json"),
       ghFile(cfg.dataRepo, "prices.json").catch(() => null),
       ghFile(cfg.dataRepo, "gcal.json").catch(() => null),
       ghFile(cfg.dataRepo, "history.json").catch(() => null),
       ghFile(cfg.dataRepo, "apt.json").catch(() => null),
+      ghFile(cfg.dataRepo, "movers.json").catch(() => null),
     ]);
     state.priv = { ...EMPTY(), ...d.json };
     if (p) state.prices = p.json;
     state.gcal = g ? g.json : null;
     state.history = hi ? hi.json : null;
     state.apt = ap ? ap.json : null;
+    state.movers = mv ? mv.json : null;
     state.privError = null;
   } catch (e) {
     state.priv = null;
@@ -499,10 +501,45 @@ function renderHome() {
 
   renderHomeMail();
   renderHomeApt();
+  renderHomeMovers();
   renderGuide();
   $("#homeNews").innerHTML = `<div class="card-head"><h3>오늘의 뉴스</h3><a class="more" data-go="news">전체 →</a></div>
     ${newsToday.length ? `<ul class="list">${newsToday.slice(0, 6).map((it) => newsLi(it, true)).join("")}</ul>` : '<div class="empty">오늘 올라온 기사가 없습니다.</div>'}`;
 }
+
+// ---------- 금일 자산 변동 가이드 (my-data/movers.json: 보유 종목 중 ±1% 이상 종목의 뉴스·리포트) ----------
+let moversMore = false;
+const pct2 = (n) => (n == null || isNaN(n) ? "-" : `${n > 0 ? "+" : ""}${(+n).toFixed(2)}%`);
+function renderHomeMovers() {
+  const el = $("#homeMovers");
+  if (!el) return;
+  el.hidden = !state.priv;
+  if (el.hidden) return;
+  const m = state.movers;
+  const at = m?.priceAt || m?.updatedAt;
+  const head = `<div class="card-head"><h3>금일 자산 변동 가이드</h3><span class="muted sm">${at ? `${dayLabel(kstDay(at))} ${timeFmt.format(new Date(at))} 시세 · ` : ""}±${m?.threshold ?? 1}% 이상</span></div>`;
+  const note = `<p class="gd-note">보유 종목의 등락과 관련 기사·증권사 리포트를 규칙에 따라 자동으로 정리한 참고 자료입니다. 등락 원인을 단정하지 않으며 투자 권유가 아닙니다.</p>`;
+  if (!m) { el.innerHTML = head + `<div class="empty" style="padding:16px 0">시세를 모을 때 함께 만들어집니다.</div>` + note; return; }
+  const mk = Object.entries(m.market || {});
+  const mkt = mk.length ? `<div class="mv-mkt">${mk.map(([k, v]) => `<span>${esc(k)} <b class="${sign(v)}">${pct2(v)}</b></span>`).join("")}</div>` : "";
+  const items = m.items || [];
+  if (!items.length) { el.innerHTML = head + mkt + `<div class="empty" style="padding:16px 0">보유 종목 중 ±${m.threshold ?? 1}% 이상 움직인 종목이 없습니다.</div>` + note; return; }
+  const TYPE = { kr: "국내", us: "해외", coin: "코인", gold: "금" };
+  const shown = moversMore ? items : items.slice(0, 3);
+  el.innerHTML = head + mkt + shown.map((it) => `
+    <div class="mv-item">
+      <div class="mv-top"><b>${esc(it.name)}</b><span class="mv-type">${TYPE[it.type] || ""}</span><span class="mv-chg ${sign(it.changePct)}">${pct2(it.changePct)}</span></div>
+      <p class="mv-sum">${esc(it.summary || "")}</p>
+      ${it.reports?.length ? `<div class="gd-news">${it.reports.map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener"><span class="mv-tag">리포트</span>${esc(r.title)}<span class="muted"> · ${esc(r.broker)} ${esc((r.date || "").slice(5).replace("-", "/"))}</span></a>`).join("")}</div>` : ""}
+      ${it.news?.length ? `<div class="gd-news">${it.news.slice(0, 3).map((n) => `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}<span class="muted"> · ${esc(n.office)}</span></a>`).join("")}</div>` : ""}
+    </div>`).join("") +
+    (items.length > 3 ? `<button class="sm mv-more" data-mv-more>${moversMore ? "접기" : `${items.length - 3}종목 더 보기`}</button>` : "") + note;
+}
+$("#homeMovers")?.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-mv-more]")) return;
+  moversMore = !moversMore;
+  renderHomeMovers();
+});
 
 // ---------- 금일 투자 가이드 (규칙 기반 계산, data/guide.json) ----------
 function renderGuide() {
