@@ -556,6 +556,11 @@ a.tab { text-decoration: none; color: var(--text); border-radius: 980px; display
 .hist-legend i { display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--accent); vertical-align: middle; margin-right: 5px; }
 .hist-legend i.lg-c { border-top: 2px dashed var(--faint); }
 #invHistory { margin-bottom: 16px; }
+#invMovers { margin-bottom: 16px; }
+/* 투자 탭: 종목을 칸으로 나눠 요약형으로 (PC 2~3칸, 모바일 1칸) */
+.mv-grid { display: grid; gap: 0 24px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.mv-grid .mv-item { min-width: 0; }
+.mv-grid .mv-sum { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* ===== 아파트 실거래가 ===== */
 #aptBox { margin-bottom: 16px; }

@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="app.css?v=202612011312">
+<link rel="stylesheet" href="app.css?v=202612011317">
 </head>
 <body>
 <header>
@@ -136,6 +136,7 @@
   <section id="view-invest" class="view">
     <div class="metrics" id="invMetrics"></div>
     <div class="card" id="invHistory"></div>
+    <div class="card" id="invMovers"></div>
     <div class="card">
       <div class="card-head">
         <h3>투자 목록</h3>
@@ -263,7 +264,7 @@
 </dialog>
 
 <div id="toast"></div>
-<script type="module" src="app.js?v=202612011312"></script>
+<script type="module" src="app.js?v=202612011317"></script>
 <script>
 (()=>{const b=document.getElementById("sysBtn"),m=document.getElementById("sysMenu");if(!b||!m)return;
 const set=o=>{m.hidden=!o;b.setAttribute("aria-expanded",String(o));if(o)(m.querySelector("[aria-current]")||m.querySelector("a")).focus()};
