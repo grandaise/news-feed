@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>Portfolio · gran</title>
+<meta name="description" content="웹·GUI 디자이너 gran의 커머스 UI/UX, 프로모션, 사이트 구축 작업물">
+<meta name="apple-mobile-web-app-title" content="Portfolio">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@font-face{font-family:"S-CoreDream-6Bold";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-6Bold.woff") format("woff");font-weight:normal;font-style:normal;font-display:swap}
+/* Layout: shares the WBS / My Dashboard app frame (frosted header, logo = app switcher, #f5f5f7 ground),
+   body is an editorial portfolio: oversized tight headline, asymmetric work grid, career timeline, contact. */
+:root{
+  --bg:#f5f5f7; --card:#ffffff; --card-2:#fbfbfd; --fill:rgba(118,118,128,.12); --fill-2:rgba(118,118,128,.07);
+  --text:#1d1d1f; --muted:#6e6e73; --faint:#86868b; --line:rgba(0,0,0,.08);
+  --accent:#0071e3; --accent-soft:rgba(0,113,227,.1);
+  --ink:#2b2a33; --brand:#1d1d1f; --on-brand:#ffffff;
+  --t1:#d9dde6; --t2:#e6e0d6; --t3:#dfe6df; --t4:#e4dbe6;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 28px rgba(0,0,0,.05);
+  --radius:22px;
+  --display:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#000000; --card:#1c1c1e; --card-2:#2c2c2e; --fill:rgba(118,118,128,.24); --fill-2:rgba(118,118,128,.14);
+  --text:#f5f5f7; --muted:#a1a1a6; --faint:#8e8e93; --line:rgba(255,255,255,.1);
+  --accent:#2997ff; --accent-soft:rgba(41,151,255,.16);
+  --ink:#e8e6f0; --brand:#f5f5f7; --on-brand:#000000;
+  --t1:#23262e; --t2:#2b2823; --t3:#232a24; --t4:#2a232c;
+  --shadow:none; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#000000; --card:#1c1c1e; --card-2:#2c2c2e; --fill:rgba(118,118,128,.24); --fill-2:rgba(118,118,128,.14);
+  --text:#f5f5f7; --muted:#a1a1a6; --faint:#8e8e93; --line:rgba(255,255,255,.1);
+  --accent:#2997ff; --accent-soft:rgba(41,151,255,.16);
+  --ink:#e8e6f0; --brand:#f5f5f7; --on-brand:#000000;
+  --t1:#23262e; --t2:#2b2823; --t3:#232a24; --t4:#2a232c;
+  --shadow:none; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{background:var(--bg);color:var(--text);font:400 15px/1.6 var(--font);letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1280px;margin:0 auto}
+@media (min-width:900px){.wrap{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}}
+:focus-visible{outline:none;box-shadow:0 0 0 4px var(--accent-soft),0 0 0 1px var(--accent);border-radius:10px}
+
+/* ---------- shared app header ---------- */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.sys{position:relative;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;margin:0;font-size:19px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap}
+.brand svg{width:30px;height:30px;flex:none;color:var(--accent)}
+.brand span{font-family:"S-CoreDream-6Bold",var(--font);font-weight:normal;letter-spacing:-0.01em;line-height:1}
+.sys-btn{display:inline-flex;align-items:center;gap:10px;border:0;background:none;padding:4px 8px 4px 4px;margin:-4px 0 -4px -4px;border-radius:12px;color:var(--text);font:inherit;cursor:pointer;max-width:100%}
+.sys-btn:hover{background:var(--fill-2)}
+.sys-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;box-shadow:none}
+.sys-btn .sys-chev{width:14px;height:14px;flex:none;color:var(--faint);transition:transform .18s}
+.sys-btn[aria-expanded="true"] .sys-chev{transform:rotate(180deg)}
+.sys-menu{position:absolute;left:0;top:calc(100% + 8px);z-index:50;min-width:250px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.06);padding:6px;display:flex;flex-direction:column;gap:2px}
+.sys-menu[hidden]{display:none}
+.sys-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;color:var(--text);text-decoration:none}
+.sys-item:hover,.sys-item:focus-visible{background:var(--fill-2);outline:none;text-decoration:none;box-shadow:none}
+.sys-menu .sys-item svg{width:28px;height:28px;flex:none;color:var(--accent)}
+.sys-item b{display:block;font-family:"S-CoreDream-6Bold",var(--font);font-weight:normal;font-size:15px;line-height:1.2}
+.sys-menu .sys-item small{display:block;color:var(--faint);font-size:12px;margin-top:2px;font-family:var(--font)}
+.sys-item .sys-now{margin-left:auto;color:var(--accent);font-size:15px;font-weight:700}
+.sys-item[aria-current="page"]{background:var(--accent-soft)}
+nav.sect{display:flex;gap:2px;padding:3px;border-radius:980px;background:var(--fill-2)}
+nav.sect a{padding:6px 16px;font-size:14px;font-weight:500;color:var(--muted);border-radius:980px;white-space:nowrap}
+nav.sect a:hover{color:var(--text);text-decoration:none}
+nav.sect a.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media (max-width:760px){nav.sect{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(48px,9vw,120px) clamp(40px,6vw,72px)}
+.eyebrow{font:600 12.5px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;align-items:center}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#34c759;box-shadow:0 0 0 4px rgba(52,199,89,.18)}
+.hero h1{font:600 clamp(44px,8.6vw,124px)/.95 var(--display);letter-spacing:-0.045em;margin:22px 0 0;color:var(--ink);text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--faint)}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-top:clamp(28px,4vw,48px);align-items:end}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);line-height:1.6;color:var(--muted);margin:0;max-width:34em;text-wrap:pretty}
+.hero p.lead strong{color:var(--text);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.facts div{padding:14px 0 0}
+.facts b{display:block;font:600 clamp(28px,3vw,40px)/1 var(--display);letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.facts span{font-size:12.5px;color:var(--faint)}
+@media (max-width:760px){.hero-row{grid-template-columns:1fr}}
+
+/* ---------- sections ---------- */
+section.block{padding-block:clamp(40px,6vw,80px)}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sh h2{font:600 clamp(28px,3.4vw,44px)/1.05 var(--display);letter-spacing:-0.035em;margin:0}
+.sh p{margin:6px 0 0;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:0;background:var(--fill-2);border-radius:980px;padding:7px 14px;font-size:13.5px;font-weight:500;color:var(--muted);cursor:pointer}
+.chip:hover{color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+
+/* work grid */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.work{grid-column:span 4;border:0;padding:0;text-align:left;background:none;cursor:pointer;display:flex;flex-direction:column;gap:12px;min-width:0}
+.work.lg{grid-column:span 8} .work.md{grid-column:span 6}
+.thumb{position:relative;aspect-ratio:4/3;max-width:100%;border-radius:var(--radius);overflow:hidden;background:var(--tc,var(--t1));box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.work.lg .thumb{aspect-ratio:16/10} .work.md .thumb{aspect-ratio:16/11}
+.work:hover .thumb{transform:translateY(-4px)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,2vw,24px)}
+.ph .mono{font:600 clamp(48px,7vw,104px)/.9 var(--display);letter-spacing:-0.05em;color:color-mix(in srgb,var(--text) 14%,transparent)}
+.ph .tag{align-self:flex-start;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:980px;background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--muted);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ph .frame{position:absolute;right:clamp(16px,2vw,24px);bottom:clamp(16px,2vw,24px);width:42%;aspect-ratio:16/10;border-radius:10px;background:color-mix(in srgb,var(--card) 80%,transparent);box-shadow:0 8px 30px rgba(0,0,0,.08);display:grid;grid-template-rows:12px 1fr;overflow:hidden}
+.ph .frame::before{content:"";background:color-mix(in srgb,var(--text) 8%,transparent)}
+.ph .frame::after{content:"";margin:10%;border-radius:6px;background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--text) 10%,transparent) 0 6px,transparent 6px 14px)}
+.meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.meta h3{margin:0;font-size:16.5px;font-weight:600;letter-spacing:-0.02em;color:var(--text)}
+.meta p{margin:2px 0 0;font-size:13px;color:var(--faint)}
+.meta time{font:500 13px var(--display);color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:900px){.work,.work.md{grid-column:span 6}.work.lg{grid-column:span 12}}
+@media (max-width:560px){.work,.work.md,.work.lg{grid-column:span 12}}
+
+/* archive strip */
+.archive{margin-top:48px}
+.archive h4{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 12px;display:flex;justify-content:space-between}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,22%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.strip > div{scroll-snap-align:start;aspect-ratio:1;border-radius:16px;background:var(--fill-2);border:1px dashed color-mix(in srgb,var(--text) 18%,transparent);display:flex;align-items:flex-end;padding:12px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+
+/* expertise */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(20px,2.4vw,32px)}
+.card h3{margin:0 0 18px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.skill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.skill:first-of-type{border-top:0;padding-top:0}
+.skill b{font-weight:600;font-size:15px}
+.skill span{font:500 13px var(--display);color:var(--faint);font-variant-numeric:tabular-nums}
+.skill i{grid-column:1/-1;height:4px;border-radius:980px;background:var(--fill);overflow:hidden;position:relative}
+.skill i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--text);border-radius:inherit}
+.areas{display:grid;gap:14px}
+.area{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
+.area svg{width:40px;height:40px;padding:9px;border-radius:12px;background:var(--fill-2);color:var(--text)}
+.area b{display:block;font-size:15px;font-weight:600}
+.area p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+
+/* career */
+.tl{display:grid;gap:0;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.job{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:22px clamp(20px,2.4vw,32px);border-top:1px solid var(--line);align-items:baseline}
+.job:first-child{border-top:0}
+.job time{font:500 14px var(--display);color:var(--faint);font-variant-numeric:tabular-nums}
+.job h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-0.02em}
+.job h3 small{display:block;font-size:12.5px;color:var(--faint);font-weight:500;margin-top:2px}
+.job ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;color:var(--muted);font-size:14px}
+.job ul li::before{content:"·";margin-right:8px;color:var(--faint)}
+.job.now time{color:var(--accent);font-weight:600}
+@media (max-width:760px){.job{grid-template-columns:1fr;gap:6px}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+.cta{background:var(--brand);color:var(--on-brand);border-radius:var(--radius);padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:260px}
+.cta h2{font:600 clamp(30px,4vw,52px)/1.02 var(--display);letter-spacing:-0.04em;margin:0;text-wrap:balance}
+.cta p{margin:0;opacity:.7}
+.rows{display:grid}
+.rowc{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.rowc:first-child{border-top:0;padding-top:0}
+.rowc span{font-size:12.5px;color:var(--faint)}
+.rowc b{font-weight:500;font-size:15px;word-break:break-all}
+.todo{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:980px;background:rgba(255,149,0,.16);color:#c77700;margin-left:6px;vertical-align:middle}
+.btn{border:0;background:var(--fill-2);border-radius:980px;padding:8px 16px;cursor:pointer;font-weight:500;white-space:nowrap}
+.btn:hover{background:var(--fill)}
+footer{padding-block:32px 56px;color:var(--faint);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* detail sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:20}
+.sheet{position:fixed;z-index:21;left:50%;top:max(24px,env(safe-area-inset-top,0px));bottom:max(24px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(880px,calc(100% - 24px));background:var(--card);border-radius:24px;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.sheet .thumb{border-radius:0;box-shadow:none;aspect-ratio:16/9}
+.sheet .body{padding:clamp(20px,3vw,36px);display:grid;gap:18px}
+.sheet h2{margin:0;font:600 clamp(24px,3vw,34px)/1.1 var(--display);letter-spacing:-0.03em}
+.sheet dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:0}
+.sheet dt{font-size:12px;color:var(--faint)} .sheet dd{margin:2px 0 0;font-weight:500}
+.sheet .x{position:absolute;top:14px;right:14px;z-index:2;background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.note{padding:14px 16px;border-radius:14px;background:var(--fill-2);color:var(--muted);font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:color-mix(in srgb,var(--text) 88%,transparent);color:var(--bg);padding:10px 18px;border-radius:980px;font-size:13.5px;font-weight:500;z-index:30;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+  .hero-row{animation:rise .8s .12s cubic-bezier(.2,.8,.2,1) both}
+  .sheet{animation:pop .25s cubic-bezier(.2,.8,.2,1)}
+  @keyframes rise{from{transform:translateY(14px)}}
+  @keyframes pop{from{opacity:0;transform:translate(-50%,12px)}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="sys">
+      <h1 class="brand"><button type="button" class="sys-btn" id="sysBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="sysMenu" title="시스템 바꾸기"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><rect x="7" y="7" width="8" height="18" rx="2.5" fill="#fff"/><rect x="17" y="7" width="8" height="8" rx="2.5" fill="#fff" fill-opacity=".8"/><rect x="17" y="17" width="8" height="8" rx="2.5" fill="#fff" fill-opacity=".55"/></svg><span>Portfolio</span><svg class="sys-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h1>
+      <div class="sys-menu" id="sysMenu" role="menu" hidden><a class="sys-item" role="menuitem" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><rect x="7.5" y="17" width="4.2" height="7.5" rx="2.1" fill="#fff" fill-opacity=".55"/><rect x="13.9" y="12.5" width="4.2" height="12" rx="2.1" fill="#fff" fill-opacity=".8"/><rect x="20.3" y="7.5" width="4.2" height="17" rx="2.1" fill="#fff"/></svg><span><b>My Dashboard</b><small>뉴스 · 메일 · 일정 · 투자 · 부동산</small></span></a><a class="sys-item" role="menuitem" href="../wbs/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><rect x="7" y="8" width="12" height="4" rx="2" fill="#fff"/><rect x="11" y="14" width="13" height="4" rx="2" fill="#fff" fill-opacity=".8"/><rect x="15" y="20" width="10" height="4" rx="2" fill="#fff" fill-opacity=".6"/></svg><span><b>WBS</b><small>프로젝트 · 업무 일정 관리</small></span></a><a class="sys-item" role="menuitem" href="./" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><rect x="7" y="7" width="8" height="18" rx="2.5" fill="#fff"/><rect x="17" y="7" width="8" height="8" rx="2.5" fill="#fff" fill-opacity=".8"/><rect x="17" y="17" width="8" height="8" rx="2.5" fill="#fff" fill-opacity=".55"/></svg><span><b>Portfolio</b><small>디자인 작업물 · 경력</small></span><span class="sys-now" aria-hidden="true">✓</span></a></div>
+    </div>
+    <nav class="sect" aria-label="섹션">
+      <a href="#work">Work</a><a href="#expertise">Expertise</a><a href="#career">Career</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="btn" id="copyMail" type="button">연락하기</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap" aria-labelledby="h1">
+    <div class="eyebrow"><i></i>Web · GUI Designer — Since 2001</div>
+    <h1 id="h1">Commerce UI,<br>designed to <em>sell.</em></h1>
+    <div class="hero-row">
+      <p class="lead">쇼핑몰과 브랜드 사이트의 <strong>UI/UX 개선, 기획, 프로모션 디자인</strong>을 해왔습니다. 현대리바트·신세계 까사미아·제주항공에서 리빙과 커머스 브랜드의 온라인 채널을 직접 운영하고 새로 만들었습니다.</p>
+      <div class="facts">
+        <div><b id="yrs">25</b><span>년 경력</span></div>
+        <div><b>6</b><span>회사 · 에이전시</span></div>
+        <div><b>10+</b><span>사이트 신규 구축</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="work" aria-labelledby="workH">
+    <div class="sh">
+      <div><h2 id="workH">Selected Work</h2><p>카드를 누르면 프로젝트 정보가 열립니다.</p></div>
+      <div class="chips" role="group" aria-label="분류">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-f="ui" aria-pressed="false">UI/UX</button>
+        <button class="chip" type="button" data-f="promo" aria-pressed="false">프로모션</button>
+        <button class="chip" type="button" data-f="site" aria-pressed="false">사이트 구축</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="archive">
+      <h4><span>Archive · 이전 사이트에서 옮겨올 작업 12점</span><span>이미지 업로드 대기</span></h4>
+      <div class="strip" id="strip"></div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="expertise" aria-labelledby="expH">
+    <div class="sh"><div><h2 id="expH">Expertise</h2><p>기획부터 촬영 기획, 퍼블리싱 협업까지 한 흐름으로 다룹니다.</p></div></div>
+    <div class="split">
+      <div class="card">
+        <h3>하는 일</h3>
+        <div class="areas">
+          <div class="area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg><div><b>사이트 기획 · UI/UX 개선</b><p>쇼핑몰과 브랜드 홈페이지의 구조, 화면 흐름, 상세 UI를 설계하고 개선합니다.</p></div></div>
+          <div class="area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><div><b>모바일 기획</b><p>모바일 웹과 앱 화면을 기획합니다. 제주항공 아이폰 앱 프로젝트 PM을 맡았습니다.</p></div></div>
+          <div class="area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 18V9l8-5 8 5v9"/><path d="M9 18v-5h6v5"/></svg><div><b>프로모션 · 마케팅</b><p>시즌 기획전과 이벤트 페이지, 온·오프라인 마케팅 소재를 만듭니다.</p></div></div>
+          <div class="area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg><div><b>촬영 기획</b><p>상품 촬영 콘셉트와 컷 구성을 기획해 디자인 소재로 연결합니다.</p></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>도구 · 역량</h3>
+        <div class="skill" style="--v:100%"><b>Site Planning</b><span>100</span><i></i></div>
+        <div class="skill" style="--v:95%"><b>Photoshop</b><span>95</span><i></i></div>
+        <div class="skill" style="--v:85%"><b>Illustrator</b><span>85</span><i></i></div>
+        <div class="skill" style="--v:85%"><b>Mobile Planning</b><span>85</span><i></i></div>
+        <div class="skill" style="--v:80%"><b>Shooting Plan</b><span>80</span><i></i></div>
+        <div class="skill" style="--v:70%"><b>Marketing</b><span>70</span><i></i></div>
+        <div class="skill" style="--v:40%"><b>HTML &amp; CSS</b><span>40</span><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="career" aria-labelledby="carH">
+    <div class="sh"><div><h2 id="carH">Career</h2><p>최근 순서입니다.</p></div>
+      <a class="btn" href="https://823cf701-cdaa-406e-acef-837bd8da4369.filesusr.com/ugd/035244_ace33adbb73b47c1a9ef867878d9c13b.pdf" target="_blank" rel="noopener">이력서 PDF 보기 ↗</a></div>
+    <div class="tl">
+      <article class="job now"><time>2010 — 현재</time><h3>현대리바트<small>현대백화점그룹</small></h3><ul><li>현대리바트 쇼핑몰 운영</li><li>쇼핑몰 · 홈페이지 UI/UX 관리</li><li>Williams Sonoma 사이트 런칭</li></ul></article>
+      <article class="job"><time>2010</time><h3>제주항공<small>애경그룹</small></h3><ul><li>제주항공 쇼핑몰 운영</li><li>온·오프라인 마케팅 관리</li><li>제주항공 아이폰 모바일 앱 프로젝트 PM</li></ul></article>
+      <article class="job"><time>2007 — 2010</time><h3>까사미아<small>신세계</small></h3><ul><li>까사미아 쇼핑몰 · 홈페이지 디자인 총괄</li><li>서브브랜드 우피아 사이트 신규 제작</li><li>서브브랜드 살림 사이트 신규 제작</li></ul></article>
+      <article class="job"><time>2006 — 2007</time><h3>유온커뮤니케이션<small>디지털 에이전시</small></h3><ul><li>KT 와이브로 프로모션 사이트 디자인</li><li>KBS DMB 솔루션 스킨 디자인</li></ul></article>
+      <article class="job"><time>2004 — 2005</time><h3>나눔정보통신<small>경인일보</small></h3><ul><li>여주시청 사이트 디자인</li><li>파주시의회 사이트 디자인</li><li>안양시청 영문 사이트 디자인</li></ul></article>
+      <article class="job"><time>2001 — 2004</time><h3>엠게임 바드</h3><ul><li>프린트용 프로그램 디자인</li><li>프린트 솔루션 개발</li></ul></article>
+    </div>
+  </section>
+
+  <section class="block wrap" id="contact" aria-labelledby="conH">
+    <div class="contact">
+      <div class="cta"><h2 id="conH">함께 만들 프로젝트가 있다면 편하게 연락 주세요.</h2><p>커머스 UI 개선, 사이트 리뉴얼, 프로모션 디자인</p></div>
+      <div class="card rows">
+        <div class="rowc"><div><span>이메일</span><br><b id="mail">이메일 주소 입력</b><span class="todo">입력 필요</span></div><button class="btn" type="button" data-copy="mail">복사</button></div>
+        <div class="rowc"><div><span>전화</span><br><b>연락처 입력</b><span class="todo">입력 필요</span></div></div>
+        <div class="rowc"><div><span>위치</span><br><b>Seoul, Korea</b></div></div>
+        <div class="rowc"><div><span>이력서</span><br><b>PDF (이전 버전)</b></div><a class="btn" href="https://823cf701-cdaa-406e-acef-837bd8da4369.filesusr.com/ugd/035244_ace33adbb73b47c1a9ef867878d9c13b.pdf" target="_blank" rel="noopener">열기 ↗</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>© 2026 gran. All works shown are the property of their respective brands.</span><span><a href="../">My Dashboard</a> · <a href="../wbs/">WBS</a> · Portfolio</span></footer>
+
+<div id="sheetRoot"></div><div id="toastRoot"></div>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* 작업물 데이터: 이미지는 portfolio/images/ 에 올리고 img에 "images/파일이름.jpg"를 적으면 썸네일이 바뀝니다 */
+const WORKS=[
+  {id:"ws",size:"lg",f:["ui","site"],date:"2021.04",title:"Williams Sonoma 메인 페이지",sub:"PC 메인 A안 · UI 디자인",client:"현대리바트",role:"UI 디자인",tone:"--t1",mono:"WS",img:""},
+  {id:"ch1",size:"",f:["ui"],date:"2021.11",title:"온라인 채널 UI 개선안",sub:"개선 제안서 · 화면 설계",client:"현대리바트",role:"기획 · UI",tone:"--t3",mono:"UI",img:""},
+  {id:"ch2",size:"md",f:["ui"],date:"2021.11",title:"온라인 채널 UI 개선안 II",sub:"제안서 상세 화면",client:"현대리바트",role:"기획 · UI",tone:"--t4",mono:"UX",img:""},
+  {id:"ssak",size:"md",f:["promo"],date:"2018.01",title:"싹쓰리데이즈",sub:"B2C 온라인 프로모션 웹 디자인",client:"현대리바트",role:"웹 디자인",tone:"--t2",mono:"3D",img:""}
+];
+const fill=v=>v||'<span class="todo">입력 필요</span>';
+function thumb(w){
+  return `<div class="thumb" style="--tc:var(${w.tone})">${w.img?`<img src="${esc(w.img)}" alt="${esc(w.title)}">`:`<div class="ph"><span class="tag">이미지 준비 중</span><span class="mono">${esc(w.mono)}</span><span class="frame"></span></div>`}</div>`;
+}
+let filter="all";
+function renderGrid(){
+  const list=WORKS.filter(w=>filter==="all"||w.f.includes(filter));
+  $("#grid").innerHTML=list.length?list.map(w=>`<button class="work ${w.size}" type="button" data-open="${w.id}">${thumb(w)}<div class="meta"><div><h3>${esc(w.title)}</h3><p>${esc(w.sub)}</p></div><time>${esc(w.date)}</time></div></button>`).join("")
+    :`<div class="note" style="grid-column:1/-1">이 분류에 올린 작업이 아직 없습니다. 아카이브 이미지를 받으면 여기에 채워집니다.</div>`;
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.f===filter)));
+}
+$("#strip").innerHTML=Array.from({length:12},(_,i)=>`<div>Archive ${String(i+1).padStart(2,"0")}</div>`).join("");
+function openWork(id){
+  const w=WORKS.find(x=>x.id===id);if(!w)return;
+  $("#sheetRoot").innerHTML=`<div class="scrim" data-close></div><article class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
+    <button class="btn x" type="button" data-close>닫기</button>${thumb(w)}
+    <div class="body"><div><div class="eyebrow">${esc(w.date)} · ${esc(w.client)}</div><h2 id="sh" style="margin-top:10px">${esc(w.title)}</h2></div>
+    <dl><div><dt>클라이언트</dt><dd>${esc(w.client)}</dd></div><div><dt>역할</dt><dd>${esc(w.role)}</dd></div><div><dt>기간</dt><dd>${esc(w.date)}</dd></div><div><dt>성과</dt><dd>${fill("")}</dd></div></dl>
+    <div class="note">프로젝트 배경, 과제, 해결 방식을 2~3문장으로 받으면 이 자리에 들어갑니다.</div></div></article>`;
+  setTimeout(()=>{const b=document.querySelector(".sheet [data-close]");b&&b.focus()},30);
+}
+const closeSheet=()=>{$("#sheetRoot").innerHTML=""};
+let tt;function toast(m){$("#toastRoot").innerHTML=`<div class="toast" role="status">${esc(m)}</div>`;clearTimeout(tt);tt=setTimeout(()=>$("#toastRoot").innerHTML="",2400)}
+
+/* 시스템 메뉴 (대시보드·WBS와 같은 방식) */
+const bb=$("#sysBtn"),menu=$("#sysMenu");
+function setMenu(open){menu.hidden=!open;bb.setAttribute("aria-expanded",String(open));if(open)(menu.querySelector("[aria-current]")||menu.querySelector("a")).focus()}
+bb.addEventListener("click",e=>{e.stopPropagation();setMenu(menu.hidden)});
+document.addEventListener("click",e=>{
+  if(!menu.hidden&&!e.target.closest(".sys"))setMenu(false);
+  if(e.target.closest("[data-close]")){closeSheet();return}
+  const c=e.target.closest(".chip");if(c){filter=c.dataset.f;renderGrid();return}
+  const o=e.target.closest("[data-open]");if(o){openWork(o.dataset.open);return}
+  const cp=e.target.closest("[data-copy]");
+  if(cp||e.target.closest("#copyMail")){const t=$("#mail").textContent;
+    if(/@/.test(t)){navigator.clipboard.writeText(t).then(()=>toast("이메일을 복사했습니다."),()=>toast(t))}
+    else{location.hash="contact";toast("연락처는 아직 입력 전입니다.")}}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!menu.hidden){setMenu(false);bb.focus()}else closeSheet()}});
+
+/* section highlight */
+const links=[...document.querySelectorAll("nav.sect a")];
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+en.target.id))}})},{rootMargin:"-45% 0px -50% 0px"});
+  ["work","expertise","career","contact"].forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
+}
+$("#yrs").textContent=String(new Date().getFullYear()-2001);
+renderGrid();
+})();
+</script>
+</body>
+</html>
