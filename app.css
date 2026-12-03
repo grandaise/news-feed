@@ -626,6 +626,5 @@ a.tab { text-decoration: none; color: var(--text); border-radius: 980px; display
 .sys-item .sys-now{margin-left:auto;color:var(--accent);font-size:15px;font-weight:700}
 .sys-item[aria-current="page"]{background:var(--accent-soft)}
 
-/* ===== 일정 시간: 시작 시각 강조, 종료 시각은 아래 작게 ===== */
+/* ===== 일정 시간: 시작 시각 강조 ===== */
 .ev .tm.has-t { color: var(--text); font-weight: 600; }
-.ev .tm small { display: block; font-size: 11px; font-weight: 400; color: var(--faint); margin-top: 1px; }
