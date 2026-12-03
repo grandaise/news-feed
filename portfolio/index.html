@@ -250,10 +250,6 @@ footer{padding-block:32px 56px;color:var(--faint);font-size:12.5px;display:flex;
       </div>
     </div>
     <div class="grid" id="grid"></div>
-    <div class="archive">
-      <h4><span>Archive · 2001–2010 웹 디자인 12점</span><span>옆으로 넘겨 보기</span></h4>
-      <div class="strip" id="strip"></div>
-    </div>
   </section>
 
   <section class="block wrap" id="expertise" aria-labelledby="expH">
@@ -362,21 +358,6 @@ const WORKS=[
    points:["앱 기획과 프로젝트 관리","제주항공 쇼핑몰 운영, 온·오프라인 마케팅 관리 병행"],
    gallery:[{cols:1,items:["images/jeju-0.jpg","images/jeju-1.jpg","images/jeju-2.jpg","images/jeju-3.jpg","images/jeju-4.jpg","images/jeju-5.jpg","images/jeju-6.jpg","images/jeju-7.jpg","images/jeju-8.jpg"],cap:"제주항공 앱 화면"}]}
 ];
-/* 아카이브: 2000년대 플래시 포트폴리오(pf.swf)에서 추출한 웹 디자인 작업 */
-const ARCHIVE=[
-  ["archive-01.jpg","지자체 홍보 사이트","나눔정보통신"],
-  ["archive-02.jpg","경기도종합사격장","나눔정보통신"],
-  ["archive-03.jpg","파주시의회","나눔정보통신"],
-  ["archive-04.jpg","여주군청","나눔정보통신"],
-  ["archive-05.jpg","횡성군청","나눔정보통신"],
-  ["archive-06.jpg","시청 사이트","나눔정보통신"],
-  ["archive-07.jpg","농업기술센터","나눔정보통신"],
-  ["archive-08.jpg","Pinus 사이트","웹 디자인"],
-  ["archive-09.jpg","안양시의회 영문 사이트","나눔정보통신"],
-  ["archive-10.jpg","Photo Bay 카메라 쇼핑몰","웹 디자인"],
-  ["archive-11.jpg","Castle Town","웹 디자인"],
-  ["archive-12.jpg","Pirates of the Caribbean","플래시 사이트"]
-];
 function thumb(w){
   let inner;
   if(w.phones)inner=`<div class="phones">${w.phones.map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</div>`;
@@ -390,7 +371,6 @@ function renderGrid(){
   $("#grid").innerHTML=list.map(w=>`<button class="work ${w.size}" type="button" data-open="${w.id}">${thumb(w)}<div class="meta"><div><h3>${esc(w.title)}</h3><p>${esc(w.sub)}</p></div><time>${esc(w.date)}</time></div></button>`).join("");
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.f===filter)));
 }
-$("#strip").innerHTML=ARCHIVE.map((a,i)=>`<button type="button" data-arch="${i}"><img src="images/${a[0]}" alt="${esc(a[1])}" loading="lazy"><span>${esc(a[1])}<small>${esc(a[2])}</small></span></button>`).join("");
 function gallery(g){
   return `<div class="gal">${g.map(x=>x.items
     ?`<figure><div class="gal cols">${x.items.map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</div><figcaption>${esc(x.cap)}</figcaption></figure>`
@@ -406,10 +386,6 @@ function openWork(id){
     <dl><div><dt>클라이언트</dt><dd>${esc(w.client)}</dd></div><div><dt>역할</dt><dd>${esc(w.role)}</dd></div><div><dt>기간</dt><dd>${esc(w.period)}</dd></div></dl>
     <p class="desc">${esc(w.desc)}</p>${w.points?`<ul class="pts">${w.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}${w.gallery?gallery(w.gallery):""}</div>`);
 }
-function openArch(i){
-  const a=ARCHIVE[i];if(!a)return;
-  openSheet(`<div class="body"><div><div class="eyebrow">Archive · ${esc(a[2])}</div><h2 id="sh" style="margin-top:10px">${esc(a[1])}</h2></div>${gallery([{src:"images/"+a[0],cap:"2000년대 플래시 포트폴리오에서 옮겨 온 화면"}])}</div>`);
-}
 const closeSheet=()=>{$("#sheetRoot").innerHTML=""};
 let tt;function toast(m){$("#toastRoot").innerHTML=`<div class="toast" role="status">${esc(m)}</div>`;clearTimeout(tt);tt=setTimeout(()=>$("#toastRoot").innerHTML="",2400)}
 
@@ -422,7 +398,6 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-close]")){closeSheet();return}
   const c=e.target.closest(".chip");if(c){filter=c.dataset.f;renderGrid();return}
   const o=e.target.closest("[data-open]");if(o){openWork(o.dataset.open);return}
-  const ar=e.target.closest("[data-arch]");if(ar){openArch(+ar.dataset.arch);return}
   const cp=e.target.closest("[data-copy]");
   if(cp||e.target.closest("#copyMail")){const t=$("#mail").textContent;
     if(/@/.test(t)){navigator.clipboard.writeText(t).then(()=>toast("이메일을 복사했습니다."),()=>toast(t))}
