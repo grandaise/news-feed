@@ -374,8 +374,10 @@ function gcalAddUrl(e) {
 function eventHtml(e, { del = true } = {}) {
   const google = e.src === "google";
   if (e.src === "div") del = false;
-  const range = google && e.endDate ? `~${+e.endDate.slice(5, 7)}/${+e.endDate.slice(8)}` : google && e.endTime ? `~${e.endTime}` : "";
-  return `<div class="ev"><span class="tm">${esc(e.time || "종일")}</span>
+  // 시작 시각을 크게, 종료 시각은 그 아래 작게 (여러 날 일정은 끝나는 날짜만 제목 아래)
+  const range = google && e.endDate ? `~${+e.endDate.slice(5, 7)}/${+e.endDate.slice(8)}` : "";
+  const end = google && !e.endDate && e.time && e.endTime ? `<small>~${esc(e.endTime)}</small>` : "";
+  return `<div class="ev"><span class="tm${e.time ? " has-t" : ""}">${esc(e.time || "종일")}${end}</span>
     <span class="tt">${esc(e.title)}<span class="cat cat-${esc(e.cat)}">${esc(e.cat)}</span>
       ${range || e.location ? `<span class="muted sm" style="display:block">${esc([range, e.location].filter(Boolean).join(" · "))}</span>` : ""}</span>
     ${!google && del ? `<a class="gadd" href="${esc(gcalAddUrl(e))}" target="_blank" rel="noopener" title="구글 캘린더에 추가">G+</a>` : ""}
