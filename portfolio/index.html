@@ -104,6 +104,13 @@ section.block{padding-block:clamp(40px,6vw,80px)}
 
 /* work grid */
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.yr{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin:28px 0 -4px;padding-top:20px;border-top:1px solid var(--line)}
+.yr:first-child{margin-top:0;padding-top:0;border-top:0}
+.yr b{font:600 clamp(22px,2.4vw,30px)/1 var(--display);letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.yr span{font-size:13px;color:var(--faint)}
+.chips{overflow-x:auto;flex-wrap:nowrap;max-width:100%;scrollbar-width:none}
+.chip{white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:980px;background:rgba(0,113,227,.12);color:var(--accent);margin-left:6px;vertical-align:middle}
 .work{grid-column:span 4;border:0;padding:0;text-align:left;background:none;cursor:pointer;display:flex;flex-direction:column;gap:12px;min-width:0}
 .work.lg{grid-column:span 8} .work.md{grid-column:span 6}
 .thumb{position:relative;aspect-ratio:4/3;max-width:100%;border-radius:var(--radius);overflow:hidden;background:var(--tc,var(--t1));box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
@@ -144,6 +151,7 @@ section.block{padding-block:clamp(40px,6vw,80px)}
 .gal figcaption{font-size:12.5px;color:var(--faint)}
 .gal .long{max-height:720px;overflow:auto;border-radius:12px;border:1px solid var(--line)}
 .gal .long img{border:0;border-radius:0}
+.gal .long.narrow{max-width:390px}
 
 /* expertise */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
@@ -241,13 +249,8 @@ footer{padding-block:32px 56px;color:var(--faint);font-size:12.5px;display:flex;
 
   <section class="block wrap" id="work" aria-labelledby="workH">
     <div class="sh">
-      <div><h2 id="workH">Selected Work</h2><p>카드를 누르면 프로젝트 정보가 열립니다.</p></div>
-      <div class="chips" role="group" aria-label="분류">
-        <button class="chip" type="button" data-f="all" aria-pressed="true">전체</button>
-        <button class="chip" type="button" data-f="ui" aria-pressed="false">UI/UX</button>
-        <button class="chip" type="button" data-f="promo" aria-pressed="false">프로모션</button>
-        <button class="chip" type="button" data-f="site" aria-pressed="false">사이트 구축</button>
-      </div>
+      <div><h2 id="workH">Selected Work</h2><p>연도별로 정리했습니다. 카드를 누르면 프로젝트 정보가 열립니다.</p></div>
+      <div class="chips" role="group" aria-label="연도" id="chips"></div>
     </div>
     <div class="grid" id="grid"></div>
   </section>
@@ -312,47 +315,75 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* 작업물 데이터: 이미지는 portfolio/images/ 에 있습니다. 출처는 2022.04 포트폴리오 PPT와 작업 원본 파일입니다. */
 const WORKS=[
-  {id:"livart20",size:"lg",f:["ui","site"],date:"2019–20",period:"2019.08 — 2020.12",title:"현대리바트몰 & 커뮤니티 구축",sub:"브랜드 통합몰 · 커뮤니티 플랫폼",client:"현대리바트",role:"UI/UX 기획 · 디자인",tone:"--t1",
+  /* ── 구글 시트 「포트폴리오」 기준 (sheet: 시트의 제목 칸과 같게 둡니다. 정기 확인 때 이 값으로 새 행을 찾습니다) ── */
+  {id:"ai-detail",sheet:"AI를 활용한 상세페이지제작",year:2026,m:12,size:"",date:"2026.12",period:"2026.12",title:"AI 상세페이지 제작 시스템",sub:"ERP 연동 · AI 상세 설명 자동 생성",client:"현대리바트",role:"프로젝트 매니징",progress:"80%",tone:"--t2",mono:"AI",
+   desc:"ERP에 있는 제품 정보를 이용해 자사몰 상세페이지를 AI가 만들어 주는 시스템을 구축하고 있습니다.",
+   points:["원산지처럼 정확해야 하는 항목은 ERP에서 실시간으로 가져옴","마케팅·세일즈 영역인 상품 상세 설명은 AI가 자동으로 생성","상세페이지 제작 시스템 고도화"]},
+  {id:"renewal26",sheet:"26년 리바트몰 UI개편",year:2026,m:10,size:"",date:"2026.10",period:"2026.10",title:"리바트몰 UI 개편",sub:"사용 목적 중심의 몰 구조 개편",client:"현대리바트",role:"프로젝트 매니징",progress:"100%",tone:"--t1",
+   img:"images/rv26-hub.jpg",pos:"top",
+   desc:"회사 사업부문 기준으로 나뉘어 있던 사이트 구조를 고객이 이용하는 목적에 맞춰 바꿨습니다. O2O 서비스를 강화하고 상품 상세페이지의 옵션 선택을 더 직관적으로 다듬었습니다. 사업보고서와 방향성 문서도 함께 작성했습니다.",
+   points:["기존: 가구, 집테리어, 오피스, 세계가구, 해외프리미엄홈퍼니싱, 공방, 오구가구","개선: 가구, 집테리어, 해외홈퍼니싱, 라이프스타일갤러리, 사업자라운지","O2O 강화: 상품별 전시매장 안내, 가장 빠른 배송일 안내 서비스 도입","상품 상세페이지 이미지 옵션 선택으로 직관적인 선택 기능 보완"],
+   gallery:[{src:"images/rv26-hub.jpg",cap:"PC 허브 페이지",long:1},{src:"images/rv26-furniture.jpg",cap:"PC 가구관",long:1},{src:"images/rv26-life.jpg",cap:"PC 라이프스타일관",long:1},{src:"images/rv26-biz.jpg",cap:"PC 사업자관",long:1},{src:"images/rv26-mo.jpg",cap:"모바일 가구관",long:1,narrow:1}]},
+  {id:"aisearch",sheet:"리바트몰 AI 검색엔진 도입",year:2026,m:8,size:"",date:"2026.08",period:"2026.08",title:"리바트몰 AI 검색엔진 도입",sub:"LLM 기반 자연어 검색",client:"현대리바트",role:"프로젝트 매니징",progress:"100%",tone:"--t3",
+   img:"images/ai-result.jpg",pos:"top",
+   desc:"기존 키워드 기반 검색엔진은 고객의 복합적인 조건을 이해해 상품을 찾아 주는 데 한계가 있었습니다. LLM 기반 검색엔진을 도입해 검색 정확도를 높였고, 앞으로 대화형 검색으로 고도화할 예정입니다.",
+   points:["일반 검색과 AI 검색을 탭으로 나눠 제공","추천 질문과 최근 질문 기록으로 자연어 검색을 쉽게 시작","AI 검색 결과 요약과 관련 키워드, 추천 상품을 함께 노출","향후 대화형 검색으로 고도화 예정"],
+   gallery:[{src:"images/ai-result.jpg",cap:"PC AI 검색 결과"},{src:"images/ai-suggest.jpg",cap:"PC AI 검색 · 추천 질문",long:1},{src:"images/ai-default.jpg",cap:"PC 일반 검색 · 최근·인기 검색어",long:1},{src:"images/ai-mo.jpg",cap:"모바일 AI 검색 결과",long:1,narrow:1}]},
+  {id:"corp25",sheet:"리바트 회사소개 사이트 제작",year:2025,m:7,size:"",date:"2025.07",period:"2025.07",title:"리바트 회사소개 사이트",sub:"기업연혁 · 사업영역 · IR",client:"현대리바트",role:"프로젝트 매니징",progress:"90%",tone:"--t4",mono:"IR",
+   desc:"리바트 회사소개 사이트를 개편했습니다. 기업 연혁, 사업 영역, 대내외 활동과 IR 정보를 담았습니다.",
+   points:["기업 연혁과 사업 영역 소개","대내외 활동, IR 정보 구성"]},
+  {id:"insd",sheet:"해외영업웹사이트제작",year:2025,m:4,size:"",date:"2025.04",period:"2025.04",title:"I&SD 해외영업 웹사이트",sub:"수주·시공 포트폴리오 사이트",client:"현대리바트 I&SD팀",role:"프로젝트 매니징",progress:"100%",tone:"--t1",img:"images/insd-cover.jpg",
+   url:"https://www.hyundailivart-insd.com/ko",
+   desc:"리바트 I&SD팀이 수주해 시공한 현장 사진을 바탕으로, 고객사에 포트폴리오를 보여 줄 수 있는 사이트를 구축했습니다.",
+   points:["호텔, 리테일, 오피스 등 수주·시공 현장을 큰 사진 중심으로 소개","프로젝트 목록과 현장별 상세 페이지 구성","국문·영문 사이트 운영"],
+   gallery:[{src:"images/insd-main-pc.jpg",cap:"PC 메인",long:1},{src:"images/insd-projects.jpg",cap:"프로젝트 목록",long:1},{src:"images/insd-detail.jpg",cap:"프로젝트 상세 · 더현대서울 YPHAUS",long:1},{src:"images/insd-main-mo.jpg",cap:"모바일 메인",long:1,narrow:1}]},
+  {id:"steptalk",sheet:"시공단계안내서비스",year:2025,m:2,size:"",date:"2025.02",period:"2025.02",title:"스텝톡톡 시공단계 안내 서비스",sub:"인테리어 시공 진행 현황 조회",client:"현대리바트",role:"프로젝트 매니징",progress:"100%",tone:"--t2",
+   img:"images/st-main.jpg",pos:"top",
+   desc:"고객이 시공 서비스 중간에 단계별 진행 현황을 확인하고 요청할 수 있는 페이지입니다. 시공 전후 사진을 확인할 수 있어 믿고 맡길 수 있는 인테리어 시공 서비스를 목표로 했습니다.",
+   points:["구매, 배정, 설치, 완료, A/S까지 단계별 진행 현황 조회","단계마다 고객 요청 남기기","시공 비포·애프터 사진 확인"],
+   gallery:[{src:"images/st-main.jpg",cap:"메인"},{src:"images/st-list.jpg",cap:"시공 전체 리스트",long:1},{src:"images/st-detail.jpg",cap:"상세 조회 · 구매 단계",long:1},{src:"images/st-done.jpg",cap:"상세 조회 · 시공 완료",long:1}]},
+  /* ── 이전 작업 ── */
+  {id:"livart20",year:2020,size:"lg",f:["ui","site"],date:"2019–20",period:"2019.08 — 2020.12",title:"현대리바트몰 & 커뮤니티 구축",sub:"브랜드 통합몰 · 커뮤니티 플랫폼",client:"현대리바트",role:"UI/UX 기획 · 디자인",tone:"--t1",
    img:"images/livart20-cover.jpg",
    desc:"현대리바트 전체 브랜드를 한 곳에 모은 통합몰과 커뮤니티 플랫폼을 만들었습니다. 기업이 올린 사진과 상세페이지만 보고 사는 방식에서 벗어나, 고객이 직접 찍고 설명하는 콘텐츠로 쇼핑하는 흐름을 설계했습니다. 가구를 사기 전부터 폐기할 때까지 전 과정을 챙기는 홈퍼니싱 특화 사이트가 목표였습니다.",
    points:["제품 정보 수집을 위한 커뮤니티: 고수의 집들이, 매거진 등 반복 참여를 이끄는 콘텐츠","시스템 가구: 주방 가구 전문 상담·시공 프로세스, 공간별·개인별 제품 추천","리빙 가구: 리바트 전 브랜드 판매와 샵인샵 방식의 외부 브랜드 입점(종합몰화)","가격 비교, 편리한 구매, 전문 배송, 온라인 비대면 AS 접수까지 하나로 연결"],
    gallery:[{src:"images/livart20-main.jpg",cap:"PC 메인 · 키 비주얼과 지금, 베스트"},{src:"images/livart20-pc.jpg",cap:"PC 메인 전체 화면",long:1},{src:"images/livart20-mo.jpg",cap:"모바일 메인",long:1},{src:"images/promo-grandopen.jpg",cap:"2020.12 통합몰 그랜드 오픈 기획전"}]},
-  {id:"ws",size:"",f:["ui","site"],date:"2018–19",period:"2018.01 — 2019.04",title:"윌리엄스 소노마 쇼핑몰",sub:"4개 브랜드 몰 국내 런칭",client:"현대리바트",role:"UI/UX 디자인",tone:"--t3",
+  {id:"ws",year:2018,size:"md",f:["ui","site"],date:"2018–19",period:"2018.01 — 2019.04",title:"윌리엄스 소노마 쇼핑몰",sub:"4개 브랜드 몰 국내 런칭",client:"현대리바트",role:"UI/UX 디자인",tone:"--t3",
    img:"images/ws-pc.jpg",pos:"top",
    desc:"미국 프리미엄 리빙 브랜드 윌리엄스 소노마, 포터리반, 포터리반 키즈, 웨스트엘름 4개 브랜드 몰을 구축했습니다. 브랜드의 모던하고 심플하며 기능적인 콘셉트를 살리면서 한국 소비자에게 익숙한 UI로 옮기는 데 집중했습니다.",
    points:["콘셉트: Practical · Functional · Strategic","메인 구성: 탑 배너, GNB, 키 비주얼, 주간 베스트, 개인화 추천, 신제품, 시즌 프로모션, 레시피, 베스트 리뷰, 인스타그램","PC와 모바일 메인 A안 디자인"],
    gallery:[{src:"images/ws-mobile.jpg",cap:"브랜드별 모바일 메인"},{src:"images/ws-pc.jpg",cap:"윌리엄스 소노마 PC 메인 A안"},{src:"images/ws-mo.jpg",cap:"모바일 메인 A안",long:1}]},
-  {id:"livart14",size:"md",f:["ui","site"],date:"2014–15",period:"2014.01 — 2015.01",title:"리바트몰 통합몰 구축",sub:"쇼핑몰 · 리바트 스토리 · 기업 IR 사이트",client:"현대리바트",role:"디자인 PL",tone:"--t4",
+  {id:"livart14",year:2014,size:"lg",f:["ui","site"],date:"2014–15",period:"2014.01 — 2015.01",title:"리바트몰 통합몰 구축",sub:"쇼핑몰 · 리바트 스토리 · 기업 IR 사이트",client:"현대리바트",role:"디자인 PL",tone:"--t4",
    img:"images/livart14-cover.jpg",
    desc:"디자인 PL로 시안 작업과 콘텐츠 제작에 참여했습니다. 쇼핑몰, 리바트 스토리(콘텐츠), 기업 사이트를 함께 만들었고, 브랜드몰을 도입해 외부 브랜드가 입점할 수 있는 구조를 목표로 했습니다. 다양한 컬러를 써서 다른 가구몰과 차별화했습니다.",
    points:["리바트몰 메인과 타일형 허브 페이지","기업 IR 사이트","브랜드몰 도입으로 외부 브랜드 입점 구조 마련"],
    gallery:[{src:"images/livart14-main.jpg",cap:"리바트몰 메인 · Order Online and Save 5%"},{src:"images/livart14-dark.jpg",cap:"타일형 허브 페이지"},{src:"images/livart14-sub.jpg",cap:"메인 하위 영역 설계",long:1}]},
-  {id:"promo",size:"md",f:["promo"],date:"2010–",period:"2010.04 — 현재",title:"리바트 정기 프로모션",sub:"월 정기전 · 시즌 기획전",client:"현대리바트",role:"프로모션 디자인",tone:"--t2",
+  {id:"promo",year:2010,size:"md",f:["promo"],date:"2010–",period:"2010.04 — 현재",title:"리바트 정기 프로모션",sub:"월 정기전 · 시즌 기획전",client:"현대리바트",role:"프로모션 디자인",tone:"--t2",
    img:"images/promo-grandopen.jpg",pos:"top",
    desc:"월 정기전과 시즌에 맞춘 프로모션 페이지를 만들어 왔습니다. 리바트 전체 브랜드가 함께 쓰는 통합 행사 가이드도 만들었습니다.",
    points:["통합몰 그랜드 오픈, 연말 총결산전, 싹쓰리데이 등 대형 기획전","웨딩 고객 대상 제휴 프로모션(Make My Wedding)","2022 새해 프로모션: 역동적인 새해 이미지를 강조","추석 배송 안내 등 모바일 공지 소재"],
    gallery:[{src:"images/promo-grandopen.jpg",cap:"2020.12 그랜드 오픈 리뉴얼"},{src:"images/promo-wedding.jpg",cap:"2021 리바트 × 메이크마이웨딩",long:1},{src:"images/promo-yearend.jpg",cap:"2019 연말 총결산전",long:1},{src:"images/promo-ssak3.jpg",cap:"2019 가을 싹쓰리데이",long:1},{src:"images/promo-april.jpg",cap:"2021 4월 전사 세일",long:1},{src:"images/promo-outlet.jpg",cap:"온라인 아울렛관",long:1},{src:"images/promo-newyear.jpg",cap:"2022 Happy New Year",long:1},{src:"images/promo-family.jpg",cap:"가정의 달 Family Sale"},{src:"images/promo-chuseok.jpg",cap:"추석 배송 안내 모바일"}]},
-  {id:"data",size:"",f:["ui"],date:"2018–",period:"2018.04 — 현재",title:"데이터 기반 UI/UX 개선",sub:"로그 분석 · 히트맵 솔루션 도입",client:"현대리바트 · 현대백화점그룹",role:"도입 추진 · 개선 주관",tone:"--t1",
+  {id:"data",year:2018,size:"md",f:["ui"],date:"2018–",period:"2018.04 — 현재",title:"데이터 기반 UI/UX 개선",sub:"로그 분석 · 히트맵 솔루션 도입",client:"현대리바트 · 현대백화점그룹",role:"도입 추진 · 개선 주관",tone:"--t1",
    img:"images/data-heatmap.jpg",pos:"top",
    desc:"로그 분석과 히트맵 기반 데이터 분석 솔루션 도입을 추진하고 고도화했습니다. 방문, 클릭, 스크롤 같은 고객 행동을 분석해 사이트 구조와 디자인 개선을 주관했습니다.",
    points:["현대백화점그룹 통합 마케팅·UI 개선을 위해 Google Analytics, DATASTORY, Beusable, 그루비 등 행동 분석 솔루션 도입 추진","분석 결과를 현대리바트 사이트 UI 개선에 반영"],
    gallery:[{src:"images/data-heatmap.jpg",cap:"모바일 탭 히트맵 분석"},{src:"images/data-analytics.jpg",cap:"행동 분석 대시보드"},{src:"images/data-report.jpg",cap:"분석 리포트"}]},
-  {id:"3d",size:"",f:["ui"],date:"2021–",period:"2021.04 — 현재",title:"3D 공간설계 콘텐츠 구축 TF",sub:"웹 기반 3D 공간설계 서비스 기획",client:"현대리바트",role:"서비스 · UI 기획",tone:"--t3",
+  {id:"3d",year:2021,size:"md",f:["ui"],date:"2021–",period:"2021.04 — 현재",title:"3D 공간설계 콘텐츠 구축 TF",sub:"웹 기반 3D 공간설계 서비스 기획",client:"현대리바트",role:"서비스 · UI 기획",tone:"--t3",
    img:"images/3d-planner.jpg",
    desc:"고객이 직접 참여할 수 있는 3D 기반 공간설계 솔루션을 기획했습니다. 전문 상담사용 소프트웨어를 웹 기반 고객 체험 시스템으로 바꾸는 TF로, 게임 요소와 사용 편의를 위한 UI 기획을 이끌었습니다.",
    points:["3D 공간설계 솔루션 구현을 위한 서비스 기획","게임 요소와 사용 편의를 위한 UI 기획 주도","자체 솔루션 개발 TF 추진"],
    gallery:[{src:"images/3d-planner.jpg",cap:"3D 공간설계 화면"},{src:"images/3d-video.jpg",cap:"서비스 시연"}]},
-  {id:"vr",size:"",f:["promo"],date:"2021",period:"2021",title:"오프라인 매장 VR 콘텐츠",sub:"매장 VR 촬영 · 콘텐츠 제작 관리",client:"현대리바트",role:"촬영 · 콘텐츠 관리",tone:"--t4",
+  {id:"vr",year:2021,size:"md",f:["promo"],date:"2021",period:"2021",title:"오프라인 매장 VR 콘텐츠",sub:"매장 VR 촬영 · 콘텐츠 제작 관리",client:"현대리바트",role:"촬영 · 콘텐츠 관리",tone:"--t4",
    img:"images/vr-store.jpg",
    desc:"리바트 오프라인 매장을 VR로 촬영해 온라인에서 둘러볼 수 있게 만들었습니다. 촬영과 콘텐츠 제작 관리를 맡았습니다.",
    points:["오프라인 매장 VR 사진 촬영","VR 콘텐츠 제작과 관리"],
    gallery:[{src:"images/vr-store.jpg",cap:"매장 VR 투어 화면"},{src:"images/vr-2.jpg",cap:"VR 콘텐츠"},{src:"images/vr-3.jpg",cap:"VR 콘텐츠"}]},
-  {id:"guide",size:"md",f:["promo"],date:"2019–21",period:"2019 — 2021",title:"통합 행사 제작 가이드",sub:"리바트 전 브랜드 행사 디자인 가이드",client:"현대리바트",role:"가이드 제작",tone:"--t2",
+  {id:"guide",year:2019,size:"lg",f:["promo"],date:"2019–21",period:"2019 — 2021",title:"통합 행사 제작 가이드",sub:"리바트 전 브랜드 행사 디자인 가이드",client:"현대리바트",role:"가이드 제작",tone:"--t2",
    img:"images/guide-monthly.jpg",pos:"top",
    desc:"리바트 전체 브랜드가 같은 기준으로 행사 페이지를 만들 수 있도록 통합 행사 가이드를 만들었습니다. 타이틀 서체, 컬러, 아이콘, 쿠폰 같은 요소의 사용 규칙을 정리했습니다.",
    points:["월간 행사 제작 가이드","월별 대표 행사 가이드"],
    gallery:[{src:"images/guide-monthly.jpg",cap:"월간 행사 제작 가이드",long:1},{src:"images/guide-july.jpg",cap:"7월 대표 행사 가이드",long:1}]},
-  {id:"jeju",size:"md",f:["ui"],date:"2010",period:"2010",title:"제주항공 아이폰 앱",sub:"모바일 앱 프로젝트",client:"제주항공",role:"프로젝트 PM",tone:"--t3",
+  {id:"jeju",year:2010,size:"md",f:["ui"],date:"2010",period:"2010",title:"제주항공 아이폰 앱",sub:"모바일 앱 프로젝트",client:"제주항공",role:"프로젝트 PM",tone:"--t3",
    phones:["images/jeju-1.jpg","images/jeju-2.jpg","images/jeju-3.jpg"],
    desc:"제주항공의 아이폰 모바일 앱 프로젝트 PM을 맡았습니다. 국내 항공사 앱이 막 나오던 시기의 작업입니다.",
    points:["앱 기획과 프로젝트 관리","제주항공 쇼핑몰 운영, 온·오프라인 마케팅 관리 병행"],
@@ -366,15 +397,19 @@ function thumb(w){
   return `<div class="thumb" style="--tc:var(${w.tone})">${inner}</div>`;
 }
 let filter="all";
+WORKS.sort((a,b)=>(b.year-a.year)||((b.m||0)-(a.m||0)));
+const YEARS=[...new Set(WORKS.map(w=>w.year))];
+$("#chips").innerHTML=`<button class="chip" type="button" data-f="all">전체</button>`+YEARS.map(y=>`<button class="chip" type="button" data-f="${y}">${y}</button>`).join("");
+function card(w){return `<button class="work ${w.size}" type="button" data-open="${w.id}">${thumb(w)}<div class="meta"><div><h3>${esc(w.title)}${w.progress&&w.progress!=="100%"?`<span class="badge">진행 중</span>`:""}</h3><p>${esc(w.sub)}</p></div><time>${esc(w.date)}</time></div></button>`}
 function renderGrid(){
-  const list=WORKS.filter(w=>filter==="all"||w.f.includes(filter));
-  $("#grid").innerHTML=list.map(w=>`<button class="work ${w.size}" type="button" data-open="${w.id}">${thumb(w)}<div class="meta"><div><h3>${esc(w.title)}</h3><p>${esc(w.sub)}</p></div><time>${esc(w.date)}</time></div></button>`).join("");
-  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.f===filter)));
+  const ys=filter==="all"?YEARS:[+filter];
+  $("#grid").innerHTML=ys.map(y=>{const l=WORKS.filter(w=>w.year===y);return `<div class="yr"><b>${y}</b><span>${l.length}개 프로젝트</span></div>`+l.map(card).join("")}).join("");
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.f===String(filter))));
 }
 function gallery(g){
   return `<div class="gal">${g.map(x=>x.items
     ?`<figure><div class="gal cols">${x.items.map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</div><figcaption>${esc(x.cap)}</figcaption></figure>`
-    :`<figure>${x.long?`<div class="long"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy"></div>`:`<img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy">`}<figcaption>${esc(x.cap)}</figcaption></figure>`).join("")}</div>`;
+    :`<figure>${x.long?`<div class="long${x.narrow?" narrow":""}"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy"></div>`:`<img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy">`}<figcaption>${esc(x.cap)}</figcaption></figure>`).join("")}</div>`;
 }
 function openSheet(html){
   $("#sheetRoot").innerHTML=`<div class="scrim" data-close></div><article class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"><button class="btn x" type="button" data-close>닫기</button>${html}</article>`;
@@ -383,7 +418,7 @@ function openSheet(html){
 function openWork(id){
   const w=WORKS.find(x=>x.id===id);if(!w)return;
   openSheet(`${thumb(w)}<div class="body"><div><div class="eyebrow">${esc(w.period)} · ${esc(w.client)}</div><h2 id="sh" style="margin-top:10px">${esc(w.title)}</h2></div>
-    <dl><div><dt>클라이언트</dt><dd>${esc(w.client)}</dd></div><div><dt>역할</dt><dd>${esc(w.role)}</dd></div><div><dt>기간</dt><dd>${esc(w.period)}</dd></div></dl>
+    <dl><div><dt>클라이언트</dt><dd>${esc(w.client)}</dd></div><div><dt>역할</dt><dd>${esc(w.role)}</dd></div><div><dt>기간</dt><dd>${esc(w.period)}</dd></div>${w.progress?`<div><dt>진행</dt><dd>${w.progress==="100%"?"완료":"진행 중 · "+esc(w.progress)}</dd></div>`:""}</dl>${w.url?`<p style="margin:0"><a class="btn" href="${esc(w.url)}" target="_blank" rel="noopener">운영 사이트 보기 ↗</a></p>`:""}
     <p class="desc">${esc(w.desc)}</p>${w.points?`<ul class="pts">${w.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}${w.gallery?gallery(w.gallery):""}</div>`);
 }
 const closeSheet=()=>{$("#sheetRoot").innerHTML=""};
