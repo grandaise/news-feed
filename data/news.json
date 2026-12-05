@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T14:01:06.233Z",
+ "updatedAt": "2026-12-05T21:42:04.512Z",
  "keywords": {
   "현대리바트": [
    {
@@ -207,6 +207,12 @@
     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1GeWFxMlZ6ck9UWWhPaEdISjZLVUY4YmRYMWFPSnhXNG8xTDM3bndQcU9pYUJ1djZ2Y2w1RlhWZmxBeEtZdUl3bkR1akFCenp2Z3dDSQ?oc=5",
     "source": "엑스포츠뉴스",
     "publishedAt": "2026-12-04T09:18:03.000Z"
+   },
+   {
+    "title": "한국 휠체어테니스 첫 메달···김규성·차민형 아시안패러게임 쿼드 복식 동메달",
+    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBSbDJ4cVBIb3hNWkhZRkQ3NFVvUzV4a3JtMXozWkJMUG1YRWlJQk5vNTBPNXRhazlacHFVYi15NmpNbVNXTXV3M2dmclEzOUpJRlotWmVkZzl6Q2o1UlJpWE1oVW5KaV9hMUpBYzBB0gFyQVVfeXFMTU5XY0VVM0t0djZORF9aQ3FPbzVnQjdBUzI5VVNpdTFEbHFMeG5MMjN0ZjdhclVHUlhWR2QzTEFWWHpCS2oyMVJJenpCeHlmMnF2Wm5vWVUyM1BHd19BSEY4NUMtaXJoQ2lmcVl6U2NzeGp3?oc=5",
+    "source": "에이블뉴스",
+    "publishedAt": "2026-12-04T09:10:00.000Z"
    },
    {
     "title": "한샘, 뇌과학자 장동선과 성장기 자녀 맞춤형 학습 환경 제안",
@@ -873,12 +879,6 @@
     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE11eV96VXo5SU9telFvVkNTRWQzMEFyeXQxSDVIU29ZQ0RNUHdLZGJHWWJCbXZ3Rm1BYldUUFBaT1M4Y0NRbG9GMWtncGJIR3BKdHREaXlXUnRsUW5laVJmRmtIcw?oc=5",
     "source": "쿠키뉴스",
     "publishedAt": "2026-11-29T03:47:19.000Z"
-   },
-   {
-    "title": "샤넬이 영화의 오늘과 내일에 힘을 보탠 두 장면",
-    "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPNF82MGNvQ0FCYmRNY1Z4T2h4Yl9PWFhlQjNoVDA0NmJfSkd3ZENYdk5pRDkwN3NJdWZRSERwZnBnV0xibVBYbnNtdnkzVURJRnNsWW9oa0ZoT3BtVVpFWWVMQnRUNjA1R1U4ejliY0RXYUxHYlFKckhYMm5KaHBCTDB1cGllYmp2d1NTTTI5WUxyRlFNbmEwZWlB?oc=5",
-    "source": "엘르 코리아 │ ELLE KOREA",
-    "publishedAt": "2026-11-28T14:59:26.000Z"
    }
   ],
   "신세계까사": [
@@ -908,7 +908,7 @@
    },
    {
     "title": "사업은 나눴지만 소유는 그대로...신세계 이커머스 분리의 불편한 숙제",
-    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8yY2F2MkM2eG1ENTFGMkdtZEc3bU5aRDFIVzYyak1pUEVvUmE5dWpNcTh1cUdlNkhGbzNKMEM0WExsNnhLbzBYM0xIeElLRVBZcm92QXRuM3FQR2VZWGZUVWhrdlNKVXpNVmVfUmRsUdIBckFVX3lxTFBzTzZIMGFoQldManp2REZEU09OT2Z0SzBRaUdHX1plbWNnUk1uc3VlSWJ5WnJmeFMwT1pLUHhPVzhDNjg3R2tGUlVCVnExLVFYdFlfVjJJY2pscGN4ZE1DaldoRVVkWUFIcW8wYTJQeTAtQQ?oc=5",
+    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1qdEIxZmRLMS1KaUdkQWd0M3JCZEx5UVpEYlVFWUs4OTZSTEZUd2JzSTIxUFdHNG5qOW1VUm02Y0UzQmQ1LXB4YWd5dVo5R082cDZJQ2lVZUo2QmJZU1hreXRuaXRnUFhHbVFSVUdn0gFyQVVfeXFMUHNPNkgwYWhCV0xqenZERkRTT05PZnRLMFFpR0dfWmVtY2dSTW5zdWVJYnlacmZ4UzBPWktQeE9XOEM2ODdHa0ZSVUJWcTEtUVh0WV9WMkljamxwY3hkTUNqV2hFVWRZQUhxbzBhMlB5MC1B?oc=5",
     "source": "팝콘뉴스",
     "publishedAt": "2026-12-04T06:22:45.000Z"
    },
@@ -1221,6 +1221,18 @@
   ],
   "AI 안경": [
    {
+    "title": "아이폰에 도전했다 실패한 메타…'AI 스마트폰'으로 재도전하나",
+    "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9zOFIwa1FfbC1GVzRxOEt2Zm1kMno5TmNkSC13THVMOE5aSDY2dFFYYjItdFdCSGNycHptX0VrWER2UlJpQ2xTWG4weElwR3hXN0cyRzhaR1N1bDBhRmtmRmFn?oc=5",
+    "source": "뉴시스",
+    "publishedAt": "2026-12-05T16:00:00.000Z"
+   },
+   {
+    "title": "[교육·사회 심층기획] AI 시대, 시험 공정성 위기 ③ “커닝페이퍼는 옛말”… AI안경이 바꿔놓은 시험장 풍경",
+    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1FTmw3OW9MSEdWaklCQ0FyTGRSLTZNbVZqZmhEck5HdFUybEJHVXVWYjBBdlNoQ1NUQUZzcHNvSUhMTEJ3RkVCcFg0aHc?oc=5",
+    "source": "한국IT산업뉴스",
+    "publishedAt": "2026-12-05T14:14:54.000Z"
+   },
+   {
     "title": "364회",
     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPM2JVUWJIc1J4OGhDVnNWbk1RWE5WUHd6NHhEMFhWekJLeVRPVlF0R2FfanFwN2dTNFBSQ1c1OTNQNUNiVmpiTllQaGZCM0lSeVhSQzFfeG1RaU1KOHdiOXg4cTBhRUZaR2paNEJfVEhWY2swXy1HU2lWSDRkd2xZMEZSZzM3Sk84emVENFJ6M0x5WDFTQVBuOE1tdDFoVS1FOVhEc2pn?oc=5",
     "source": "MBC",
@@ -1237,6 +1249,12 @@
     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBJMG1CZWluaE5JVHlXRFh0dF9WVkF2WFg3R1NaMGZDNHpjb2VUcDU3YjBEbFhLX2VyR0tESF9hX01VNTJSMnFsSUR3N1FhblBDQ1lVN1htV2tVcUZaTUJVd2dmNDlUVTlQLWRIWkM5ZzRPN1UzQUNF0gF0QVVfeXFMTmdvWkFTZXdQOTFsTXU1WEpnR0Q5STBYbEZYbjNxN0Q5V2dNdkREcUdqNFZXSV94Qy1IbnVSdmNmdXZSd3BvbERVbEtxN3dtNzdadXZKUklLZ2hFcHViTGY4M3JUSEZEOTV1anFReVV4Q1BrUW4?oc=5",
     "source": "OhmyNews",
     "publishedAt": "2026-12-05T07:56:00.000Z"
+   },
+   {
+    "title": "AI안경",
+    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPTFl1dTRvVnlhRUkyeEcwRThXNW9VX2hZbDdIQ0tEeVJkakIwcmdDdnFTaTdZT1lQcUctX1NNOTM0Vzdvd1lfRjRBZGtZcmhoRGhQbVVudFIzX0IyaWp0ZVM3REswTXkxX3lHX0tnSFBsMUFYMEFDcDYxQ3pkenl6NVpIekhTclp4M3BzNGhqMEV4SW1IV1pXVmpndjlNa1JOQkNHWGFrNWVaaDFJbVhnVDRENUtaR3pmbDRkYXhKUllxUQ?oc=5",
+    "source": "뉴스통",
+    "publishedAt": "2026-12-05T06:00:00.000Z"
    },
    {
     "title": "안경 하나가 바꾼 시험장과 일터…AI 시대 새로운 규칙[AI 안경 두 얼굴③]",
@@ -1384,7 +1402,7 @@
    },
    {
     "title": "‘AI 커닝 비판’ 박명수, 이번엔 “연예인도 커닝으로 대학” 폭로",
-    "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1ibFJwRndiLTFTWm02TFBIX2hISExHdmFHa2xtaDRBWDhMaFlOb2VnWjlYSHB6WHVlbGs5LVVYOWVTR1Eyck5mMDRsYXNwaVZsTy1KNEVab0FQWFc3X0HSAWNBVV95cUxNWXhHc1Q4aERLZUh5bzI0WEd5Umk3NF8xYTNDdkpnYV9tSjl0OUlHWWNqLTJWb1YzeUVIMXk1QmRySGtCcnRweVlDbXl2R0JGUlJTX01iWC1FaHFUM0wyQ2dvVTA?oc=5",
+    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1ZeEdzVDhoREtlSHlvMjRYR3lSaTc0XzFhM0N2SmdhX21KOXQ5SUdZY2otMlZvVjN5RUgxeTVCZHJIa0JydHB5WUNteXZHQkZSUlNfTWJYLUVocVQzTDJDZ29VMNIBY0FVX3lxTE1ZeEdzVDhoREtlSHlvMjRYR3lSaTc0XzFhM0N2SmdhX21KOXQ5SUdZY2otMlZvVjN5RUgxeTVCZHJIa0JydHB5WUNteXZHQkZSUlNfTWJYLUVocVQzTDJDZ29VMA?oc=5",
     "source": "스포츠경향",
     "publishedAt": "2026-12-04T05:10:00.000Z"
    },
@@ -2401,32 +2419,134 @@
     "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA3RF8yMUZ4N3RMRDROOTAtV2h1WnhfWWVySk8zdHFUaUduMnBMbThqQ0MzcF8tbVJTT1p5VDhwMFpra0hacVNKdnRGVl8xT2FTdlFiZUtR?oc=5",
     "source": "위키트리",
     "publishedAt": "2026-11-30T15:23:00.000Z"
-   },
-   {
-    "title": "[교육·사회 심층기획] AI 시대, 시험 공정성 위기 ① “안경 하나로 정답을 찾는 시대”… AI안경에 흔들리는 시험의 공정성",
-    "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9qZ1RDNU9TZnZidVVYMnFwRGoxMHZMWGFSTmczcnZ1czBZZEhBNEFNUklrTFVFUjdycXN3VXU4SURJVkhfUC1adDBB?oc=5",
-    "source": "뉴스N연합",
-    "publishedAt": "2026-11-30T15:01:00.000Z"
-   },
-   {
-    "title": "메타 AI 안경, 네덜란드 법정서 판매 중단 요구받아…어기면 하루 10만 유로 벌금 청구",
-    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5wNWNCdjRvRlB3T1hxZ2VoSXVIdFd5S3g2TUlwMnZoVWY1VHZfQ1BZNkVvXzFXcUtWRURDOVZLQ09BQUt4dUE0bG9UZXg3ZTlBRFNyMHVB?oc=5",
-    "source": "위키트리",
-    "publishedAt": "2026-11-30T13:34:00.000Z"
-   },
-   {
-    "title": "EU, AI 기업 내부에 평가자 상주시키는 방식 논의 착수",
-    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1oR2RnYU9wSVBac1FoVkd2MlZoSkt0ZTd0ZHVfNUZrSFUzY2MtWGdZVDVIWmdjaWJrdzdoZS1FSGotb0JPeGRFYVdKcG9ZUkZ5OUNlM3Vn?oc=5",
-    "source": "지디넷코리아",
-    "publishedAt": "2026-11-30T12:28:07.000Z"
    }
   ],
   "금리": [
+   {
+    "title": "신협중앙회, 저신용·저소득·저금리 ‘3저(低) 맞춤형 신용대출’ 3종 출시",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9KdXlmNnFiU01NaWZOc3JxbHVpcEp0Yl9xWi1QRm0yZExuV1UxUW5rSGlqMV9mWVU3N2d4WC1uT2tQNTg4cWE1M1pTc25hZ213OC1VVXJ0N3lFNnZRT2Nva3pHbGh5X3M?oc=5",
+    "source": "씨원뉴스",
+    "publishedAt": "2026-12-05T21:35:44.000Z"
+   },
+   {
+    "title": "12개월 최고 연 4.15%…SC제일은행 'e-그린세이브예금' [이주의 은행 예금금리-12월 1주]",
+    "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1BRnV4SnREeVZvWjBEVVVRdFBoc2tQOGZqbzF0X1pCU2lYdEJIUWlmcjllUEdPUGs0bHF0emVGRGZBWnFqTS1IQnBRRENmRm5WNl9MWkRJdF9nWkNoMWswUXdQc1dnVjZWc0ZTSGlaT1ZkZ0E4MHBiTmxtcEo?oc=5",
+    "source": "한국금융신문",
+    "publishedAt": "2026-12-05T21:00:00.000Z"
+   },
+   {
+    "title": "24개월 최고 연 4.30%…OK저축은행 'OK e-안심정기예금'[이주의 저축은행 예금금리-12월 1주]",
+    "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9KM0R2OC1qOEg5T2VDcFhTMmZSUkVnZHh3RmJ5NE12WWVzN205NGZRaVVGXzFuZ2J5LWRHbzg2NktoQjJqX0RaX0tnSG5GTEh6QjhPUXhFZzFHV0ZZR2xPdUI0RGhPWlAtTnBMTFFiN2lJUWNvUDBrWldHOA?oc=5",
+    "source": "한국금융신문",
+    "publishedAt": "2026-12-05T21:00:00.000Z"
+   },
+   {
+    "title": "12개월 최고 연 7.00%…경남은행 '오면우대! 하면우대! 정기적금' [이주의 은행 적금금리-12월 1주]",
+    "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBsblFNRWI2N1l0TmdkbFpocDZOM045dXBBeVdBWlNNZV9vVGJGakpsVmZCRy1GS3BRMHM3Z3lwMmVfUXZvb0d5U3NoWjlsWTVmVldsUTZpdHd2UTRtSEFRdkNIVmNoYUdMR3dqUlI1NGVtNXJuLW9fS0pyWTE?oc=5",
+    "source": "한국금융신문",
+    "publishedAt": "2026-12-05T21:00:00.000Z"
+   },
+   {
+    "title": "12개월 최고 연 6.00%…BNK저축은행 'BNK동행적금'[이주의 저축은행 적금금리-12월 1주]",
+    "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE44UlBfejZqSGU5V0R4c2JFbHg3OHpMMTJ3QVJ0eGNQRV8tbkxjdkZzeFR5UHFlbkNyRGYwZ08xbWR3RjZTU0p2RGh1ZFp1NVpIMFZERkw3LWpPbXZNTUtCSDV1NF9Ca3B2ZHpPR2ZfeTVFcld1NUZWU1NFbDk?oc=5",
+    "source": "한국금융신문",
+    "publishedAt": "2026-12-05T21:00:00.000Z"
+   },
+   {
+    "title": "24개월 최고 연 7.00%…케이뱅크 '마이키즈 적금' [이주의 은행 적금금리-12월 1주]",
+    "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE0zLUpucnd0STZ1SDF5bklfeWQzWFJHOFBZUkJYeWJ3Tmx3TnBqRTdCcmE1QUZ2dlZvU0dKRUJKZVpYaFZWZEg4OTVFdGJBRkJIUEUtYTlIeFBJMXNuc2Y2blo1Q2tmdlhEMGE1N2hBM1pCR2taOHVvMU1EVGI?oc=5",
+    "source": "한국금융신문",
+    "publishedAt": "2026-12-05T21:00:00.000Z"
+   },
+   {
+    "title": "12개월 최고 연 4.35%…동양저축은행 '정기예금'[이주의 저축은행 예금금리-12월 1주]",
+    "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBtVVZKNUNIZUJ1SDNRTk90bTNSR3hQNnE2QUg1R1VNZnBoaVYxVGVDM0w1M3JJZ0VMQzhZNjZJVzZxajc4VVBFSW5fOU40U2E3R2tuaWVaZGdHSEVrYUZwbnZjZWZtQ0FpeUZtVWRwVEI5RDhsMDc3YVhRZlQ?oc=5",
+    "source": "한국금융신문",
+    "publishedAt": "2026-12-05T21:00:00.000Z"
+   },
+   {
+    "title": "24개월 최고 연 4.00%…제주은행 'J정기예금(만기지급식)' [이주의 은행 예금금리-12월 1주]",
+    "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBxaGlfVGxpdG5OdC1zM2dac2o3Y0JRQ1FpekFjdUJQazJISDVaWFRUdG52YndiMFBudVdJTmpZOUNDMVdOOEg3U1k5dW5CQTJmekVFVHc3TGY4YUJNRE1DZ1VvQ3QyUzZIb090U1dCMVktSVJsajh4R244NA?oc=5",
+    "source": "한국금융신문",
+    "publishedAt": "2026-12-05T21:00:00.000Z"
+   },
+   {
+    "title": "24개월 최고 연 5.80%…엠에스저축은행 '아이사랑 정기적금'[이주의 저축은행 적금금리-12월 1주]",
+    "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFAtUkl5dkhTSXN5dTNxZkFCZFAwak1rWEtYMkNYX0VxZVBETXBpRUlWM0JVbHpBWURLR1RKR0QzbGNvRTVmZEt3d0h2a0JmbEFoWGVCdE1OUWRuZTRCOEdqeEpSRlYzQm05WXZoczJVZFVXWEUwbWZKN216Wjg?oc=5",
+    "source": "한국금융신문",
+    "publishedAt": "2026-12-05T21:00:00.000Z"
+   },
+   {
+    "title": "한강벨트까지 번진 하락세…노도강 집값도 떨어질까[집값 기로②]",
+    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBncjNxWl90UnZrZURrR2dZenQyZzYzbDVuSUtlbTI3Y0ZGZU5faUJMNWFkMktSY1FkVkhyMU9QSm1GQkJxUHZTbGNIc2VRV0lsSW0yWFJVU1puSHhlcnM0U9IBeEFVX3lxTE1LR0pJMXVHb1l6Y2lhSEZudkdhNFJsZU9MZE90dmhCMGZkRHpFNWFmbUpfTlJZNnBmSFgwamJRNFNZMjFCblNKTzR6OU1RYVloSjJHTXFBTmR5ZXpzc3pGTkFWZThKSkktbDdyTy1YSnNnRXFOQ19KNQ?oc=5",
+    "source": "뉴시스",
+    "publishedAt": "2026-12-05T20:30:00.000Z"
+   },
+   {
+    "title": "[주간 월가 레이더] 美 금리 4.25% 시대 눈앞⋯2027년 긴축 강도가 증시 가른다",
+    "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBOYTZDcXkyMnpsem5OSWNDYml5dVRxaFk2anFCUllaSjJ1Q3UtZk5GckZpQW16NTAzSm9LTWo2ZTNVbFhZNlVXYg?oc=5",
+    "source": "포커스온경제",
+    "publishedAt": "2026-12-05T20:03:35.000Z"
+   },
+   {
+    "title": "美 국채금리 동반 하락…10년물 한때 5.01%까지 밀려",
+    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPY0xwVXdmNkpWYXF1ckhOOU9MSHZqWXdhdkJ5QU9aZlVaSVI5UzEtTEg2a1BXOG5NbmY1aHRDRm9QaTVORVI4SHRiZ3ZwallBelBsVDJHeW9kVjh2ZVYtQkFNSVYwdUxXOWtyZEtFd0dxMkJyLUNmVzRCYVQtS01jUktR?oc=5",
+    "source": "글로벌이코노믹",
+    "publishedAt": "2026-12-05T18:00:00.000Z"
+   },
+   {
+    "title": "오픈AI 충격에 5200선으로 밀린 코스피, 반등 이어갈지는 연준 금리 경로가 결정",
+    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1NX1EzX3liaFphaVdqU09qUlRmVTZrcWFxU28ySGMwbUFKREY0N0JRUk1WQ2p4ZHRYbDJZRGVWTlV1NnQ5MGhDazJmeXEwbG1pc3o1ckl1dEJtaUxqX1ZQMDRGcXRFb21TaWdGYVllSQ?oc=5",
+    "source": "마켓잉크",
+    "publishedAt": "2026-12-05T17:11:40.000Z"
+   },
+   {
+    "title": "美 고용 쇼크에 내년 금리 인상 기대 축소…연준 12월 인상 전망은 유지",
+    "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQaWtCVHliZUlxV1VWUFI3M0N0VkZLSFFYRDMtRk5lZWVfYU9GMG82anVVaXdLRDJ4SHZ1Vmg2ZUs0czUwUUJUWGFLcHJ4MWtiV0Z4YlpVOGR2N0Y0WDl1aTltcU9hUTZFVjNjUnRiS3ltQnBkX0pCUWVfa0ZmMUlZbk1MTEY?oc=5",
+    "source": "글로벌이코노믹",
+    "publishedAt": "2026-12-05T17:00:00.000Z"
+   },
+   {
+    "title": "연준 금리 인상보다 소통 방식이 변수…월러 ‘0.5%포인트’ 요구 가능성",
+    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxORHpZV0E4aS05SEE0VVFKMVloVy1FelJiclIwd0g0WTN0NkprVXJ6OVFGZWFjM0U1SkRQdkdTbC00THNqQXF5bEo3T2ZXamY4Yk5BZ2RLUUR3dk53Q1VCTkJ0Y3BBZzlKMjZST2NRRnlJaThEdllvYUw3VGQ4X2VGTmln?oc=5",
+    "source": "글로벌이코노믹",
+    "publishedAt": "2026-12-05T17:00:00.000Z"
+   },
+   {
+    "title": "금리 인하가 부동산 기업의 자금난을 해결할 수 있을까요?",
+    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMkdpaGRINGFCVml0UFllamVPX2N2dDR6cTdneTJWX1FfZ1V0UDJxdW1oTWU3VDFUbUVJclFpZUpDWlFySmJwLUNEQUpBYlZORlZDbjBoNk1tZ2lHT1VXZUQwYlRId250czUwM3JDR1FJWTRURWQ5V0g0c3VEcVc0RnlEclUxcVpJQUtTOGRPOUlKbkt5cTF2dUFTWQ?oc=5",
+    "source": "Vietnam.vn",
+    "publishedAt": "2026-12-05T16:57:45.000Z"
+   },
+   {
+    "title": "美 연준 추가 긴축 전망…내년 3월까지 3차례 인상 관측도",
+    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBRSkw4TXdRMnNsV2diQ2xEemYxWXJNT29jcTZZUFNpV1htdGxHQ0ZkcUxIZm1BVHNFYXlSVDI4LVljYkYwR01XS3ZBVFROQjNyOXc?oc=5",
+    "source": "매일경제 마켓",
+    "publishedAt": "2026-12-05T16:34:26.000Z"
+   },
+   {
+    "title": "캐나다 | 관세 충격에도 선방한 캐나다 경제, 금리 인상 청신호",
+    "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5CVVc5SldsWk5velBKdjBqeXpxamQzMDFDVHA5WkU0T3NvdVBVZ1YyMFdueENHcGFOdTZId1hjSnQzMXNiUWpWV0xXUGVTSGFLN0EyN2dBNnRpYmJqSXF5azJ1WmloOHZRUUZxUDMtM0JwMXZJZmt3?oc=5",
+    "source": "밴쿠버 중앙일보",
+    "publishedAt": "2026-12-05T16:14:17.000Z"
+   },
+   {
+    "title": "초저금리 시대의 종말…부자들이 자산 70%를 미국채에 넣는 이유",
+    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1iMDFZVmZsaHc5ZHR2akRLaVJWbkwyMnlkYmFrMjJ0aXZHbWFmOTVkcW5ZekJfT3dTUk1XMkc0QXc1OUdzLTF3bG8ySEVTYUswcTZCd0t4LXRHbHlPNThROdIBeEFVX3lxTE5ZZmpUUjduRWtxR2c0Ti04bFRXRGsyLXd3bC1ZN1lpMmR4ZDNxRFUtR2kyVERENndfem9kTnZreHg1dlFtd3FQc1VFX2pRQXhxOVFDMUpPMGtzX2xnMWl4bTFUNTBrUGpvUTEtTjFPa1JuZ3JzMVF4MA?oc=5",
+    "source": "뉴시스",
+    "publishedAt": "2026-12-05T15:00:00.000Z"
+   },
    {
     "title": "목표 금리 인하는 2027년 자본 시장 성장 여지를 열어줍니다.",
     "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNbkZSUXVDd2hCVWlJX1JOcVVoOGJxUFRnajhVOFp4YlA0Qk5JLXVQZGNEbVhaSDc2YzN1d3NaR3JYaE1UVXg5eERfSi1vazJGbktibnZCeTExeWZFNS1zVTZPNVVDWDRXSG9OOU1wUlVqa094YlJNaFFpMGJGeXJvb25OT3RJMGdmdVVJaW9aYTlPMWVsb2toZGFxMXk4RjA0b2pXSlN3VFYxSjBxWENF?oc=5",
     "source": "Vietnam.vn",
     "publishedAt": "2026-12-05T13:55:07.000Z"
+   },
+   {
+    "title": "[속보] 뉴욕증시, 상승…10월 금리 인상 가능성 여부가 투심 영향",
+    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE10cnJYRHI3Q20zcVl1N3VUb001M3hOOUZFZ3R5YW5LR1o4b2wxZldJa1JOVE1EOTBXYVJmRDd4TW90YUhCbUV4YkpYQ2cxZ2p1LTBPakIzWnB1emxILUl1a1Z3dw?oc=5",
+    "source": "CBC뉴스",
+    "publishedAt": "2026-12-05T13:45:38.000Z"
    },
    {
     "title": "어느 은행이 연말 예금에 가장 높은 이자율을 제공하나요?",
@@ -2435,10 +2555,10 @@
     "publishedAt": "2026-12-05T12:46:50.000Z"
    },
    {
-    "title": "[N위크] 경상수지 흑자 신기록 이어질까…美연준 또 금리 올리나",
-    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE90UFl2WGl4RnBaTzlQa3B1ZUxEdFRjM1JuMldkNGVHczdtQUZUTHBVcjBmRWNOOEVDRXJSdHY1VHg1V3R4WmZqSTJjVGMtYnZvdlFaNlZHUE43dkxYY2JuRE44QQ?oc=5",
-    "source": "조세금융신문",
-    "publishedAt": "2026-12-05T10:14:16.000Z"
+    "title": "연준 금리 인상 전망, 미 증시 회복세 시험대",
+    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNRjU5RTYzZEVrZFlDakFXTHJ2YkZuOTlMdGszT1JKcy1iTVhKcmFDRnJjT3RJM2NZRi1uMzlLRkpxUU9ZXzlIelJsVVJicGNvZnh4bDMzc1VPc2Y3VEV4ajVJQTVmQ3RxOGdId0dEbGVnM05qT21mbjBVWjgxRmFvQWNmZUpDSWx1LUp5a1h1eWVJYy1FRUV6SQ?oc=5",
+    "source": "데일리바이트(DAILY BYTE)",
+    "publishedAt": "2026-12-05T12:13:17.000Z"
    },
    {
     "title": "삼전닉스가 내년 물가도 올린다…금리 추가인상될 수도[주末머니]",
@@ -2450,7 +2570,13 @@
     "title": "인도, 기준금리 0.5%p 올려 6.00%…물가 6.1%가 뒤흔들었다",
     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1XWXFzOTlpWkNQM04wZlladTY5amN1QXR0VmRRZkttTlQ2SlhsRE5SR2hlT2NDek5VTnV6TWhyWTJMLTFvVEo4TFhUamt4RFllM1J3RlAtajJUZThwV044UFg1bkpRNXRNT2RBa0d3?oc=5",
     "source": "팸타임스 FAM Times",
-    "publishedAt": "2026-12-05T08:13:55.000Z"
+    "publishedAt": "2026-12-05T08:29:01.000Z"
+   },
+   {
+    "title": "스페이스X, 아폴로와 GPU 리스 최대 513억 달러로 확정… 가중평균 금리 “약 8.28%”",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4wMU1nUGtxcUZrSG1Eek9LM1RWa1Z3T0pKemx5UzM0bnI2ZzJWOTZvMHF6S0R6WmphVUphSTZWX2dsc2U4M3Z4WEpsX1AyRDVaR1NBQUNscE02d19VdjdwTDVfYXhGTHBjQ1E?oc=5",
+    "source": "https://www.sisaworld.kr/",
+    "publishedAt": "2026-12-05T08:22:39.000Z"
    },
    {
     "title": "2% 넘는 물가에 日 BOJ 12월 금리 인상 확실시",
@@ -2493,6 +2619,12 @@
     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBDUXQ4eDJ2bmNwQ2FxaUQwMmNkZmZOcXpteTFYUURpb2x0TENnMktqNVczTnZ2bWFadFJBQUhMbUhKZTRVa2pvSGRvUHdPYk40cjBiQ0ktNEh2TUZhT0E?oc=5",
     "source": "YTN",
     "publishedAt": "2026-12-05T05:13:00.000Z"
+   },
+   {
+    "title": "미 연준, 금리 동결…트럼프 \"바보 같은 사람\" 파월 저격",
+    "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBqMVZLTW1jRWVaMjhiRFE1aDM0SzNoVEZKRjJib1VXVnotOE5oZ0dpM05jMFJIQ0wxdXdIcXQ0cWJncEpOTS1oZmstNm0xS3k5QkpKRXNpcGVMdlFZcm1FSXJJZFlWT2dUT0JUSFpTbTRLMnBBSUpiSXBaSQ?oc=5",
+    "source": "JTBC",
+    "publishedAt": "2026-12-05T04:38:20.000Z"
    },
    {
     "title": "[속보] 트럼프 “연준 사고방식 바꿔야”...금리인하 노골적 압박",
@@ -2627,6 +2759,12 @@
     "publishedAt": "2026-12-05T00:07:22.000Z"
    },
    {
+    "title": "[N위크] 경상수지 흑자 신기록 이어질까…美연준 또 금리 올리나",
+    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE90UFl2WGl4RnBaTzlQa3B1ZUxEdFRjM1JuMldkNGVHczdtQUZUTHBVcjBmRWNOOEVDRXJSdHY1VHg1V3R4WmZqSTJjVGMtYnZvdlFaNlZHUE43dkxYY2JuRE44QQ?oc=5",
+    "source": "조세금융신문",
+    "publishedAt": "2026-12-05T00:00:04.000Z"
+   },
+   {
     "title": "트럼프 \"연준, 금리 내려야…경제성장률 20%도 가능\"",
     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE15dDk5eVBDMFlTcVBCdWVCRjNvaEVYZkM2NGlMR2djYmtWR1J6ZC1xM0NJUUQ3WnJVbGZDUkRqOEFMNkJkbXVhaEFnbmxWOWV0U2ZwTVRkWUxXWVlGbmh0VnpPYU1NUTg?oc=5",
     "source": "연합뉴스TV",
@@ -2747,12 +2885,6 @@
     "publishedAt": "2026-12-04T21:38:14.000Z"
    },
    {
-    "title": "트럼프, 연준 금리결정 앞두고 \"금리 낮춰야‥사고방식 잘못돼\"",
-    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5kQjFEb2JqbE5HUmdGbDYzSUZDaXZnMlhROG9mY2hJOXdTOHVEc21RT3AzdzlSaUZXdktIVFJPM1diRUdzYXA4WWhiTmpWWVdsdkx6WFFyRnk4OWhTbGozY1BLdGN0bm9rYjBkTVliRVd2SnRT0gF0QVVfeXFMTjhieUZieDRmVFE1Wl9FV2NBelVxM3FQRUROaFRJbHBZTUxDMVQ2NHJrSG53MWFBLTd4UTJoeXBmR1B4NnlOZS1XcHJUVUdoVEk5S1NCbXJpVFJYaVRycmxDQVlOcmFFZkF6MW9RY2dFMTI3ODc?oc=5",
-    "source": "MBC 뉴스",
-    "publishedAt": "2026-12-04T21:36:14.000Z"
-   },
-   {
     "title": "8% 적금·4% 예금… 연말 은행권 고객 잡기",
     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1HVWlzWHFUZHFqUWtZaWRKeHFmdmdLdi1MUk5pTVJubzNCLWltVl9FUlFTWU1qWlktSHR3dC1fOXRoVTJjNm85NWF4SllpeDlja1ZDbmlYT3VIVFN6SGxLS1haRE8tZnlnakZxeEZxRlJkSlBr0gF0QVVfeXFMTUdVaXNYcVRkcWpRa1lpZEp4cWZ2Z0t2LUxSTmlNUm5vM0ItaW1WX0VSUVNZTWpaWS1IdHd0LV85dGhVMmM2bzk1YXhKWWl4OWNrVkNuaVhPdUhUU3pIbEtLWFpETy1meWdqRnF4RnFGUmRKUGs?oc=5",
     "source": "IT조선",
@@ -2781,6 +2913,12 @@
     "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9tVWhtYUhhb1V1UFF3OHk5NW42UW9OcUZTYUN4MVBDYXdGVmFxYzhjTDIyTnoyRk5tU3Z6R20yY1FTSDZjN3VyRFBhRzZwQkJjbmNlTG95N00?oc=5",
     "source": "블록미디어",
     "publishedAt": "2026-12-04T21:11:01.000Z"
+   },
+   {
+    "title": "트럼프, 연준 금리결정 앞두고 \"금리 낮춰야…사고방식 잘못돼\"",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA3S0dxckVkbkZQRnMtU0NOcklfYm1vRk1JSVJwcUNzT1dWYUkzaWxtSEVWVnJHSkFSRnAyaEJnSnd6cnlHTmNZNnd6SHdVek5NQzlHTHQ0ajA4dVHSAWBBVV95cUxQa3BFYzEwYzkxM2hReWUtRkI5ZkZHekVtLVZBN2QwTFNuMWdyN2tLdXFsdjNvSklaSlBpRUdrdDdreWR3ZUFBRnByWEw2RTN1UXk3YVdDNFV3ZlNicVl5a3k?oc=5",
+    "source": "연합뉴스",
+    "publishedAt": "2026-12-04T21:06:19.000Z"
    },
    {
     "title": "[경제 포커스] 금리 인상 부담 큰 건 저소득층 아닌 중산층… 소득 대비 상환 비율 ‘최고’",
@@ -2892,13 +3030,13 @@
    },
    {
     "title": "미국 11월 고용, 예상 밖의 6천 명 감소...공격적 금리 인상 우려 완화",
-    "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4tc0l2RkEwLVN2bGRYQUVzaC1RMWVRVzM2TFREWUdVbG93elVaa21HQXVpMWxKN2JXVU9zUXdtRFdWMTNlaVBKU3BuSHluS25aVzVGZ19VM0M5LTVFeFE?oc=5",
+    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0xNHRkdXhmeU5GNjVLVjNsY3F6ZmFUTm9BUzI2Y3pSbHhDTThWLWdEZFVReFVOYWZpWUpiSm1tWkRHeEFkSVNZSVk3UTNFZ1JzTjVDQ3ZFYktfWkNwTXRYYnJmSzBBYThiZ3ZyRTFiQ1MxNVpXNGc?oc=5",
     "source": "YTN",
     "publishedAt": "2026-12-04T15:37:00.000Z"
    },
    {
     "title": "美 11월 고용 6천명 감소…\"공격적 금리인상 우려는 완화\"",
-    "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5nSkFYV2FTSWx0ZnlHOGhBZHY5c0NYRzhBRlhsUjhvckw4XzlUTzhleUE1QW5QVEs3SGNUblpnS2hGb3pGRGRBNWl0Z0IzT3RleWNEdFA1NUQyWURla012bjFB?oc=5",
+    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBLMXlJTFFMbHRHUk1jVTJsZ3RiREN1TDl1VVd0b2dibGRFV2JVMnpRbjNVSk5iTVJsODV4QzFXZHR0LWZudFRLck5hQUNYSmwwbnZIYlRpbEp5WFFBTXJxejRnVGU5MXlDd0pHMUFmSQ?oc=5",
     "source": "티제이비",
     "publishedAt": "2026-12-04T15:05:58.000Z"
    },
@@ -2921,10 +3059,10 @@
     "publishedAt": "2026-12-04T14:57:54.000Z"
    },
    {
-    "title": "ECB 정책위원 \"추가 금리 인상 가능성…연속 인상 예단 말아야\"",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5ieTRhV1dpMGlNWXcwRFBqYXVRVVhJeENaWVRabW95djdzcFBraEtRZUtCS1Z5VktCb0kyd3dZVXJreFJnbzRVcFY0bmwxMnF4MVlMMC1SUDZuX3BtRDJLcGVBSFNmZlZTMTZNcGNxQmo?oc=5",
+    "title": "ECB 정책위원 \"추가 금리 인상 가능성…연속 인상 예단 말아야\" |",
+    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBFYW5GcFpUSUxzQjEwV2hiUFA0WmFKazl2N3FCRGNaSzdTMk9aaWQ4SmIySEVOWjZ6Ui1pSWJtTDJHV2JLY2ZvUmhuRVNaeWNBTy1KOXVNSnptdE1lT3BGX2M1TjlyMjEtdXRKNzlMZlRkQWl0?oc=5",
     "source": "연합인포맥스",
-    "publishedAt": "2026-12-04T14:39:54.000Z"
+    "publishedAt": "2026-12-04T14:42:59.000Z"
    },
    {
     "title": "캐나다 달러: 고용지표, 더 높은 금리 수준 뒷받침 – RBC",
@@ -2958,7 +3096,7 @@
    },
    {
     "title": "연준의 금리 인상 전망에 미국 머니마켓펀드 자금 유입 6년 반 만에 최고치 기록",
-    "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1pamVSUHhaMFBrQlluLWo0QkdJZzYzZEpvOHBCX1dzUW1lYW5kLWc5ZWQ4c0lFaGowYzdDbVc1aVNVRUhzOTBSOWg5c1poeVJHbTJTeGtOWUtaOUN6WXpVQW14ckpnN2VhR0VfUFVEaktpMUkyZUVJ?oc=5",
+    "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1CazIzRDczNEZWSFJqWmxUQ3Q5WUhUWnQ1TDZOZGMzbE1hUzFScGxvRlVUeGR6WmtIYncydUVvZFh4UFpjMjJQVjRDQ3BZUEhsUVA0ZjFMaHNNVUN0dVBiY0VMWkdHLUpnZnQzekY2NGtTWHFYN2hF?oc=5",
     "source": "TradingView",
     "publishedAt": "2026-12-04T12:12:48.000Z"
    },
@@ -3039,6 +3177,12 @@
     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5jeUV1Y2ptMnJGM3g1eXRnVE56ZXM5YWtaWjdHVUhnQ1VOTlZIN3lfZHdKUmJrd0ZPUTlnVVByUkJpcmFZX3pmUkRBMTB0eDB5Qk5HV1hfMjI2d2ludWRTTUEyYjFSSTRGdE5NUDFmVVBmZzBB0gF0QVVfeXFMTmN5RXVjam0yckYzeDV5dGdUTnplczlha1paN0dVSGdDVU5OVkg3eV9kd0pSYmt3Rk9ROWdVUHJSQmlyYVlfemZSREExMHR4MHlCTkdXWF8yMjZ3aW51ZFNNQTJiMVJJNEZ0Tk1QMWZVUGZnMEE?oc=5",
     "source": "연합인포맥스",
     "publishedAt": "2026-12-04T05:46:27.000Z"
+   },
+   {
+    "title": "[데이터 뉴스] 카드사 카드대출 금리 ①: 카드론 평균금리 14.20%·현금서비스 18.49%…7개 카드사 금리 비교",
+    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5MWk9Bc0dpUnRBWjBEM3JYYWFZYktwUjNLZjBzU0VrT1E4QlJ6cUFmRzJGTGgwWk9BcDZZcHlWRVFYUVhMQUh1a3dmTUhpSVBkR0g2Xw?oc=5",
+    "source": "더밸류뉴스",
+    "publishedAt": "2026-12-04T05:28:42.000Z"
    },
    {
     "title": "인도 중앙은행, 기준금리 50bp 깜짝 인상…인플레 압력",
@@ -3200,8 +3344,5 @@
   "인동선": [],
   "동인선": [],
   "인덕원역": []
- },
- "errors": {
-  "인덕원역": "인덕원역: HTTP 429"
  }
 }
