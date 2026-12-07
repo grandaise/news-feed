@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T10:10:44.403Z",
+ "updatedAt": "2026-12-07T11:52:26.169Z",
  "keywords": {
   "현대리바트": [
    {
@@ -163,12 +163,6 @@
     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5YSW44a1p6R3NBN2ZkcjZ4VHBtemdiRlA4M284Y3J2V3Mwd1ZVWmRYcUk1MkJINlZxMmFfejA2T2xIeDkwRXZlZnVwckZDUm9aLXo5RWlTemhSMjc1eGZ3?oc=5",
     "source": "뉴스1",
     "publishedAt": "2026-11-30T21:15:00.000Z"
-   },
-   {
-    "title": "시몬스, '임의 할인 시 대리점 계약 해지' 불공정 조항으로 공정위 제재",
-    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBoYy02M0hSY2NpemR4R1VRc1BuUTRZM2REZG9xSGlGc0c0NGd6QjBBa1V0UnJTMklPUGlsZ2RFZlZ2X0VYLTNhVW1xLW9kWkpqdGNXc182T2NncVJmX3Vhajc4SVg?oc=5",
-    "source": "Dosya Haber",
-    "publishedAt": "2026-11-30T11:28:00.000Z"
    }
   ],
   "한샘": [
@@ -3837,5 +3831,15 @@
     "publishedAt": "2026-12-07T00:50:42.000Z"
    }
   ]
+ },
+ "errors": {
+  "현대리바트": "현대리바트: HTTP 503",
+  "한샘": "한샘: HTTP 503",
+  "신세계까사": "신세계까사: HTTP 503",
+  "AI 안경": "AI 안경: HTTP 503",
+  "금리": "금리: HTTP 503",
+  "인동선": "인동선: HTTP 503",
+  "동인선": "동인선: HTTP 503",
+  "인덕원역": "인덕원역: HTTP 503"
  }
 }
