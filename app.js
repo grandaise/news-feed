@@ -1331,7 +1331,7 @@ const PROVIDER = {
 const mail = {
   loaded: false, loading: false,
   imap: null, imapErr: "", key: null, keySalt: null,
-  gmail: { token: null, exp: 0, items: [], email: "", err: "" },
+  gmail: { token: null, exp: 0, items: [], email: "", err: "", unread: null },
   filter: store.get("mailFilter", "all"), folder: "", q: "", sel: null, showImages: store.get("mailImages", "1") === "1",
   bodies: new Map(),
   read: new Set(JSON.parse(store.get("mailRead", "[]") || "[]")),
@@ -1429,7 +1429,9 @@ async function loadGmail() {
   if (!mail.gmail.token && !gmailSavedToken()) return;
   try {
     if (!mail.gmail.email) mail.gmail.email = (await gapi("profile")).emailAddress || "";
-    const fresh = await gmailFetch("in:inbox newer_than:7d");
+    const [fresh, inbox] = await Promise.all([gmailFetch("in:inbox newer_than:7d"), gapi("labels/INBOX").catch(() => null)]);
+    // 받은편지함 전체의 안 읽은 수 (Gmail 서버 숫자) — 최근 7일·30통만 세면 실제보다 적게 나와서
+    mail.gmail.unread = inbox?.messagesUnread ?? null;
     const ids = new Set(fresh.map((x) => x.id));
     mail.gmail.items = [...fresh, ...mail.gmail.items.filter((x) => x.more && !ids.has(x.id))];
   } catch (e) { mail.gmail.err = e.message; }
@@ -1443,7 +1445,7 @@ async function gmailFetch(q, more = false) {
     id: `g-${m.id}`, gid: m.id, threadId: m.threadId, provider: "gmail", label: "Gmail", account: mail.gmail.email,
     from: parseFrom(header(m, "From")), subject: header(m, "Subject") || "(제목 없음)",
     date: new Date(+m.internalDate).toISOString(), snippet: decodeEntities(m.snippet || ""),
-    seen: !(m.labelIds || []).includes("UNREAD"), hasAtt: false, more,
+    seen: !(m.labelIds || []).includes("UNREAD"), seen0: !(m.labelIds || []).includes("UNREAD"), hasAtt: false, more,
   }));
 }
 // Gmail 더 보기: 지금 받은 것 중 가장 오래된 메일보다 이전 메일을 GMAIL_STEP 통 더
@@ -1498,10 +1500,10 @@ function renderHomeMail() {
   if (!state.priv) return;
   const accts = accountsList();
   const all = allMail().filter((it) => !it.more);
-  const unread = all.filter(isUnread).length;
+  const unread = accts.reduce((sum, a) => sum + a.unread, 0);
   const groups = accts.map((a) => {
     const mine = all.filter((it) => `${it.provider}|${it.account}` === a.key);
-    const items = mine.slice(0, 3), nUnread = mine.filter(isUnread).length;
+    const items = mine.slice(0, 3), nUnread = a.unread;
     const color = PROVIDER[a.provider]?.color || "#8e8e93";
     const many = accts.filter((x) => x.provider === a.provider).length > 1;
     return `<div class="hm-acc">
@@ -1545,6 +1547,8 @@ async function syncRead(it) {
         body: JSON.stringify({ removeLabelIds: ["UNREAD"] }),
       });
       if (res.ok) it.seen = true;
+      // 권한이 없으면(예전에 '읽기 전용'으로 연결) 'Gmail 다시 연결' 안내가 보이게
+      else if (res.status === 403) { mail.gmail.canModify = false; renderMail(); }
     } catch {}
     return;
   }
@@ -1572,8 +1576,13 @@ async function dispatchSeen() {
   await flushSeenQueue();
   try { await gh(cfg.dataRepo, "/actions/workflows/mail.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main" }) }); } catch {}
 }
-// 페이지를 닫거나 다른 앱으로 갈 때 모아 둔 읽음 표시를 저장 (반영은 다음 메일 수집 때)
-document.addEventListener("visibilitychange", () => { if (document.hidden && seenQ.pending.size) flushSeenQueue(); });
+// 페이지를 닫거나 다른 앱으로 갈 때: 모아 둔 읽음 표시를 저장하고, 반영 예정이던 것은 바로 메일 수집을 실행
+// (휴대폰은 화면을 벗어나면 10분 타이머가 멈춰서, 예약 수집(실제로는 1~2시간 간격)까지 반영이 늦어지던 문제)
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) return;
+  if (seenQ.dispatchTimer) { clearTimeout(seenQ.dispatchTimer); dispatchSeen(); }
+  else if (seenQ.pending.size) flushSeenQueue();
+});
 setTimeout(() => { if (seenQ.pending.size) flushSeenQueue(); }, 8000); // 지난번에 저장 못 한 것
 
 // --- 더 많은 메일 보기 ---
@@ -1652,18 +1661,36 @@ function accountsList() {
   for (const it of allMail()) {
     const k = `${it.provider}|${it.account}`;
     if (!map.has(k)) map.set(k, { key: k, provider: it.provider, account: it.account, label: PROVIDER[it.provider]?.label || it.label, unread: 0, n: 0 });
-    const a = map.get(k); a.n++; if (isUnread(it)) a.unread++;
+    map.get(k).n++;
   }
   for (const a of mail.imap?.accounts || []) {
     const k = `${a.provider}|${a.user}`;
     if (!map.has(k)) map.set(k, { key: k, provider: a.provider, account: a.user, label: PROVIDER[a.provider]?.label || a.label, unread: 0, n: 0 });
   }
-  return [...map.values()];
+  const list = [...map.values()];
+  list.forEach((a) => { a.unread = acctUnread(a); });
+  return list;
+}
+// 계정의 안 읽은 수 = 메일 서버가 알려 준 숫자 − 그 뒤 이 기기에서 읽은 수
+//  · 네이버·다음: 수집기가 받은 폴더별 서버 숫자(받은메일함 전체 + 그 밖의 폴더) 합계 — 폴더 칩 숫자와 같은 기준
+//  · Gmail: 받은편지함 라벨의 안 읽은 수
+//  서버 숫자가 없으면 받아 온 메일 중 안 읽은 것만 센다 (예전 방식)
+function acctUnread(a) {
+  const mine = allMail().filter((it) => `${it.provider}|${it.account}` === a.key);
+  const byItems = () => mine.filter(isUnread).length;
+  if (a.provider === "gmail") {
+    if (mail.gmail.unread == null) return byItems();
+    const readHere = mine.filter((it) => !(it.seen0 ?? it.seen) && mail.read.has(it.id)).length;
+    return Math.max(0, mail.gmail.unread - readHere);
+  }
+  const folders = (mail.imap?.folders || []).filter((f) => f.account === a.account && f.provider === a.provider);
+  if (!folders.length || folders.some((f) => f.unread == null)) return byItems();
+  return folders.reduce((sum, f) => sum + folderUnread(f), 0);
 }
 
 function renderMailTabs() {
   const accts = accountsList();
-  const total = allMail().filter(isUnread).length;
+  const total = accts.reduce((sum, a) => sum + a.unread, 0);
   const company = mailSettings().companyMailUrl || "https://webmail.ehyundai.com";
   $("#mailTabs").innerHTML =
     `<button class="tab${mail.filter === "all" ? " active" : ""}" data-mfilter="all">전체 메일${total ? `<span class="cnt">${total}</span>` : ""}</button>` +
