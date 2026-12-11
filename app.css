@@ -135,7 +135,8 @@ main { padding: clamp(16px, 2.4vw, 32px) var(--gutter) 64px; max-width: 1600px; 
   .a-cal { grid-area: cal; } .a-day { grid-area: day; } .a-todo { grid-area: todo; } .a-up { grid-area: up; }
 }
 @media (min-width: 1200px) {
-  .plan-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "cal day todo" "cal up todo"; align-items: start; }
+  .plan-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "cal day todo" "cal up todo"; grid-template-rows: auto 1fr; align-items: start; }
+  /* 둘째 줄을 1fr로: 할 일이 길어지면 늘어난 높이가 첫 줄로 나뉘어 '다가오는 일정'이 아래로 떨어지던 문제 */
 }
 
 /* ===== 지표 (큰 숫자) ===== */
