@@ -1298,6 +1298,25 @@ $("#refreshPrices").addEventListener("click", async () => {
 // 설정
 $("#openSettings").addEventListener("click", () => openSettings());
 $("#closeSettings").addEventListener("click", () => { pendingAdd = null; $("#settings").close(); });
+// 창 바깥 어두운 영역을 누르면 닫기 (취소·닫기 버튼과 같은 동작)
+//  · 창 안에서 누르기 시작해 바깥에서 뗀 경우(글자 드래그 등)는 닫지 않음
+//  · 창 안쪽 여백도 target이 dialog라서, 실제 창 영역 밖인지 좌표로 확인
+const DLG_CLOSE = { settings: "#closeSettings", holdingDlg: "#holdingCancel" };
+document.querySelectorAll("dialog").forEach((dlg) => {
+  let downOutside = false;
+  const outside = (e) => {
+    if (e.target !== dlg) return false;
+    const r = dlg.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  dlg.addEventListener("pointerdown", (e) => { downOutside = outside(e); });
+  dlg.addEventListener("click", (e) => {
+    if (!downOutside || !outside(e)) return;
+    downOutside = false;
+    const btn = DLG_CLOSE[dlg.id] && $(DLG_CLOSE[dlg.id]);
+    btn ? btn.click() : dlg.close();
+  });
+});
 $("#repoInput").addEventListener("change", (e) => { store.set("repo", e.target.value.trim() || null); $("#tokenLink").href = tokenUrl(); });
 $("#dataRepoInput").addEventListener("change", async (e) => { store.set("dataRepo", e.target.value.trim() || null); await loadPrivate(); renderAll(); renderChips(); });
 $("#connectBtn").addEventListener("click", connect);
