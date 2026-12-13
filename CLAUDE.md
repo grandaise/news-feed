@@ -34,6 +34,9 @@
 | `wbs/index.html` | WBS 보드 (`/wbs/`). 화면·스타일·로직이 이 파일 하나에 있음. 보기: WBS 표·간트·칸반·담당자 |
 | `portfolio/index.html` | 디자인 포트폴리오 (`/portfolio/`). 화면·스타일·데이터(WORKS 배열)가 이 파일 하나에 있음. 이미지는 `portfolio/images/` |
 | `docs/기록.md` | 결정, 문제 해결, 남은 일 |
+| `wbs-team/index.html` | 팀원 공용 WBS (`/wbs-team/`). **직접 고치지 않고** `python3 dev/build-team-wbs.py`로 `wbs/index.html`에서 만듦. 개인 WBS 화면을 고치면 이 스크립트도 다시 돌림. 개인 WBS 전용 코드는 `/*personal-only*/…/*/personal-only*/`, `<!--personal-only-->…<!--/personal-only-->`로 감쌈 |
+| `wbs-team/fb.js` | 팀 WBS 공통 모듈(Firebase 로그인·Firestore·개인→팀 단방향 동기화). 개인 WBS도 이 파일을 불러 씀 |
+| `wbs-team/firebase-config.js` | Firebase 웹 앱 설정값(공개돼도 되는 값). `null`이면 팀 기능이 꺼짐 |
 | `dev/mock.py` | 테스트용 목업 사이트 만들기 (가짜 데이터) |
 
 ### 데이터 흐름
@@ -46,6 +49,7 @@
   - 읽음 동기화: 사이트가 `my-data/mail/seen-queue.json`에 id를 모으고 약 10분 뒤 mail.yml 실행 → 수집기가 IMAP에 \Seen 표시, 처리한 id는 `seen-done.json`.
   - 더 많은 메일 보기: Gmail은 바로 더 읽고, 네이버·다음은 `my-data/mail/more.json`에 요청을 남긴 뒤 mail.yml 실행 (1~2분, 요청 후 7일 유지).
 - WBS: 대시보드와 같은 토큰으로 `my-data/wbs.json`(projects, tasks)을 읽고 씀. 상태는 예정·제작중·검토중·수정중·완료, 직군은 기획·디자인·퍼블·개발. 프로젝트마다 연도가 있음. 왼쪽 위 제목 메뉴로 대시보드·포트폴리오와 오감 (세 화면 모두 같은 메뉴, 항목을 바꾸면 세 파일 모두 고침).
+- 팀 WBS: 데이터는 Firebase Firestore(`members`·`projects`·`tasks`·`gone`·`meta`)에만 있음. 로그인은 이메일+비밀번호(메일 인증) 또는 Google, `members`에 등록된 이메일과 관리자만 읽고 씀(보안 규칙 원본: my-data `team-wbs/firestore.rules`). 개인 WBS가 불러오거나 저장할 때마다 관리자 계정으로 팀 데이터와 맞춤: 공유 표시(`team:true`)된 프로젝트와 그 안 업무, `team:true`인 프로젝트 없는 업무만 보냄. 팀 문서의 `_base`(마지막으로 보낸 개인 값)와 비교해 **개인 쪽에서 바뀐 칸만** 씀 → 팀원이 고친 다른 칸은 남음. 팀 수정은 개인 WBS로 오지 않음(단방향). 개인에서 지우면 팀에서도 지우고, 팀원이 지운 개인 항목은 `gone`에 남겨 되살리지 않음.
 - 구글 캘린더 '지금 동기화' 버튼: my-data의 gcal.yml을 실행하고 gcal.json이 바뀔 때까지 최대 5분 확인.
 - 실거래가: API가 12개월 모두 실패하면 이전 자료를 유지하고 `stale`(마지막 정상 수집 시각)을 남김 → 화면에 안내 문구.
 - 금일 자산 변동 가이드(홈: 실거래가 아래 · 투자 탭: 자산 추이와 투자 목록 사이, 칸으로 나눈 요약형): my-data `scripts/movers.mjs`가 시세 수집 때마다 보유 종목 중 ±1% 이상 종목을 골라 뉴스(네이버 종목 뉴스·구글 뉴스·Yahoo)와 증권사 리포트(네이버 리서치 API)를 모아 `movers.json`에 저장. 요약은 기사·리포트 제목과 요약문을 규칙에 따라 정리한 것(AI 요약 아님).

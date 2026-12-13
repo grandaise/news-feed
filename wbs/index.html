@@ -130,6 +130,8 @@ main{padding-block:clamp(16px,2.4vw,28px) 64px}
 .row3 input[type=search]{width:200px}
 .chk{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13.5px;margin-left:auto}
 
+.teamtag{display:inline-flex;align-items:center;font-size:11px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:980px;padding:2px 8px;white-space:nowrap}
+#teamBtn.err{color:var(--danger)}
 .cat{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap;font-weight:500}
 .cat::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cc,var(--c-etc))}
 .stage{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:980px;color:var(--text);background:color-mix(in srgb,var(--sc) 18%,transparent);white-space:nowrap}
@@ -332,6 +334,7 @@ tr.is-done td{color:var(--faint)} tr.is-done .ttl{text-decoration:line-through}
       <button class="tab" role="tab" data-view="people" type="button">담당자</button>
     </nav>
     <div class="actions-top">
+      <!--personal-only--><button class="btn light" id="teamBtn" type="button" hidden>팀 WBS</button><!--/personal-only-->
       <button class="btn primary" id="addProjBtn" type="button">+ 프로젝트</button>
       <button class="btn light" id="addBtn" type="button">+ 업무</button>
     </div>
@@ -452,7 +455,7 @@ async function loadFile(){
   try{const r=await gh("/contents/"+FILE+"?ref=main&t="+Date.now());return {json:JSON.parse(b64decode(r.content)),sha:r.sha}}
   catch(e){if(e.status===404)return {json:{projects:[],tasks:[]},sha:undefined};throw e}
 }
-function applyData(j){projects=Array.isArray(j.projects)?j.projects:[];tasks=Array.isArray(j.tasks)?j.tasks:[];
+function applyData(j){projects=Array.isArray(j.projects)?j.projects:[];tasks=Array.isArray(j.tasks)?j.tasks:[];/*personal-only*/fileAt=j.updatedAt||"";/*/personal-only*/
   if(state.year===null){const ys=allYears();state.year=ys[ys.length-1]}}
 const curYear=()=>state.year||String(new Date().getFullYear());
 let saving=Promise.resolve();
@@ -464,7 +467,7 @@ function mutate(message,fn){
     next.updatedAt=new Date().toISOString();
     try{await gh("/contents/"+FILE,{method:"PUT",body:JSON.stringify({message:"WBS: "+message,content:b64encode(JSON.stringify(next,null,1)+"\n"),sha})})}
     catch(e){if(e.status===409&&retry)return run(false);throw e}
-    applyData(next);render();return out;
+    applyData(next);render();/*personal-only*/teamSyncSoon();/*/personal-only*/return out;
   };
   const p=saving.then(()=>{$("#sync").textContent="저장 중";return run(true)}).then(o=>{setSync();return o===undefined?true:o},e=>{setSync();toast(e.message);return false});
   saving=p.catch(()=>{});return p;
@@ -626,7 +629,7 @@ function projRow(p,items){
   const fo=isFolded(p.id),sm=fo?projSummary(p.id):"";
   return `<tr class="proj ${fo?"folded":""}" data-proj="${esc(p.id)}" tabindex="0"><td colspan="8">
     <div class="pname"><button type="button" class="fold" data-fold="${esc(p.id)}" aria-expanded="${!fo}" aria-label="${fo?"세부 업무 펼치기":"세부 업무 접기"}">›</button>${esc(p.name)}${p.reqNo?` <span class="code">(${esc(p.reqNo)})</span>`:""}</div>
-    <div class="pmeta"><span class="cat" style="--cc:${catVar(p.category)}">${esc(p.category||"기타 업무")}</span>
+    <div class="pmeta">${/*personal-only*/(p.team&&`<span class="teamtag" title="팀 WBS에 공유 중">팀 공유</span>`)||/*/personal-only*/""}<span class="cat" style="--cc:${catVar(p.category)}">${esc(p.category||"기타 업무")}</span>
     ${p.dept?`<span class="sub">주관 ${esc(p.dept)}</span>`:""}${p.area?`<span class="sub">구분 ${esc(p.area)}</span>`:""}
     <span class="prog"><i><b style="width:${pr}%"></b></i>${pr}%</span>${link}${sm}${p.note&&!fo?`<span class="sub">${esc(p.note.split("\n")[0].slice(0,80))}</span>`:""}</div></td></tr>`;
 }
@@ -648,7 +651,7 @@ function mCard(p,items){
   return `<article class="mcard ${fo?"folded":""}"><div class="mhead" data-proj="${esc(p.id)}" tabindex="0">
     <button type="button" class="fold" data-fold="${esc(p.id)}" aria-expanded="${!fo}" aria-label="${fo?"세부 업무 펼치기":"세부 업무 접기"}">›</button>
     <div class="mtitle"><div class="pname">${esc(p.name)}${p.reqNo?` <span class="code">(${esc(p.reqNo)})</span>`:""}</div>
-    <div class="pmeta"><span class="cat" style="--cc:${catVar(p.category)}">${esc(p.category||"기타 업무")}</span>${p.dept?`<span class="sub">주관 ${esc(p.dept)}</span>`:""}<span class="prog"><i><b style="width:${pr}%"></b></i>${pr}%</span>${projSummary(p.id)}${link}</div></div></div>
+    <div class="pmeta">${/*personal-only*/(p.team&&`<span class="teamtag" title="팀 WBS에 공유 중">팀 공유</span>`)||/*/personal-only*/""}<span class="cat" style="--cc:${catVar(p.category)}">${esc(p.category||"기타 업무")}</span>${p.dept?`<span class="sub">주관 ${esc(p.dept)}</span>`:""}<span class="prog"><i><b style="width:${pr}%"></b></i>${pr}%</span>${projSummary(p.id)}${link}</div></div></div>
     ${fo?"":items.map(mTask).join("")+(readOnly?"":`<div class="maddrow"><button type="button" class="linkbtn" data-addto="${esc(p.id)}">+ 이 프로젝트에 업무 추가</button></div>`)}</article>`;
 }
 /* 접기: 전체 접기 상태(state.fold)에 프로젝트별 예외(foldEx)를 뒤집어 적용 */
@@ -850,6 +853,7 @@ function openTask(id,preset){
     <div class="fld"><label for="e_src">출처</label><select id="e_src" ${ro}>${opt(SOURCES.includes(t.source)?SOURCES:SOURCES.concat(t.source?[t.source]:[]),t.source)}</select></div>
     <div class="fld"><label for="e_link">링크</label><input id="e_link" value="${esc(t.link||"")}" placeholder="https://" ${ro}></div>
     <div class="fld full"><label for="e_note">메모</label><textarea id="e_note" placeholder="진행 상황, 요청자, 참고 사항" ${ro}>${esc(t.note||"")}</textarea></div>
+    ${/*personal-only*/`<div class="fld full" id="e_teamrow"><div class="chkrow"><label><input type="checkbox" id="e_team" ${t.team?"checked":""} ${ro}> 팀 WBS에도 공유 (프로젝트 없는 업무)</label></div></div>`||/*/personal-only*/""}
     ${t.link&&/^https:\/\//.test(t.link)?`<div class="fld full"><a href="${esc(t.link)}" target="_blank" rel="noopener">링크 열기</a></div>`:""}`,
     `${id&&!readOnly?`<button class="btn danger" type="button" id="edDel">삭제</button>`:""}<div class="spacer"></div><button class="btn" type="button" data-close>취소</button>${readOnly?"":`<button class="btn primary" type="submit" form="edForm">${id?"저장":"추가"}</button>`}`);
   if(!id)setTimeout(()=>{const el=$("#e_title");el&&el.focus()},30);
@@ -857,11 +861,13 @@ function openTask(id,preset){
     const list=projects.filter(p=>p.id===cur||projInYearOf(p,y)).sort(projCmp);
     $("#e_proj").innerHTML=`<option value="">프로젝트 미지정</option>`+list.map(p=>`<option value="${esc(p.id)}" ${p.id===cur?"selected":""}>${esc(p.name)}${y||!p.year?"":` (${esc(p.year)})`}</option>`).join("")};
   fillProj();$("#e_pyear").addEventListener("change",()=>{$("#e_proj").value="";fillProj()});
+  /*personal-only*/const teamRow=()=>{const r=$("#e_teamrow");if(r)r.hidden=!!$("#e_proj").value};teamRow();$("#e_proj").addEventListener("change",teamRow);$("#e_pyear").addEventListener("change",teamRow);/*/personal-only*/
   if(!readOnly)wireOwnerPick();
   $("#edForm").addEventListener("submit",async ev=>{ev.preventDefault();
     const data={projectId:$("#e_proj").value,stage:$("#e_stage").value,status:$("#e_status").value,title:$("#e_title").value.trim(),owner:$("#e_owner").value.trim(),
       start:$("#e_start").value,due:$("#e_due").value,source:$("#e_src").value,link:$("#e_link").value.trim(),note:$("#e_note").value.trim()};
     if(!data.title){$("#e_title").focus();return}
+    /*personal-only*/if(!data.projectId&&$("#e_team"))data.team=$("#e_team").checked;/*/personal-only*/
     if(data.link&&!/^https:\/\//.test(data.link)){toast("링크는 https://로 시작해야 합니다.");return}
     if(data.start&&data.due&&parseD(data.start)>parseD(data.due)){toast("시작이 완료일보다 늦습니다.");return}
     if(await saveTask(id,data)){closeEditor();toast(id?"저장했습니다.":"추가했습니다.")}});
@@ -893,13 +899,18 @@ function openProject(id){
     <div class="fld"><label for="p_cat">분류</label><select id="p_cat" ${ro}>${opt(CATS.map(c=>c.k),p.category)}</select></div>
     <div class="fld full"><label for="p_link">피그마·참고 링크</label><input id="p_link" value="${esc(p.link||"")}" placeholder="https://www.figma.com/..." ${ro}></div>
     <div class="fld full"><label for="p_note">메모</label><textarea id="p_note" placeholder="요청자, 목표 일정, 협의 사항" ${ro}>${esc(p.note||"")}</textarea></div>
+    ${/*personal-only*/(id?`<div class="fld full"><span class="lbl">팀 WBS</span>${p.team?`<div class="sub">팀 WBS에 공유 중이에요. 여기서 바꾼 칸은 팀 WBS에도 반영되고, 팀원이 바꾼 칸은 여기로 오지 않아요.</div>`:readOnly?`<div class="sub">공유하지 않은 프로젝트예요.</div>`:`<div><button type="button" class="btn" id="p_team">팀 프로젝트로 보내기</button></div><div class="sub">누르면 이 프로젝트와 안의 업무가 팀 WBS에 올라가요.</div>`}</div>`:`<div class="fld full"><div class="chkrow"><label><input type="checkbox" id="p_teamnew"> 팀 WBS에도 공유 (나중에 프로젝트 창에서 보낼 수도 있어요)</label></div></div>`)||/*/personal-only*/""}
     ${id?"":`<div class="fld full"><span class="lbl">단계 업무 함께 만들기</span><div class="chkrow">${STAGES.slice(0,4).map(s=>`<label><input type="checkbox" class="p_st" value="${s.k}" checked> ${s.k}</label>`).join("")}</div></div>
     <div class="fld full"><label for="p_due">최종 완료 목표일 (선택)</label><input id="p_due" type="date"></div>`}`,
     `${id&&!readOnly?`<button class="btn danger" type="button" id="edDel">삭제</button>`:""}<div class="spacer"></div><button class="btn" type="button" data-close>취소</button>${readOnly?"":`<button class="btn primary" type="submit" form="edForm">${id?"저장":"추가"}</button>`}`);
   if(!id)setTimeout(()=>{const el=$("#p_name");el&&el.focus()},30);
+  /*personal-only*/const ptb=$("#p_team");if(ptb)ptb.addEventListener("click",async()=>{ptb.disabled=true;
+    const ok=await mutate("팀 프로젝트로 보내기: "+p.name,d=>{const x=d.projects.find(q=>q.id===id);if(!x)throw new Error("다른 기기에서 삭제된 프로젝트입니다.");x.team=true;x.updatedAt=now();return true});
+    if(ok){closeEditor();toast(TFB&&teamState.user?"팀 WBS로 보냈습니다.":"팀 공유로 표시했습니다. 위 '팀 WBS' 버튼으로 연결하면 올라갑니다.")}else ptb.disabled=false});/*/personal-only*/
   $("#edForm").addEventListener("submit",async ev=>{ev.preventDefault();
     const data={name:$("#p_name").value.trim(),year:$("#p_year").value,dept:$("#p_dept").value.trim(),area:$("#p_area").value,category:$("#p_cat").value,link:$("#p_link").value.trim(),note:$("#p_note").value.trim()};
     if(!data.name){$("#p_name").focus();return}
+    /*personal-only*/if(!id&&$("#p_teamnew")&&$("#p_teamnew").checked)data.team=true;/*/personal-only*/
     if(data.link&&!/^https:\/\//.test(data.link)){toast("링크는 https://로 시작해야 합니다.");return}
     if(!id&&projects.some(x=>x.name===data.name)){toast("같은 이름의 프로젝트가 이미 있습니다.");return}
     const stages=id?[]:[...document.querySelectorAll(".p_st:checked")].map(c=>c.value);
@@ -965,12 +976,58 @@ let lastMobile=isMobile();
 let rT;window.addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(()=>{if(state.view==="gantt")render();else if(state.view==="wbs"||state.view==="kanban"){const m=isMobile();if(m!==lastMobile){lastMobile=m;render()}}},200)});
 fromHash();
 
+/*personal-only*/
+/* ---------- 팀 WBS 단방향 동기화 (개인 → 팀) ----------
+   개인 WBS를 저장하거나 불러올 때마다, 공유 표시된 프로젝트·업무에서 바뀐 칸만 팀 WBS(Firebase)로 보냄.
+   팀 WBS에서 팀원이 고친 것은 여기로 오지 않음. 공통 코드는 ../wbs-team/fb.js */
+let TFB=null,fileAt="",teamT;const teamState={user:null,owner:false,last:"",err:"",running:false};
+async function teamInit(){
+  try{TFB=await import("../wbs-team/fb.js");if(!TFB.configured())return;await TFB.init()}catch(e){TFB=null;return}
+  $("#teamBtn").hidden=false;
+  TFB.onUser(u=>{teamState.user=u;teamState.owner=false;teamState.err="";teamDraw();if(u&&u.emailVerified)teamSyncSoon(300)});
+}
+function teamDraw(){const b=$("#teamBtn");if(!b)return;const s=teamState;
+  b.textContent=!s.user?"팀 WBS 연결":s.running?"팀 동기화 중":s.err?"팀 동기화 오류":"팀 WBS ✓";b.classList.toggle("err",!!s.err);
+  b.title=s.err||(s.last?"마지막 동기화 "+s.last:"팀 WBS");const st=$("#teamStatus");if(st)st.textContent=teamStatusText()}
+function teamStatusText(){const s=teamState;return s.running?"동기화하는 중…":s.err?"오류: "+s.err:s.last?"마지막 동기화 "+s.last:"아직 동기화하지 않았어요."}
+function teamSyncSoon(ms){if(!TFB)return;clearTimeout(teamT);teamT=setTimeout(teamSync,ms==null?1200:ms)}
+async function teamSync(){
+  const s=teamState;if(!TFB||!s.user||!s.user.emailVerified||readOnly||!loaded())return;
+  if(s.running){teamSyncSoon(2000);return}
+  s.running=true;s.err="";teamDraw();
+  try{
+    if(!s.owner){const a=await TFB.access();if(!a.owner)await TFB.claimOwner();s.owner=true}
+    const r=await TFB.syncPersonal({projects,tasks,updatedAt:fileAt},TFB.emailOf(s.user));
+    s.last=new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})+(r.skipped?" (이 기기 데이터가 예전 것이라 건너뜀)":r.add+r.upd+r.del?` · 추가 ${r.add} · 수정 ${r.upd} · 삭제 ${r.del}`:" · 바뀐 것 없음");
+  }catch(e){s.err=e.code==="permission-denied"?"이 계정은 팀 WBS 관리자가 아닙니다.":TFB.errMsg(e)}
+  s.running=false;teamDraw();
+}
+function openTeam(){
+  const u=teamState.user;
+  panel("팀 WBS 연결",u?`<div class="fld full"><p class="sub" style="margin:0">공유 표시된 프로젝트에서 여기서 바꾼 칸만 팀 WBS로 보내요. 팀원이 팀 WBS에서 고친 칸은 여기로 오지 않고, 여기서 다시 바꾸지 않는 한 그대로 남아요.</p></div>
+    <div class="fld full"><span class="lbl">로그인 계정</span><div>${esc(u.email||"")}${u.emailVerified?"":" (메일 인증 필요)"}</div></div>
+    <div class="fld full"><span class="lbl">상태</span><div id="teamStatus">${esc(teamStatusText())}</div></div>
+    <div class="fld full"><a href="../wbs-team/" target="_blank" rel="noopener">팀 WBS 열기 · 팀원 관리</a></div>`
+   :`<div class="fld full"><p class="sub" style="margin:0">팀 WBS 관리자 계정으로 한 번 로그인하면 이 기기에서 저장할 때마다 팀 WBS에 반영돼요.</p></div>
+    <div class="fld full"><button type="button" class="btn primary" id="tGoogle">Google 계정으로 로그인</button></div>
+    <div class="fld"><label for="tEmail">이메일</label><input id="tEmail" type="email" autocomplete="username"></div>
+    <div class="fld"><label for="tPw">비밀번호</label><input id="tPw" type="password" autocomplete="current-password"></div>`,
+   u?`<button class="btn" type="button" id="tOut">로그아웃</button><div class="spacer"></div><button class="btn" type="button" data-close>닫기</button><button class="btn primary" type="button" id="tNow">지금 동기화</button>`
+    :`<div class="spacer"></div><button class="btn" type="button" data-close>닫기</button><button class="btn primary" type="submit" form="edForm">로그인</button>`);
+  const g=$("#tGoogle");if(g)g.addEventListener("click",async()=>{try{await TFB.googleSignIn();closeEditor();toast("팀 WBS에 연결했습니다.")}catch(e){toast(e.message)}});
+  const f=$("#edForm");if(!u)f.addEventListener("submit",async ev=>{ev.preventDefault();try{await TFB.signIn($("#tEmail").value,$("#tPw").value);closeEditor();toast("팀 WBS에 연결했습니다.")}catch(e){toast(e.message)}});
+  const n=$("#tNow");if(n)n.addEventListener("click",()=>{saving.then(load)});
+  const o=$("#tOut");if(o)o.addEventListener("click",async()=>{await TFB.signOut();closeEditor();toast("팀 WBS 연결을 끊었습니다.")});
+}
+$("#teamBtn").addEventListener("click",()=>{if(!$("#editorRoot").firstChild)openTeam()});
+teamInit();
+/*/personal-only*/
 /* ---------- boot ---------- */
 render();
 async function load(){
   if(!cfg.token){loadedT=loadedP=true;readOnly=true;$("#sync").textContent="연결 안 됨";
     $("#notice").innerHTML='<div class="note warn">이 기기가 아직 연결되지 않았습니다. <a href="../#settings">My Dashboard</a>의 설정에서 GitHub 토큰을 연결하면 같은 키로 여기서도 업무를 보고 저장할 수 있습니다.</div>';render();return}
-  try{const {json}=await loadFile();applyData(json);loadedT=loadedP=true;readOnly=false;$("#notice").innerHTML="";setSync();render()}
+  try{const {json}=await loadFile();applyData(json);loadedT=loadedP=true;readOnly=false;$("#notice").innerHTML="";setSync();render();/*personal-only*/teamSyncSoon();/*/personal-only*/}
   catch(e){loadedT=loadedP=true;$("#sync").textContent="오류";$("#notice").innerHTML='<div class="note warn">'+esc(e.message)+'</div>';render()}
 }
 load();
