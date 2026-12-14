@@ -982,7 +982,7 @@ fromHash();
    팀 WBS에서 팀원이 고친 것은 여기로 오지 않음. 공통 코드는 ../wbs-team/fb.js */
 let TFB=null,fileAt="",teamT;const teamState={user:null,owner:false,last:"",err:"",running:false};
 async function teamInit(){
-  try{TFB=await import("../wbs-team/fb.js");if(!TFB.configured())return;await TFB.init()}catch(e){TFB=null;return}
+  try{TFB=await import("../wbs-team/fb.js?v=202612140920");if(!TFB.configured())return;await TFB.init()}catch(e){TFB=null;return}
   $("#teamBtn").hidden=false;
   TFB.onUser(u=>{teamState.user=u;teamState.owner=false;teamState.err="";teamDraw();if(u&&u.emailVerified)teamSyncSoon(300)});
 }

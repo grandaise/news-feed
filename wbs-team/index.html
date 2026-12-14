@@ -1060,7 +1060,7 @@ async function openMembers(){
 }
 async function boot(){
   gate("wait");drawMenu();
-  try{FB=await import("./fb.js");if(!FB.configured())throw new Error("팀 WBS가 아직 준비 중입니다. 관리자에게 문의해 주세요.");await FB.init()}
+  try{FB=await import("./fb.js?v=202612140920");if(!FB.configured())throw new Error("팀 WBS가 아직 준비 중입니다. 관리자에게 문의해 주세요.");await FB.init()}
   catch(e){gate("error",e.message||String(e));return}
   FB.onUser(u=>enter(u));
 }

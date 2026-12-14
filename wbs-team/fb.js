@@ -1,6 +1,6 @@
 /* 팀 WBS 공통 모듈: Firebase 로그인 + Firestore 읽기·쓰기 + 개인 WBS → 팀 WBS 단방향 동기화
    개인 WBS(/wbs/)와 팀 WBS(/wbs-team/)가 함께 씀. 데이터는 Firestore에만 있고 이 저장소에는 없음. */
-import {firebaseConfig} from "./firebase-config.js";
+import {firebaseConfig} from "./firebase-config.js?v=202612140920";
 
 const V = "13.5.0";
 const BASE = "https://www.gstatic.com/firebasejs/" + V + "/";
@@ -13,12 +13,12 @@ let A, F, app, auth, db;
 export const configured = () => !!(firebaseConfig && firebaseConfig.apiKey);
 
 export async function init() {
-  if (app) return;
+  if (app && A && auth) return;
   if (!configured()) throw new Error("팀 WBS가 아직 설정되지 않았습니다.");
   const [appM, authM, fsM] = await Promise.all([
     import(BASE + "firebase-app.js"), import(BASE + "firebase-auth.js"), import(BASE + "firebase-firestore.js")]);
   A = authM; F = fsM;
-  app = appM.initializeApp(firebaseConfig);
+  app = appM.getApps().length ? appM.getApp() : appM.initializeApp(firebaseConfig);
   auth = A.getAuth(app);
   db = F.getFirestore(app);
   const emu = new URLSearchParams(location.search).get("emu");
@@ -52,17 +52,30 @@ const AUTH_MSG = {
 export const errMsg = e => AUTH_MSG[e && e.code] || (e && e.message) || String(e);
 const wrap = p => p.catch(e => { throw Object.assign(new Error(errMsg(e)), {code: e && e.code}); });
 
-export const signIn = (email, pw) => wrap(A.signInWithEmailAndPassword(auth, email.trim(), pw));
+/* 로그인 함수를 부를 때 준비가 안 돼 있으면 다시 준비함 */
+const ready = async () => { if (!A || !auth) await init(); };
+export const signIn = async (email, pw) => { await ready(); return wrap(A.signInWithEmailAndPassword(auth, email.trim(), pw)); };
 export async function signUp(email, pw) {
+  await ready();
   const c = await wrap(A.createUserWithEmailAndPassword(auth, email.trim(), pw));
   await wrap(A.sendEmailVerification(c.user, {url: location.href.split("#")[0].split("?")[0]}));
   return c.user;
 }
 export const resendVerify = () => wrap(A.sendEmailVerification(auth.currentUser, {url: location.href.split("#")[0].split("?")[0]}));
-export const resetPw = email => wrap(A.sendPasswordResetEmail(auth, email.trim()));
+export const resetPw = async email => { await ready(); return wrap(A.sendPasswordResetEmail(auth, email.trim())); };
 /* 메일 인증 직후에는 로그인 토큰을 새로 받아야 보안 규칙이 '인증됨'으로 봄 */
 export const reloadUser = () => wrap(auth.currentUser.reload().then(() => auth.currentUser.getIdToken(true))).then(() => auth.currentUser);
-export const googleSignIn = () => wrap(A.signInWithPopup(auth, new A.GoogleAuthProvider()));
+/* 팝업이 막히거나 지원되지 않는 브라우저면 현재 창에서 구글 로그인 페이지로 이동 */
+export async function googleSignIn() {
+  await ready();
+  const p = new A.GoogleAuthProvider();
+  p.setCustomParameters({prompt: "select_account"});
+  try { return await A.signInWithPopup(auth, p); }
+  catch (e) {
+    if (["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/web-storage-unsupported"].includes(e && e.code)) return wrap(A.signInWithRedirect(auth, p));
+    throw Object.assign(new Error(errMsg(e)), {code: e && e.code});
+  }
+}
 export const signOut = () => A.signOut(auth);
 
 /* ---------- 권한 ---------- */
