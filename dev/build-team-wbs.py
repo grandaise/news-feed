@@ -28,12 +28,12 @@ def sub(old, new, count=1, regex=False):
 sub("<title>WBS</title>", "<title>팀 WBS</title>")
 sub('<meta name="apple-mobile-web-app-title" content="WBS">', '<meta name="apple-mobile-web-app-title" content="팀 WBS">')
 sub(r'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/>(?:<rect [^>]*/>)+</svg><span>WBS</span><svg class="sys-chev"',
-    '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5e5ce6"/><rect x="7" y="7" width="18" height="4.6" rx="2.3" fill="#fff"/><rect x="13.7" y="7" width="4.6" height="18" rx="2.3" fill="#fff"/></svg><span>팀 WBS</span><svg class="sys-chev"', regex=True)
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5e5ce6"/><rect x="7" y="8" width="12" height="4" rx="2" fill="#fff"/><rect x="11" y="14" width="13" height="4" rx="2" fill="#fff" fill-opacity=".8"/><rect x="15" y="20" width="10" height="4" rx="2" fill="#fff" fill-opacity=".6"/></svg><span>팀 WBS</span><svg class="sys-chev"', regex=True)
 sub('title="시스템 바꾸기"', 'title="계정 메뉴"')
 
-# 탭 아이콘: 개인 WBS와 구분되게 T 표시
-sub('<link rel="icon" href="../favicon.svg" type="image/svg+xml">', '<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">')
-sub('<link rel="apple-touch-icon" href="../apple-touch-icon.png">', '<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">')
+# 탭 아이콘: 개인 WBS와 같은 모양, 보라색
+sub('<link rel="icon" href="../favicon.svg" type="image/svg+xml">', '<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">')
+sub('<link rel="apple-touch-icon" href="../apple-touch-icon.png">', '<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">')
 
 # 강조색: 파랑 → 로고와 같은 보라 (분류·단계 색은 그대로)
 for a, b in [("--accent:#0071e3", "--accent:#5e5ce6"), ("--accent-soft:rgba(0,113,227,.1)", "--accent-soft:rgba(94,92,230,.1)"),
