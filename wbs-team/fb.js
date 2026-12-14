@@ -1,5 +1,5 @@
-/* 팀 WBS 공통 모듈: Firebase 로그인 + Firestore 읽기·쓰기 + 개인 WBS → 팀 WBS 단방향 동기화
-   개인 WBS(/wbs/)와 팀 WBS(/wbs-team/)가 함께 씀. 데이터는 Firestore에만 있고 이 저장소에는 없음. */
+/* 파트 WBS 공통 모듈: Firebase 로그인 + Firestore 읽기·쓰기 + 개인 WBS → 파트 WBS 단방향 동기화
+   개인 WBS(/wbs/)와 파트 WBS(/wbs-team/)가 함께 씀. 데이터는 Firestore에만 있고 이 저장소에는 없음. */
 import {firebaseConfig} from "./firebase-config.js?v=202612140920";
 
 const V = "13.5.0";
@@ -14,7 +14,7 @@ export const configured = () => !!(firebaseConfig && firebaseConfig.apiKey);
 
 export async function init() {
   if (app && A && auth) return;
-  if (!configured()) throw new Error("팀 WBS가 아직 설정되지 않았습니다.");
+  if (!configured()) throw new Error("파트 WBS가 아직 설정되지 않았습니다.");
   const [appM, authM, fsM] = await Promise.all([
     import(BASE + "firebase-app.js"), import(BASE + "firebase-auth.js"), import(BASE + "firebase-firestore.js")]);
   A = authM; F = fsM;
@@ -159,7 +159,7 @@ export async function saveDiff(before, after, who) {
   return commit(ops);
 }
 
-/* ---------- 개인 WBS → 팀 WBS 단방향 동기화 ----------
+/* ---------- 개인 WBS → 파트 WBS 단방향 동기화 ----------
    - 공유 대상: team:true 인 프로젝트와 그 안의 모든 업무, team:true 인 프로젝트 없는 업무
    - 팀 문서의 _base = 개인 WBS에서 마지막으로 보낸 값. 개인 값이 _base와 다른 칸만 팀 문서에 씀
      → 개인 쪽에서 안 바뀐 칸은 팀원이 고친 값이 그대로 남음

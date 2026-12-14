@@ -336,7 +336,7 @@ tr.is-done td{color:var(--faint)} tr.is-done .ttl{text-decoration:line-through}
       <button class="tab" role="tab" data-view="people" type="button">담당자</button>
     </nav>
     <div class="actions-top">
-      <!--personal-only--><button class="btn off" id="teamBtn" type="button" hidden>팀 WBS</button><!--/personal-only-->
+      <!--personal-only--><button class="btn off" id="teamBtn" type="button" hidden>파트 WBS</button><!--/personal-only-->
       <button class="btn primary" id="addProjBtn" type="button">+ 프로젝트</button>
       <button class="btn light" id="addBtn" type="button">+ 업무</button>
     </div>
@@ -631,7 +631,7 @@ function projRow(p,items){
   const fo=isFolded(p.id),sm=fo?projSummary(p.id):"";
   return `<tr class="proj ${fo?"folded":""}" data-proj="${esc(p.id)}" tabindex="0"><td colspan="8">
     <div class="pname"><button type="button" class="fold" data-fold="${esc(p.id)}" aria-expanded="${!fo}" aria-label="${fo?"세부 업무 펼치기":"세부 업무 접기"}">›</button>${esc(p.name)}${p.reqNo?` <span class="code">(${esc(p.reqNo)})</span>`:""}</div>
-    <div class="pmeta">${/*personal-only*/(p.team&&`<span class="teamtag" title="팀 WBS에 공유 중">팀 공유</span>`)||/*/personal-only*/""}<span class="cat" style="--cc:${catVar(p.category)}">${esc(p.category||"기타 업무")}</span>
+    <div class="pmeta">${/*personal-only*/(p.team&&`<span class="teamtag" title="파트 WBS에 공유 중">파트 공유</span>`)||/*/personal-only*/""}<span class="cat" style="--cc:${catVar(p.category)}">${esc(p.category||"기타 업무")}</span>
     ${p.dept?`<span class="sub">주관 ${esc(p.dept)}</span>`:""}${p.area?`<span class="sub">구분 ${esc(p.area)}</span>`:""}
     <span class="prog"><i><b style="width:${pr}%"></b></i>${pr}%</span>${link}${sm}${p.note&&!fo?`<span class="sub">${esc(p.note.split("\n")[0].slice(0,80))}</span>`:""}</div></td></tr>`;
 }
@@ -653,7 +653,7 @@ function mCard(p,items){
   return `<article class="mcard ${fo?"folded":""}"><div class="mhead" data-proj="${esc(p.id)}" tabindex="0">
     <button type="button" class="fold" data-fold="${esc(p.id)}" aria-expanded="${!fo}" aria-label="${fo?"세부 업무 펼치기":"세부 업무 접기"}">›</button>
     <div class="mtitle"><div class="pname">${esc(p.name)}${p.reqNo?` <span class="code">(${esc(p.reqNo)})</span>`:""}</div>
-    <div class="pmeta">${/*personal-only*/(p.team&&`<span class="teamtag" title="팀 WBS에 공유 중">팀 공유</span>`)||/*/personal-only*/""}<span class="cat" style="--cc:${catVar(p.category)}">${esc(p.category||"기타 업무")}</span>${p.dept?`<span class="sub">주관 ${esc(p.dept)}</span>`:""}<span class="prog"><i><b style="width:${pr}%"></b></i>${pr}%</span>${projSummary(p.id)}${link}</div></div></div>
+    <div class="pmeta">${/*personal-only*/(p.team&&`<span class="teamtag" title="파트 WBS에 공유 중">파트 공유</span>`)||/*/personal-only*/""}<span class="cat" style="--cc:${catVar(p.category)}">${esc(p.category||"기타 업무")}</span>${p.dept?`<span class="sub">주관 ${esc(p.dept)}</span>`:""}<span class="prog"><i><b style="width:${pr}%"></b></i>${pr}%</span>${projSummary(p.id)}${link}</div></div></div>
     ${fo?"":items.map(mTask).join("")+(readOnly?"":`<div class="maddrow"><button type="button" class="linkbtn" data-addto="${esc(p.id)}">+ 이 프로젝트에 업무 추가</button></div>`)}</article>`;
 }
 /* 접기: 전체 접기 상태(state.fold)에 프로젝트별 예외(foldEx)를 뒤집어 적용 */
@@ -855,7 +855,7 @@ function openTask(id,preset){
     <div class="fld"><label for="e_src">출처</label><select id="e_src" ${ro}>${opt(SOURCES.includes(t.source)?SOURCES:SOURCES.concat(t.source?[t.source]:[]),t.source)}</select></div>
     <div class="fld"><label for="e_link">링크</label><input id="e_link" value="${esc(t.link||"")}" placeholder="https://" ${ro}></div>
     <div class="fld full"><label for="e_note">메모</label><textarea id="e_note" placeholder="진행 상황, 요청자, 참고 사항" ${ro}>${esc(t.note||"")}</textarea></div>
-    ${/*personal-only*/`<div class="fld full" id="e_teamrow"><div class="chkrow"><label><input type="checkbox" id="e_team" ${t.team?"checked":""} ${ro}> 팀 WBS에도 공유 (프로젝트 없는 업무)</label></div></div>`||/*/personal-only*/""}
+    ${/*personal-only*/`<div class="fld full" id="e_teamrow"><div class="chkrow"><label><input type="checkbox" id="e_team" ${t.team?"checked":""} ${ro}> 파트 WBS에도 공유 (프로젝트 없는 업무)</label></div></div>`||/*/personal-only*/""}
     ${t.link&&/^https:\/\//.test(t.link)?`<div class="fld full"><a href="${esc(t.link)}" target="_blank" rel="noopener">링크 열기</a></div>`:""}`,
     `${id&&!readOnly?`<button class="btn danger" type="button" id="edDel">삭제</button>`:""}<div class="spacer"></div><button class="btn" type="button" data-close>취소</button>${readOnly?"":`<button class="btn primary" type="submit" form="edForm">${id?"저장":"추가"}</button>`}`);
   if(!id)setTimeout(()=>{const el=$("#e_title");el&&el.focus()},30);
@@ -901,14 +901,14 @@ function openProject(id){
     <div class="fld"><label for="p_cat">분류</label><select id="p_cat" ${ro}>${opt(CATS.map(c=>c.k),p.category)}</select></div>
     <div class="fld full"><label for="p_link">피그마·참고 링크</label><input id="p_link" value="${esc(p.link||"")}" placeholder="https://www.figma.com/..." ${ro}></div>
     <div class="fld full"><label for="p_note">메모</label><textarea id="p_note" placeholder="요청자, 목표 일정, 협의 사항" ${ro}>${esc(p.note||"")}</textarea></div>
-    ${/*personal-only*/(id?`<div class="fld full"><span class="lbl">팀 WBS</span>${p.team?`<div class="sub">팀 WBS에 공유 중이에요. 여기서 바꾼 칸은 팀 WBS에도 반영되고, 팀원이 바꾼 칸은 여기로 오지 않아요.</div>`:readOnly?`<div class="sub">공유하지 않은 프로젝트예요.</div>`:`<div><button type="button" class="btn" id="p_team">팀 프로젝트로 보내기</button></div><div class="sub">누르면 이 프로젝트와 안의 업무가 팀 WBS에 올라가요.</div>`}</div>`:`<div class="fld full"><div class="chkrow"><label><input type="checkbox" id="p_teamnew"> 팀 WBS에도 공유 (나중에 프로젝트 창에서 보낼 수도 있어요)</label></div></div>`)||/*/personal-only*/""}
+    ${/*personal-only*/(id?`<div class="fld full"><span class="lbl">파트 WBS</span>${p.team?`<div class="sub">파트 WBS에 공유 중이에요. 여기서 바꾼 칸은 파트 WBS에도 반영되고, 팀원이 바꾼 칸은 여기로 오지 않아요.</div>`:readOnly?`<div class="sub">공유하지 않은 프로젝트예요.</div>`:`<div><button type="button" class="btn" id="p_team">파트 WBS로 보내기</button></div><div class="sub">누르면 이 프로젝트와 안의 업무가 파트 WBS에 올라가요.</div>`}</div>`:`<div class="fld full"><div class="chkrow"><label><input type="checkbox" id="p_teamnew"> 파트 WBS에도 공유 (나중에 프로젝트 창에서 보낼 수도 있어요)</label></div></div>`)||/*/personal-only*/""}
     ${id?"":`<div class="fld full"><span class="lbl">단계 업무 함께 만들기</span><div class="chkrow">${STAGES.slice(0,4).map(s=>`<label><input type="checkbox" class="p_st" value="${s.k}" checked> ${s.k}</label>`).join("")}</div></div>
     <div class="fld full"><label for="p_due">최종 완료 목표일 (선택)</label><input id="p_due" type="date"></div>`}`,
     `${id&&!readOnly?`<button class="btn danger" type="button" id="edDel">삭제</button>`:""}<div class="spacer"></div><button class="btn" type="button" data-close>취소</button>${readOnly?"":`<button class="btn primary" type="submit" form="edForm">${id?"저장":"추가"}</button>`}`);
   if(!id)setTimeout(()=>{const el=$("#p_name");el&&el.focus()},30);
   /*personal-only*/const ptb=$("#p_team");if(ptb)ptb.addEventListener("click",async()=>{ptb.disabled=true;
-    const ok=await mutate("팀 프로젝트로 보내기: "+p.name,d=>{const x=d.projects.find(q=>q.id===id);if(!x)throw new Error("다른 기기에서 삭제된 프로젝트입니다.");x.team=true;x.updatedAt=now();return true});
-    if(ok){closeEditor();toast(TFB&&teamState.user?"팀 WBS로 보냈습니다.":"팀 공유로 표시했습니다. 위 '팀 WBS' 버튼으로 연결하면 올라갑니다.")}else ptb.disabled=false});/*/personal-only*/
+    const ok=await mutate("파트 WBS로 보내기: "+p.name,d=>{const x=d.projects.find(q=>q.id===id);if(!x)throw new Error("다른 기기에서 삭제된 프로젝트입니다.");x.team=true;x.updatedAt=now();return true});
+    if(ok){closeEditor();toast(TFB&&teamState.user?"파트 WBS로 보냈습니다.":"파트 공유로 표시했습니다. 위 '파트 WBS' 버튼으로 연결하면 올라갑니다.")}else ptb.disabled=false});/*/personal-only*/
   $("#edForm").addEventListener("submit",async ev=>{ev.preventDefault();
     const data={name:$("#p_name").value.trim(),year:$("#p_year").value,dept:$("#p_dept").value.trim(),area:$("#p_area").value,category:$("#p_cat").value,link:$("#p_link").value.trim(),note:$("#p_note").value.trim()};
     if(!data.name){$("#p_name").focus();return}
@@ -979,9 +979,9 @@ let rT;window.addEventListener("resize",()=>{clearTimeout(rT);rT=setTimeout(()=>
 fromHash();
 
 /*personal-only*/
-/* ---------- 팀 WBS 단방향 동기화 (개인 → 팀) ----------
-   개인 WBS를 저장하거나 불러올 때마다, 공유 표시된 프로젝트·업무에서 바뀐 칸만 팀 WBS(Firebase)로 보냄.
-   팀 WBS에서 팀원이 고친 것은 여기로 오지 않음. 공통 코드는 ../wbs-team/fb.js */
+/* ---------- 파트 WBS 단방향 동기화 (개인 → 팀) ----------
+   개인 WBS를 저장하거나 불러올 때마다, 공유 표시된 프로젝트·업무에서 바뀐 칸만 파트 WBS(Firebase)로 보냄.
+   파트 WBS에서 팀원이 고친 것은 여기로 오지 않음. 공통 코드는 ../wbs-team/fb.js */
 let TFB=null,fileAt="",teamT;const teamState={user:null,owner:false,last:"",err:"",running:false};
 async function teamInit(){
   try{TFB=await import("../wbs-team/fb.js?v=202612140920");if(!TFB.configured())return;await TFB.init()}catch(e){TFB=null;return}
@@ -989,8 +989,8 @@ async function teamInit(){
   TFB.onUser(u=>{teamState.user=u;teamState.owner=false;teamState.err="";teamDraw();if(u&&u.emailVerified)teamSyncSoon(300)});
 }
 function teamDraw(){const b=$("#teamBtn");if(!b)return;const s=teamState;
-  b.textContent=!s.user?"팀 WBS 연결":s.running?"팀 동기화 중":s.err?"팀 동기화 오류":"팀 WBS";b.classList.toggle("off",!s.user);b.classList.toggle("busy",!!s.running);b.classList.toggle("err",!!s.err);
-  b.title=s.err||(s.last?"마지막 동기화 "+s.last:"팀 WBS");const st=$("#teamStatus");if(st)st.textContent=teamStatusText()}
+  b.textContent=!s.user?"파트 WBS 연결":s.running?"파트 동기화 중":s.err?"파트 동기화 오류":"파트 WBS";b.classList.toggle("off",!s.user);b.classList.toggle("busy",!!s.running);b.classList.toggle("err",!!s.err);
+  b.title=s.err||(s.last?"마지막 동기화 "+s.last:"파트 WBS");const st=$("#teamStatus");if(st)st.textContent=teamStatusText()}
 function teamStatusText(){const s=teamState;return s.running?"동기화하는 중…":s.err?"오류: "+s.err:s.last?"마지막 동기화 "+s.last:"아직 동기화하지 않았어요."}
 function teamSyncSoon(ms){if(!TFB)return;clearTimeout(teamT);teamT=setTimeout(teamSync,ms==null?1200:ms)}
 async function teamSync(){
@@ -1001,25 +1001,25 @@ async function teamSync(){
     if(!s.owner){const a=await TFB.access();if(!a.owner)await TFB.claimOwner();s.owner=true}
     const r=await TFB.syncPersonal({projects,tasks,updatedAt:fileAt},TFB.emailOf(s.user));
     s.last=new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})+(r.skipped?" (이 기기 데이터가 예전 것이라 건너뜀)":r.add+r.upd+r.del?` · 추가 ${r.add} · 수정 ${r.upd} · 삭제 ${r.del}`:" · 바뀐 것 없음");
-  }catch(e){s.err=e.code==="permission-denied"?"이 계정은 팀 WBS 관리자가 아닙니다.":TFB.errMsg(e)}
+  }catch(e){s.err=e.code==="permission-denied"?"이 계정은 파트 WBS 관리자가 아닙니다.":TFB.errMsg(e)}
   s.running=false;teamDraw();
 }
 function openTeam(){
   const u=teamState.user;
-  panel("팀 WBS 연결",u?`<div class="fld full"><p class="sub" style="margin:0">공유 표시된 프로젝트에서 여기서 바꾼 칸만 팀 WBS로 보내요. 팀원이 팀 WBS에서 고친 칸은 여기로 오지 않고, 여기서 다시 바꾸지 않는 한 그대로 남아요.</p></div>
+  panel("파트 WBS 연결",u?`<div class="fld full"><p class="sub" style="margin:0">공유 표시된 프로젝트에서 여기서 바꾼 칸만 파트 WBS로 보내요. 팀원이 파트 WBS에서 고친 칸은 여기로 오지 않고, 여기서 다시 바꾸지 않는 한 그대로 남아요.</p></div>
     <div class="fld full"><span class="lbl">로그인 계정</span><div>${esc(u.email||"")}${u.emailVerified?"":" (메일 인증 필요)"}</div></div>
     <div class="fld full"><span class="lbl">상태</span><div id="teamStatus">${esc(teamStatusText())}</div></div>
-    <div class="fld full"><a href="../wbs-team/" target="_blank" rel="noopener">팀 WBS 열기 · 팀원 관리</a></div>`
-   :`<div class="fld full"><p class="sub" style="margin:0">팀 WBS 관리자 계정으로 한 번 로그인하면 이 기기에서 저장할 때마다 팀 WBS에 반영돼요.</p></div>
+    <div class="fld full"><a href="../wbs-team/" target="_blank" rel="noopener">파트 WBS 열기 · 팀원 관리</a></div>`
+   :`<div class="fld full"><p class="sub" style="margin:0">파트 WBS 관리자 계정으로 한 번 로그인하면 이 기기에서 저장할 때마다 파트 WBS에 반영돼요.</p></div>
     <div class="fld full"><button type="button" class="btn primary" id="tGoogle">Google 계정으로 로그인</button></div>
     <div class="fld"><label for="tEmail">이메일</label><input id="tEmail" type="email" autocomplete="username"></div>
     <div class="fld"><label for="tPw">비밀번호</label><input id="tPw" type="password" autocomplete="current-password"></div>`,
    u?`<button class="btn" type="button" id="tOut">로그아웃</button><div class="spacer"></div><button class="btn" type="button" data-close>닫기</button><button class="btn primary" type="button" id="tNow">지금 동기화</button>`
     :`<div class="spacer"></div><button class="btn" type="button" data-close>닫기</button><button class="btn primary" type="submit" form="edForm">로그인</button>`);
-  const g=$("#tGoogle");if(g)g.addEventListener("click",async()=>{try{await TFB.googleSignIn();closeEditor();toast("팀 WBS에 연결했습니다.")}catch(e){toast(e.message)}});
-  const f=$("#edForm");if(!u)f.addEventListener("submit",async ev=>{ev.preventDefault();try{await TFB.signIn($("#tEmail").value,$("#tPw").value);closeEditor();toast("팀 WBS에 연결했습니다.")}catch(e){toast(e.message)}});
+  const g=$("#tGoogle");if(g)g.addEventListener("click",async()=>{try{await TFB.googleSignIn();closeEditor();toast("파트 WBS에 연결했습니다.")}catch(e){toast(e.message)}});
+  const f=$("#edForm");if(!u)f.addEventListener("submit",async ev=>{ev.preventDefault();try{await TFB.signIn($("#tEmail").value,$("#tPw").value);closeEditor();toast("파트 WBS에 연결했습니다.")}catch(e){toast(e.message)}});
   const n=$("#tNow");if(n)n.addEventListener("click",()=>{saving.then(load)});
-  const o=$("#tOut");if(o)o.addEventListener("click",async()=>{await TFB.signOut();closeEditor();toast("팀 WBS 연결을 끊었습니다.")});
+  const o=$("#tOut");if(o)o.addEventListener("click",async()=>{await TFB.signOut();closeEditor();toast("파트 WBS 연결을 끊었습니다.")});
 }
 $("#teamBtn").addEventListener("click",()=>{if(!$("#editorRoot").firstChild)openTeam()});
 teamInit();

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""개인 WBS(wbs/index.html)를 바탕으로 팀 WBS(wbs-team/index.html)를 만든다.
+"""개인 WBS(wbs/index.html)를 바탕으로 파트 WBS(wbs-team/index.html)를 만든다.
 
-개인 WBS 화면을 고친 뒤 이 스크립트를 다시 돌리면 팀 WBS에도 같은 화면 변경이 들어간다.
+개인 WBS 화면을 고친 뒤 이 스크립트를 다시 돌리면 파트 WBS에도 같은 화면 변경이 들어간다.
 바뀌는 것: 제목, 시스템 메뉴(→ 계정 메뉴), 저장 방식(GitHub → Firebase), 로그인 화면, 업무 번호(T-),
-개인 WBS 전용 기능(팀 공유 버튼·동기화 버튼) 제거.
+개인 WBS 전용 기능(파트 공유 버튼·동기화 버튼) 제거.
     python3 dev/build-team-wbs.py
 """
 import pathlib, re, sys
@@ -25,10 +25,10 @@ def sub(old, new, count=1, regex=False):
 
 
 # 1) 제목
-sub("<title>WBS</title>", "<title>팀 WBS</title>")
-sub('<meta name="apple-mobile-web-app-title" content="WBS">', '<meta name="apple-mobile-web-app-title" content="팀 WBS">')
+sub("<title>WBS</title>", "<title>파트 WBS</title>")
+sub('<meta name="apple-mobile-web-app-title" content="WBS">', '<meta name="apple-mobile-web-app-title" content="파트 WBS">')
 sub(r'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/>(?:<rect [^>]*/>)+</svg><span>WBS</span><svg class="sys-chev"',
-    '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5e5ce6"/><rect x="7" y="8" width="12" height="4" rx="2" fill="#fff"/><rect x="11" y="14" width="13" height="4" rx="2" fill="#fff" fill-opacity=".8"/><rect x="15" y="20" width="10" height="4" rx="2" fill="#fff" fill-opacity=".6"/></svg><span>팀 WBS</span><svg class="sys-chev"', regex=True)
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5e5ce6"/><rect x="7" y="8" width="12" height="4" rx="2" fill="#fff"/><rect x="11" y="14" width="13" height="4" rx="2" fill="#fff" fill-opacity=".8"/><rect x="15" y="20" width="10" height="4" rx="2" fill="#fff" fill-opacity=".6"/></svg><span>파트 WBS</span><svg class="sys-chev"', regex=True)
 sub('title="시스템 바꾸기"', 'title="계정 메뉴"')
 
 # 탭 아이콘: 개인 WBS와 같은 모양, 보라색
@@ -54,7 +54,7 @@ sub(r"/\*personal-only\*/.*?/\*/personal-only\*/", "", count=0, regex=True)
 
 # 4) 로그인 화면 자리와 스타일
 sub('<main class="wrap">\n', '<main class="wrap">\n  <div id="gate" hidden></div>\n')
-sub("</style>", """/* ---------- 팀 WBS: 로그인 화면 ---------- */
+sub("</style>", """/* ---------- 파트 WBS: 로그인 화면 ---------- */
 body.gated main>:not(#gate){display:none!important}
 body.gated .top .tabs,body.gated .actions-top{visibility:hidden}
 #gate{max-width:420px;margin:48px auto}
@@ -117,7 +117,7 @@ function gate(kind,msg){
   document.body.classList.add("gated");readOnly=true;
   const g=$("#gate");g.hidden=false;
   const H={
-    login:`<div class="panel-card"><h2>팀 WBS 로그인</h2><p>관리자가 등록한 이메일로 로그인하세요. 처음이면 같은 이메일로 계정을 만든 뒤 메일 인증을 해 주세요.</p>
+    login:`<div class="panel-card"><h2>파트 WBS 로그인</h2><p>관리자가 등록한 이메일로 로그인하세요. 처음이면 같은 이메일로 계정을 만든 뒤 메일 인증을 해 주세요.</p>
       <form id="gForm" autocomplete="on"><input id="gEmail" type="email" placeholder="이메일" autocomplete="username" required>
       <input id="gPw" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password" required>
       <div class="err" id="gErr" role="alert">${esc(msg||"")}</div>
@@ -132,7 +132,7 @@ function gate(kind,msg){
     denied:`<div class="panel-card"><h2>아직 팀원으로 등록되지 않았어요</h2><p><b>${esc(me)}</b> 주소를 관리자에게 알려 주고 등록을 요청하세요. 등록되면 아래 버튼으로 다시 확인할 수 있어요.</p>
       <div class="err" id="gErr" role="alert">${esc(msg||"")}</div>
       <button class="btn primary" type="button" data-g="recheck">다시 확인</button><button class="btn" type="button" data-g="out">다른 계정으로 로그인</button></div>`,
-    error:`<div class="panel-card"><h2>팀 WBS를 열 수 없어요</h2><p>${esc(msg||"")}</p><button class="btn primary" type="button" data-g="recheck">다시 시도</button></div>`,
+    error:`<div class="panel-card"><h2>파트 WBS를 열 수 없어요</h2><p>${esc(msg||"")}</p><button class="btn primary" type="button" data-g="recheck">다시 시도</button></div>`,
     wait:`<div class="panel-card"><p>확인하는 중…</p></div>`
   };
   g.innerHTML=H[kind]||H.error;$("#sync").textContent=kind==="wait"?"불러오는 중":"로그인 필요";
@@ -179,7 +179,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-menu
   if(b.dataset.menu==="out"){await FB.signOut();toast("로그아웃했습니다.")}
   else if(b.dataset.menu==="members")openMembers()});
 async function openMembers(){
-  panel("팀원 관리",`<div class="fld full"><p class="sub" style="margin:0">여기 등록된 이메일만 팀 WBS에 들어올 수 있어요. 팀원은 그 이메일로 계정을 만들고 메일 인증을 하면 됩니다. 관리자(${esc(me)})는 등록하지 않아도 들어올 수 있어요.</p></div>
+  panel("팀원 관리",`<div class="fld full"><p class="sub" style="margin:0">여기 등록된 이메일만 파트 WBS에 들어올 수 있어요. 팀원은 그 이메일로 계정을 만들고 메일 인증을 하면 됩니다. 관리자(${esc(me)})는 등록하지 않아도 들어올 수 있어요.</p></div>
     <div class="fld"><label for="m_email">이메일</label><input id="m_email" type="email" placeholder="name@company.com" required></div>
     <div class="fld"><label for="m_name">이름 (선택)</label><input id="m_name" placeholder="홍길동"></div>
     <div class="fld full"><span class="lbl">등록된 팀원</span><div id="memList" class="sub">불러오는 중…</div></div>`,
@@ -195,7 +195,7 @@ async function openMembers(){
 }
 async function boot(){
   gate("wait");drawMenu();
-  try{FB=await import("./fb.js?v=202612140920");if(!FB.configured())throw new Error("팀 WBS가 아직 준비 중입니다. 관리자에게 문의해 주세요.");await FB.init()}
+  try{FB=await import("./fb.js?v=202612140920");if(!FB.configured())throw new Error("파트 WBS가 아직 준비 중입니다. 관리자에게 문의해 주세요.");await FB.init()}
   catch(e){gate("error",e.message||String(e));return}
   FB.onUser(u=>enter(u));
 }
