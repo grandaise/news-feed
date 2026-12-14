@@ -30,6 +30,10 @@ sub('<meta name="apple-mobile-web-app-title" content="WBS">', '<meta name="apple
 sub('<span>WBS</span><svg class="sys-chev"', '<span>팀 WBS</span><svg class="sys-chev"')
 sub('title="시스템 바꾸기"', 'title="계정 메뉴"')
 
+# 탭 아이콘: 개인 WBS와 구분되게 T 표시
+sub('<link rel="icon" href="../favicon.svg" type="image/svg+xml">', '<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">')
+sub('<link rel="apple-touch-icon" href="../apple-touch-icon.png">', '<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">')
+
 # 2) 시스템 메뉴(개인 대시보드·포트폴리오 링크) → 계정 메뉴(내용은 스크립트가 채움)
 sub(r'<div class="sys-menu" id="sysMenu" role="menu" hidden>.*?</div>\n',
     '<div class="sys-menu" id="sysMenu" role="menu" hidden></div>\n', regex=True)
