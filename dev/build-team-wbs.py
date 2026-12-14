@@ -35,6 +35,12 @@ sub('title="시스템 바꾸기"', 'title="계정 메뉴"')
 sub('<link rel="icon" href="../favicon.svg" type="image/svg+xml">', '<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">')
 sub('<link rel="apple-touch-icon" href="../apple-touch-icon.png">', '<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">')
 
+# 강조색: 파랑 → 로고와 같은 보라 (분류·단계 색은 그대로)
+for a, b in [("--accent:#0071e3", "--accent:#5e5ce6"), ("--accent-soft:rgba(0,113,227,.1)", "--accent-soft:rgba(94,92,230,.1)"),
+             ("--accent-2:#4c9df0", "--accent-2:#8583f0"), ("--accent:#2997ff", "--accent:#7d7aff"),
+             ("--accent-soft:rgba(41,151,255,.16)", "--accent-soft:rgba(125,122,255,.18)"), ("--accent-2:#64b3ff", "--accent-2:#a5a3ff")]:
+    sub(a, b, count=0)
+
 # 2) 시스템 메뉴(개인 대시보드·포트폴리오 링크) → 계정 메뉴(내용은 스크립트가 채움)
 sub(r'<div class="sys-menu" id="sysMenu" role="menu" hidden>.*?</div>\n',
     '<div class="sys-menu" id="sysMenu" role="menu" hidden></div>\n', regex=True)
