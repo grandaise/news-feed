@@ -27,7 +27,8 @@ def sub(old, new, count=1, regex=False):
 # 1) 제목
 sub("<title>WBS</title>", "<title>팀 WBS</title>")
 sub('<meta name="apple-mobile-web-app-title" content="WBS">', '<meta name="apple-mobile-web-app-title" content="팀 WBS">')
-sub('<span>WBS</span><svg class="sys-chev"', '<span>팀 WBS</span><svg class="sys-chev"')
+sub(r'<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/>(?:<rect [^>]*/>)+</svg><span>WBS</span><svg class="sys-chev"',
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5e5ce6"/><rect x="7" y="7" width="18" height="4.6" rx="2.3" fill="#fff"/><rect x="13.7" y="7" width="4.6" height="18" rx="2.3" fill="#fff"/></svg><span>팀 WBS</span><svg class="sys-chev"', regex=True)
 sub('title="시스템 바꾸기"', 'title="계정 메뉴"')
 
 # 탭 아이콘: 개인 WBS와 구분되게 T 표시
