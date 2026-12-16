@@ -48,7 +48,7 @@
   - 네이버·다음: my-data의 수집기가 IMAP으로 받아 AES-256-GCM으로 암호화해 저장 → 사이트에서 '메일 암호'(MAIL_KEY와 같은 값)로 복호화.
   - 읽음 동기화: 사이트가 `my-data/mail/seen-queue.json`에 id를 모으고 약 10분 뒤 mail.yml 실행 → 수집기가 IMAP에 \Seen 표시, 처리한 id는 `seen-done.json`.
   - 더 많은 메일 보기: Gmail은 바로 더 읽고, 네이버·다음은 `my-data/mail/more.json`에 요청을 남긴 뒤 mail.yml 실행 (1~2분, 요청 후 7일 유지).
-- WBS: 대시보드와 같은 토큰으로 `my-data/wbs.json`(projects, tasks)을 읽고 씀. 상태는 예정·제작중·검토중·수정중·완료, 직군은 기획·디자인·퍼블·개발. 프로젝트마다 연도가 있음. 왼쪽 위 제목 메뉴로 대시보드·포트폴리오와 오감 (세 화면 모두 같은 메뉴, 항목을 바꾸면 세 파일 모두 고침).
+- WBS: 대시보드와 같은 토큰으로 `my-data/wbs.json`(projects, tasks)을 읽고 씀. 상태는 예정·제작중·검토중·수정중·완료, 직군은 기획·디자인·퍼블·개발. 프로젝트마다 연도가 있음. 왼쪽 위 제목 메뉴로 대시보드·포트폴리오·My Point와 오감 (네 화면 모두 같은 메뉴, 항목을 바꾸면 `index.html`·`wbs/index.html`·`portfolio/index.html`과 별도 저장소 grandaise/mypoint의 `index.html`까지 모두 고침). My Point(`/mypoint/`)는 네이버페이·링크부 클릭 적립 모음으로, 이 대시보드와 같은 디자인을 씀.
 - 팀 WBS: 데이터는 Firebase Firestore(`members`·`projects`·`tasks`·`gone`·`meta`)에만 있음. 로그인은 이메일+비밀번호(메일 인증) 또는 Google, `members`에 등록된 이메일과 관리자만 읽고 씀(보안 규칙 원본: my-data `team-wbs/firestore.rules`). 개인 WBS가 불러오거나 저장할 때마다 관리자 계정으로 팀 데이터와 맞춤: 공유 표시(`team:true`)된 프로젝트와 그 안 업무, `team:true`인 프로젝트 없는 업무만 보냄. 팀 문서의 `_base`(마지막으로 보낸 개인 값)와 비교해 **개인 쪽에서 바뀐 칸만** 씀 → 팀원이 고친 다른 칸은 남음. 팀 수정은 개인 WBS로 오지 않음(단방향). 개인에서 지우면 팀에서도 지우고, 팀원이 지운 개인 항목은 `gone`에 남겨 되살리지 않음.
 - 구글 캘린더 '지금 동기화' 버튼: my-data의 gcal.yml을 실행하고 gcal.json이 바뀔 때까지 최대 5분 확인.
 - 실거래가: API가 12개월 모두 실패하면 이전 자료를 유지하고 `stale`(마지막 정상 수집 시각)을 남김 → 화면에 안내 문구.
