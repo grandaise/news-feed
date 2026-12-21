@@ -47,11 +47,23 @@ function parseRss(xml) {
 async function fetchKeyword(keyword) {
   const q = encodeURIComponent(`"${keyword}" when:2d`);
   const url = `https://news.google.com/rss/search?q=${q}&hl=ko&gl=KR&ceid=KR:ko`;
-  const res = await fetch(url, {
-    headers: { "User-Agent": "Mozilla/5.0 (news-feed RSS collector)" },
-  });
-  if (!res.ok) throw new Error(`${keyword}: HTTP ${res.status}`);
-  return parseRss(await res.text());
+  // Google 뉴스가 잠깐 503(서버 과부하)·429(요청 과다)를 줄 때가 있어 최대 3번까지 간격을 두고 다시 시도
+  const waits = [0, 5000, 20000];
+  let last;
+  for (const w of waits) {
+    if (w) await new Promise((r) => setTimeout(r, w));
+    try {
+      const res = await fetch(url, {
+        headers: { "User-Agent": "Mozilla/5.0 (news-feed RSS collector)" },
+      });
+      if (res.ok) return parseRss(await res.text());
+      last = new Error(`${keyword}: HTTP ${res.status}`);
+      if (res.status !== 429 && res.status < 500) break; // 404 등은 다시 해도 같음
+    } catch (e) {
+      last = new Error(`${keyword}: ${e.message}`); // 연결 끊김 등
+    }
+  }
+  throw last;
 }
 
 const normTitle = (t) => t.replace(/\s+/g, "").replace(/[^\p{L}\p{N}]/gu, "");
