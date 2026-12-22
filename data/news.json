@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T01:53:28.405Z",
+ "updatedAt": "2026-12-22T02:35:00.853Z",
  "keywords": {
   "현대리바트": [
    {
@@ -1011,30 +1011,6 @@
     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9BMzJ4eHFwaTVIMG5CTzhoZ25JTFFETDdVdnFWQ1ZrWTJmR2lIS3JiWTdBUjlDcFFNaHRndG1RczBZM3E5N0lCSEFXQ1ljR1g3Qkx5S0RZNTZEeDU3UkRDY0hxalFGVFlORWc0?oc=5",
     "source": "퍼블릭뉴스통신",
     "publishedAt": "2026-12-15T03:08:35.000Z"
-   },
-   {
-    "title": "한샘, 지역사회공헌 평가 2년 연속 최고 등급",
-    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9oS0Z5ZXVJaV9VdHp3dVpxWk5nOFFYR1pCWmV4YmFfTkdOdzZrNTBXUXhJMVN1Rzg0MkY5cW1UemZtRUlsVDdReFlEZ1hoNlBFOWVjOTdMWjRjd08xY0VtcGZNUDFScFhSVnRB0gFvQVVfeXFMTlozRjRxZ2pEZlhrSmNveUVFeUpxVVBfNk1ZR2ZDUHMzUnFOdkxmT2dpVHRRdnJzUUctWjd0UEtwa0c5SVpQR2V5b09iZG55THRvb1dnNEIxeUQwSDF1M092OGlQNkpraEZrRU1id1Br?oc=5",
-    "source": "더퍼블릭",
-    "publishedAt": "2026-12-15T02:26:35.000Z"
-   },
-   {
-    "title": "한부모 가정부터 시각장애인까지 맞춤형 설계···한샘, 지역사회공헌 인정제 2년 연속 S등급",
-    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE42MktvNGt0SG8teDlIZi1zOE91MC1qbTJqZFFmZXVPbXdBblBXamdfc3ZkQzhVbk5tM3BpdWZmOWNHNHVENHRDSWFvVE0xRElTbDN6YVE4WnE2ZmVJZE9rT1J2WGQ?oc=5",
-    "source": "열린뉴스통신",
-    "publishedAt": "2026-12-15T02:03:43.000Z"
-   },
-   {
-    "title": "한샘 ‘2026 지역사회공헌 인정제’ 6년 연속 선정",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0wTDlRWUdQOEJzUFEzVDRTOTVoQ1E1NTFyQmw2ZnhpdS1GRDhJZnVUT08wQTVzZURkeFR1bHZZdzBlM3htZTZSUTlhR29oYl9ZcjR5OEhCZ2I1Qk5ibTUwZUNPcFZZaXNoaXFqZVlWTmTSAXRBVV95cUxPUl9lTzZ1SUpxLU1FWWo0Y3FCdEowN2s3dFFWZVIyeHpJRVZ1TG5jZ0k2Ry1hajdCbjBNTFVZU1JObElqdzZVMU1FSjdaZk8tTVJieTR4SVpaNHZoLVpJRXZMN0hkLVI3NkNIODJsRkJhQUtyaw?oc=5",
-    "source": "뉴스클레임",
-    "publishedAt": "2026-12-15T02:00:49.000Z"
-   },
-   {
-    "title": "한샘, 취약계층 공간 1090곳 바꿨다···사회공헌 6년 연속 인정",
-    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBkdGo5X1hDVzJaT2pBWW9xTlM0WVRicnFLQ1RpSzBZQU9MYXNXbW5OV0NXbkh1YkRCWkxNWGhycmVzUFk1SEgxYTZUVFM5U2hScFd0Wm9HYXBJTHZQNmJPRElQZ1d2VklLV3M5Mg?oc=5",
-    "source": "스마트비즈",
-    "publishedAt": "2026-12-15T01:55:08.000Z"
    }
   ],
   "신세계까사": [
@@ -4140,5 +4116,16 @@
     "publishedAt": "2026-12-17T04:31:54.000Z"
    }
   ]
+ },
+ "errors": {
+  "현대리바트": "현대리바트: HTTP 503",
+  "한샘": "한샘: HTTP 503",
+  "신세계까사": "신세계까사: HTTP 503",
+  "금리": "금리: HTTP 503",
+  "인동선": "인동선: HTTP 503",
+  "동인선": "동인선: HTTP 503",
+  "인덕원역": "인덕원역: HTTP 503",
+  "AI": "AI: HTTP 503",
+  "일룸": "일룸: HTTP 503"
  }
 }
