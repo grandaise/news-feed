@@ -68,6 +68,14 @@ export const reloadUser = () => wrap(auth.currentUser.reload().then(() => auth.c
 /* 구글 로그인은 팝업으로만 함. 현재 창 이동(redirect) 방식은 로그인 처리 주소(firebaseapp.com)와 이 사이트 주소가 달라서
    휴대폰 브라우저·카카오톡 안 브라우저에서 "missing initial state" 오류가 나므로 쓰지 않음 */
 export const inApp = () => /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|; wv\)/i.test(navigator.userAgent);
+/* 휴대폰용 Google 로그인: Google이 직접 주는 로그인 표(ID 토큰)로 Firebase에 로그인.
+   firebaseapp.com 중간 페이지를 거치지 않아서 iPhone Chrome 등에서 나는 "missing initial state" 오류를 피함.
+   Google Cloud 콘솔의 OAuth 웹 클라이언트에 https://grandaise.github.io 가 승인된 자바스크립트 원본으로 등록돼 있어야 함 */
+export const GOOGLE_CLIENT_ID = "57837542302-bjvrepne6uqs16te9tajq0fm4iehh800.apps.googleusercontent.com";
+export async function googleIdToken(idToken) {
+  await ready();
+  return wrap(A.signInWithCredential(auth, A.GoogleAuthProvider.credential(idToken)));
+}
 export async function googleSignIn() {
   if (inApp()) throw Object.assign(new Error("앱 안의 브라우저에서는 Google 로그인이 안 됩니다. Safari나 Chrome에서 열거나, 이메일과 비밀번호로 로그인해 주세요."), {code: "inapp"});
   await ready();

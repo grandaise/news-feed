@@ -139,7 +139,7 @@ function gate(kind,msg){
       <button class="btn primary" type="submit" data-g="in">로그인</button>
       <div class="row"><button class="btn" type="button" data-g="up">처음이에요 (계정 만들기)</button></div>
       <button class="linkbtn" type="button" data-g="reset">비밀번호를 잊었어요</button>
-      <div class="or">또는</div><button class="btn" type="button" data-g="google">Google 계정으로 로그인</button></form></div>`,
+      <div class="or">또는</div>${GSI?`<div id="gsiBtn" style="display:flex;justify-content:center;min-height:44px"></div>`:`<button class="btn" type="button" data-g="google">Google 계정으로 로그인</button>`}</form></div>`,
     verify:`<div class="panel-card"><h2>메일 인증이 필요해요</h2><p><b>${esc(me)}</b>(으)로 보낸 인증 메일의 링크를 누른 뒤 아래 버튼을 눌러 주세요. 메일이 안 보이면 스팸함도 확인해 주세요.</p>
       <div class="err" id="gErr" role="alert">${esc(msg||"")}</div>
       <button class="btn primary" type="button" data-g="verified">인증했어요</button>
@@ -151,7 +151,20 @@ function gate(kind,msg){
     wait:`<div class="panel-card"><p>확인하는 중…</p></div>`
   };
   g.innerHTML=H[kind]||H.error;$("#sync").textContent=kind==="wait"?"불러오는 중":"로그인 필요";
-  const f=$("#gEmail");if(f)setTimeout(()=>f.focus(),30);
+  const f=$("#gEmail");if(f&&!GSI)setTimeout(()=>f.focus(),30);
+  if(kind==="login"&&GSI)mountGsi();
+}
+/* 휴대폰(앱 안 브라우저 제외)에서는 Google이 직접 그려 주는 로그인 버튼을 씀 (fb.js의 googleIdToken 설명 참고) */
+const GSI=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)&&!/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|; wv\)/i.test(navigator.userAgent);
+let gsiLoad=null;
+function mountGsi(){
+  const box=$("#gsiBtn");if(!box)return;
+  gsiLoad=gsiLoad||new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.async=true;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+  gsiLoad.then(()=>{
+    google.accounts.id.initialize({client_id:FB.GOOGLE_CLIENT_ID,ux_mode:"popup",auto_select:false,
+      callback:async r=>{try{await FB.googleIdToken(r.credential)}catch(e){gErr(e.message)}}});
+    const b=$("#gsiBtn");if(b)google.accounts.id.renderButton(b,{type:"standard",theme:"outline",size:"large",shape:"pill",text:"signin_with",locale:"ko",width:Math.min(360,b.clientWidth||320)});
+  }).catch(()=>{const b=$("#gsiBtn");if(b)b.outerHTML=`<button class="btn" type="button" data-g="google">Google 계정으로 로그인</button>`});
 }
 function ungate(){document.body.classList.remove("gated");$("#gate").hidden=true;$("#gate").innerHTML=""}
 const gErr=m=>{const e=$("#gErr");if(e)e.textContent=m;else toast(m)};
@@ -274,7 +287,7 @@ function openExternal(){const u=location.href.split("#")[0];
 if(/KAKAOTALK/i.test(navigator.userAgent)){try{if(!sessionStorage.getItem("extTried")){sessionStorage.setItem("extTried","1");openExternal()}}catch(e){}}
 async function boot(){
   gate("wait");drawMenu();
-  try{FB=await import("./fb.js?v=202612221600");if(!FB.configured())throw new Error("파트 WBS가 아직 준비 중입니다. 관리자에게 문의해 주세요.");await FB.init()}
+  try{FB=await import("./fb.js?v=202612221610");if(!FB.configured())throw new Error("파트 WBS가 아직 준비 중입니다. 관리자에게 문의해 주세요.");await FB.init()}
   catch(e){gate("error",e.message||String(e));return}
   FB.onUser(u=>enter(u));
 }
