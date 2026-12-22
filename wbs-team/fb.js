@@ -1,6 +1,6 @@
 /* 파트 WBS 공통 모듈: Firebase 로그인 + Firestore 읽기·쓰기 + 개인 WBS → 파트 WBS 단방향 동기화
    개인 WBS(/wbs/)와 파트 WBS(/wbs-team/)가 함께 씀. 데이터는 Firestore에만 있고 이 저장소에는 없음. */
-import {firebaseConfig} from "./firebase-config.js?v=202612140920";
+import {firebaseConfig} from "./firebase-config.js?v=202612221600";
 
 const V = "13.5.0";
 const BASE = "https://www.gstatic.com/firebasejs/" + V + "/";
@@ -65,14 +65,18 @@ export const resendVerify = () => wrap(A.sendEmailVerification(auth.currentUser,
 export const resetPw = async email => { await ready(); return wrap(A.sendPasswordResetEmail(auth, email.trim())); };
 /* 메일 인증 직후에는 로그인 토큰을 새로 받아야 보안 규칙이 '인증됨'으로 봄 */
 export const reloadUser = () => wrap(auth.currentUser.reload().then(() => auth.currentUser.getIdToken(true))).then(() => auth.currentUser);
-/* 팝업이 막히거나 지원되지 않는 브라우저면 현재 창에서 구글 로그인 페이지로 이동 */
+/* 구글 로그인은 팝업으로만 함. 현재 창 이동(redirect) 방식은 로그인 처리 주소(firebaseapp.com)와 이 사이트 주소가 달라서
+   휴대폰 브라우저·카카오톡 안 브라우저에서 "missing initial state" 오류가 나므로 쓰지 않음 */
+export const inApp = () => /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|; wv\)/i.test(navigator.userAgent);
 export async function googleSignIn() {
+  if (inApp()) throw Object.assign(new Error("앱 안의 브라우저에서는 Google 로그인이 안 됩니다. Safari나 Chrome에서 열거나, 이메일과 비밀번호로 로그인해 주세요."), {code: "inapp"});
   await ready();
   const p = new A.GoogleAuthProvider();
   p.setCustomParameters({prompt: "select_account"});
   try { return await A.signInWithPopup(auth, p); }
   catch (e) {
-    if (["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/web-storage-unsupported"].includes(e && e.code)) return wrap(A.signInWithRedirect(auth, p));
+    if (["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/web-storage-unsupported"].includes(e && e.code))
+      throw Object.assign(new Error("이 브라우저에서는 Google 로그인 창을 열 수 없습니다. 팝업을 허용하거나, 이메일과 비밀번호로 로그인해 주세요."), {code: e.code});
     throw Object.assign(new Error(errMsg(e)), {code: e && e.code});
   }
 }

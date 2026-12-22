@@ -997,7 +997,7 @@ function gate(kind,msg){
   document.body.classList.add("gated");readOnly=true;
   const g=$("#gate");g.hidden=false;
   const H={
-    login:`<div class="panel-card"><h2>파트 WBS 로그인</h2><p>관리자가 등록한 이메일로 로그인하세요. 처음이면 같은 이메일로 계정을 만든 뒤 메일 인증을 해 주세요.</p>
+    login:`${INAPP?`<div class="note warn" style="margin:0 0 12px">카카오톡 같은 앱 안의 브라우저에서는 <b>Google 로그인이 안 돼요.</b> 아래 버튼으로 Safari·Chrome에서 열거나, 이메일과 비밀번호로 로그인해 주세요.<div class="row" style="margin-top:10px"><button class="btn primary" type="button" data-g="ext">다른 브라우저로 열기</button><button class="btn" type="button" data-g="copy">주소 복사</button></div></div>`:""}<div class="panel-card"><h2>파트 WBS 로그인</h2><p>관리자가 등록한 이메일로 로그인하세요. 처음이면 같은 이메일로 계정을 만든 뒤 메일 인증을 해 주세요.</p>
       <form id="gForm" autocomplete="on"><input id="gEmail" type="email" placeholder="이메일" autocomplete="username" required>
       <input id="gPw" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="current-password" required>
       <div class="err" id="gErr" role="alert">${esc(msg||"")}</div>
@@ -1032,6 +1032,8 @@ async function gAct(k,btn){
     else if(k==="verified"){const u=await FB.reloadUser();if(!u.emailVerified){gErr("아직 인증되지 않았어요. 메일의 링크를 먼저 눌러 주세요.");return}await enter(u)}
     else if(k==="recheck")await enter(FB.currentUser());
     else if(k==="out")await FB.signOut();
+    else if(k==="ext")openExternal();
+    else if(k==="copy"){const u=location.href.split("#")[0];try{await navigator.clipboard.writeText(u);gErr("주소를 복사했어요. Safari나 Chrome 주소창에 붙여 넣어 주세요.")}catch(e){prompt("이 주소를 복사해 Safari나 Chrome에서 열어 주세요.",u)}}
   }catch(e){gErr(e.message)}finally{if(btn&&btn.isConnected)btn.disabled=false}
 }
 document.addEventListener("submit",e=>{if(e.target.id==="gForm"){e.preventDefault();gAct("in",e.submitter)}},true);
@@ -1128,9 +1130,16 @@ async function gtPick(fail){
     if(go.isConnected){document.querySelectorAll(".gt-row input").forEach(b=>{const p=projById(b.value);b.disabled=!p||!cnt(p)});label()}
   });
 }
+/* 카카오톡·네이버 등 앱 안 브라우저: Google 로그인이 막혀 있어 바깥 브라우저로 보냄 */
+const INAPP=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|; wv\)/i.test(navigator.userAgent);
+function openExternal(){const u=location.href.split("#")[0];
+  if(/KAKAOTALK/i.test(navigator.userAgent))location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(u);
+  else if(/Android/i.test(navigator.userAgent))location.href="intent://"+u.replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end";
+  else gErr("오른쪽 아래(또는 위) 메뉴에서 'Safari로 열기'나 '다른 브라우저로 열기'를 눌러 주세요.")}
+if(/KAKAOTALK/i.test(navigator.userAgent)){try{if(!sessionStorage.getItem("extTried")){sessionStorage.setItem("extTried","1");openExternal()}}catch(e){}}
 async function boot(){
   gate("wait");drawMenu();
-  try{FB=await import("./fb.js?v=202612140920");if(!FB.configured())throw new Error("파트 WBS가 아직 준비 중입니다. 관리자에게 문의해 주세요.");await FB.init()}
+  try{FB=await import("./fb.js?v=202612221600");if(!FB.configured())throw new Error("파트 WBS가 아직 준비 중입니다. 관리자에게 문의해 주세요.");await FB.init()}
   catch(e){gate("error",e.message||String(e));return}
   FB.onUser(u=>enter(u));
 }
