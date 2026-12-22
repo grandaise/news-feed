@@ -340,6 +340,18 @@ body.gated .top .tabs,body.gated .actions-top{visibility:hidden}
 .mem{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .mem b{font-weight:500;flex:1;min-width:0;word-break:break-all}
 .mem .sub{white-space:nowrap}
+/* 팀WBS전송 창 */
+#ganttBtn[hidden]{display:none}
+@media (max-width:760px){.actions-top{gap:4px}.actions-top .btn{padding:6px 8px;font-size:12px}}
+#gtGo:disabled{opacity:.45;cursor:default}
+.fld.gt-top{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.gt-top span{min-width:0;word-break:break-all}
+.gt-list{display:flex;flex-direction:column}
+.gt-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.gt-row input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--accent)}
+.gt-row b{font-weight:500;flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.gt-row .sub{white-space:nowrap}
+.gt-row .bad{color:var(--danger);white-space:normal;text-align:right}
 </style>
 </head>
 <body>
@@ -358,6 +370,7 @@ body.gated .top .tabs,body.gated .actions-top{visibility:hidden}
     </nav>
     <div class="actions-top">
       
+      <button class="btn light" id="ganttBtn" type="button" hidden>팀WBS전송</button>
       <button class="btn primary" id="addProjBtn" type="button">+ 프로젝트</button>
       <button class="btn light" id="addBtn" type="button">+ 업무</button>
     </div>
@@ -1025,14 +1038,14 @@ document.addEventListener("submit",e=>{if(e.target.id==="gForm"){e.preventDefaul
 document.addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b&&b.type!=="submit"){gAct(b.dataset.g,b)}});
 async function enter(u){
   if(unwatch){unwatch();unwatch=null}
-  me=FB.emailOf(u);isOwner=false;drawMenu();
+  me=FB.emailOf(u);isOwner=false;drawMenu();$("#ganttBtn").hidden=true;
   if(!u){gate("login");return}
   if(!u.emailVerified){gate("verify");return}
   gate("wait");
   let acc;try{acc=await FB.access()}catch(e){gate("error",FB.errMsg(e));return}
   if(!acc.member){gate("denied");return}
   if(!acc.owner){try{await FB.claimOwner();acc.owner=true}catch(e){}} /* 보안 규칙상 관리자만 성공 */
-  isOwner=acc.owner;drawMenu();ungate();
+  isOwner=acc.owner;drawMenu();$("#ganttBtn").hidden=!isOwner;ungate();
   unwatch=FB.watch(data=>{snap=data;if(busy)return;applyData(clone(data));loadedT=loadedP=true;readOnly=false;$("#notice").innerHTML="";setSync();render()},
     e=>{$("#notice").innerHTML=noteHtml(e.message);if(e.code==="permission-denied")enter(FB.currentUser())});
 }
@@ -1059,6 +1072,61 @@ async function openMembers(){
   $("#edForm").addEventListener("submit",async ev=>{ev.preventDefault();const em=$("#m_email").value.trim().toLowerCase();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){toast("이메일 주소를 확인해 주세요.");return}
     try{await FB.addMember(em,$("#m_name").value.trim());$("#m_email").value="";$("#m_name").value="";toast("추가했습니다.");draw()}catch(e){toast(FB.errMsg(e))}});
+}
+/* ---------- 팀WBS전송: 파트 WBS → 마이홈간트 ---------- */
+let GT=null,gtBusy=false;
+const gtErr=e=>e&&e.code==="permission-denied"?"마이홈간트에 저장할 권한이 없습니다.":FB.errMsg(e);
+$("#ganttBtn").addEventListener("click",openGantt);
+async function openGantt(){
+  if(gtBusy)return;
+  panel("팀WBS전송",`<div class="fld full" id="gtBody"><p class="sub" style="margin:0">마이홈간트에 연결하는 중…</p></div>`,`<div class="spacer"></div><button class="btn" type="button" data-close>취소</button>`);
+  const open=()=>!!$("#gtBody"),fail=e=>{if(open())$("#gtBody").innerHTML=noteHtml(gtErr(e))};
+  try{GT=GT||await import("./gantt.js?v=202612220950");await GT.init()}catch(e){fail(e);return}
+  if(!open())return;
+  if(GT.user())gtPick(fail);else gtLogin(fail);
+}
+function gtLogin(fail){
+  panel("팀WBS전송",`<div class="fld full" id="gtBody"><p class="sub" style="margin:0">마이홈간트 계정으로 로그인해 주세요. 파트 WBS 계정과는 따로 쓰입니다.</p></div>
+    <div class="fld full"><label for="gt_email">마이홈간트 이메일</label><input id="gt_email" type="email" autocomplete="off" placeholder="name@hyundailivart.co.kr" required></div>
+    <div class="fld full"><label for="gt_pw">비밀번호</label><input id="gt_pw" type="password" autocomplete="off" required></div>
+    <div class="fld full" id="gtMsg" role="alert"></div>`,
+    `<div class="spacer"></div><button class="btn" type="button" data-close>취소</button><button class="btn primary" type="submit" form="edForm" id="gtGo">로그인</button>`);
+  setTimeout(()=>{const el=$("#gt_email");el&&el.focus()},30);
+  $("#edForm").addEventListener("submit",async ev=>{ev.preventDefault();const b=$("#gtGo");b.disabled=true;$("#gtMsg").innerHTML="";
+    try{await GT.signIn($("#gt_email").value,$("#gt_pw").value);if($("#gtBody"))gtPick(fail)}
+    catch(e){if($("#gtMsg")){$("#gtMsg").innerHTML=noteHtml(gtErr(e));b.disabled=false}}});
+}
+async function gtPick(fail){
+  panel("팀WBS전송",`<div class="fld full" id="gtBody"><p class="sub" style="margin:0">보낸 프로젝트를 확인하는 중…</p></div>`,`<div class="spacer"></div><button class="btn" type="button" data-close>취소</button>`);
+  let done;try{done=await GT.sent()}catch(e){fail(e);return}
+  if(!$("#gtBody"))return;
+  const yr=p=>!state.year||String(p.year||"")===String(state.year),cnt=p=>tasks.filter(t=>t.projectId===p.id).length;
+  const list=projects.filter(p=>yr(p)||done.has(GT.docId(p.id))).sort((a,b)=>(a.order||0)-(b.order||0));
+  const loose=tasks.filter(t=>!projOf(t)).length;
+  panel("팀WBS전송",`<div class="fld full gt-top" id="gtBody"><span>${esc(FB.emailOf(GT.user()))}</span><button type="button" class="linkbtn" id="gtOut">다른 계정</button></div>
+    <div class="fld full"><p class="sub" style="margin:0">고른 프로젝트를 마이홈간트로 보냅니다. 이미 보낸 프로젝트는 파트 WBS에서 바뀐 칸만 고칩니다.</p></div>
+    <div class="fld full"><span class="lbl">프로젝트 (${state.year?esc(state.year)+"년":"전체 연도"})</span><div class="gt-list">${list.map(p=>`<label class="gt-row"><input type="checkbox" value="${esc(p.id)}" ${done.has(GT.docId(p.id))?"checked":""} ${cnt(p)?"":"disabled"}><b>${esc(p.name)}</b><span class="sub" data-gt="${esc(p.id)}">${cnt(p)?"업무 "+cnt(p)+"건 · "+(done.has(GT.docId(p.id))?"보낸 적 있음":"처음 보냄"):"업무 없음"}</span></label>`).join("")||`<p class="sub">보낼 프로젝트가 없습니다.</p>`}</div></div>
+    ${loose?`<div class="fld full"><p class="sub" style="margin:0">프로젝트를 정하지 않은 업무 ${loose}건은 보내지 않습니다.</p></div>`:""}`,
+    `<div class="spacer"></div><button class="btn" type="button" data-close>닫기</button><button class="btn primary" type="submit" form="edForm" id="gtGo">보내기</button>`);
+  const go=$("#gtGo"),boxes=()=>[...document.querySelectorAll(".gt-row input:checked")];
+  const label=()=>{const n=boxes().length;go.textContent=n?n+"개 보내기":"보내기";go.disabled=!n};label();
+  $("#edForm").addEventListener("change",label);
+  $("#gtOut").addEventListener("click",async()=>{if(gtBusy)return;await GT.signOut();gtLogin(fail)});
+  $("#edForm").addEventListener("submit",async ev=>{ev.preventDefault();if(gtBusy)return;
+    const ids=boxes().map(b=>b.value);if(!ids.length)return;
+    gtBusy=true;go.disabled=true;go.textContent="보내는 중…";document.querySelectorAll(".gt-row input").forEach(b=>b.disabled=true);
+    let ok=0,bad=0;
+    for(const id of ids){
+      const say=(m,err)=>{const el=document.querySelector(`[data-gt="${CSS.escape(id)}"]`);if(el){el.textContent=m;el.classList.toggle("bad",!!err)}};
+      const p=projById(id);if(!p){bad++;say("삭제된 프로젝트입니다.",true);continue}
+      say("보내는 중…");
+      try{const r=await GT.send(p,tasks.filter(t=>t.projectId===id).map(t=>({...t,status:normStatus(t.status)})),done.has(GT.docId(id)),fmtDay(new Date()),codeOf);ok++;done.set(GT.docId(id),p.name);
+        say([r.add&&"추가 "+r.add,r.upd&&"수정 "+r.upd,!r.add&&!r.upd&&"바뀐 것 없음",r.gone&&"마이홈간트에만 남은 업무 "+r.gone].filter(Boolean).join(" · "))}
+      catch(e){bad++;say(gtErr(e),true)}
+    }
+    gtBusy=false;toast(bad?`${ok}개 보냄, ${bad}개 실패`:`${ok}개 프로젝트를 보냈습니다.`);
+    if(go.isConnected){document.querySelectorAll(".gt-row input").forEach(b=>{const p=projById(b.value);b.disabled=!p||!cnt(p)});label()}
+  });
 }
 async function boot(){
   gate("wait");drawMenu();

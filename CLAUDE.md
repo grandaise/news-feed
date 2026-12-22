@@ -36,6 +36,7 @@
 | `docs/기록.md` | 결정, 문제 해결, 남은 일 |
 | `wbs-team/index.html` | 팀원 공용 WBS (`/wbs-team/`). **직접 고치지 않고** `python3 dev/build-team-wbs.py`로 `wbs/index.html`에서 만듦. 개인 WBS 화면을 고치면 이 스크립트도 다시 돌림. 개인 WBS 전용 코드는 `/*personal-only*/…/*/personal-only*/`, `<!--personal-only-->…<!--/personal-only-->`로 감쌈 |
 | `wbs-team/fb.js` | 팀 WBS 공통 모듈(Firebase 로그인·Firestore·개인→팀 단방향 동기화). 개인 WBS도 이 파일을 불러 씀 |
+| `wbs-team/gantt.js` | '팀WBS전송' 버튼(관리자에게만 보임): 파트 WBS → 마이홈간트 단방향 전송. 버튼·창은 `dev/build-team-wbs.py` 안에 있음. 이 파일을 고치면 그 스크립트의 `gantt.js?v=` 숫자도 바꿈 |
 | `wbs-team/firebase-config.js` | Firebase 웹 앱 설정값(공개돼도 되는 값). `null`이면 팀 기능이 꺼짐 |
 | `dev/mock.py` | 테스트용 목업 사이트 만들기 (가짜 데이터) |
 
