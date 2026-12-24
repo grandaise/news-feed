@@ -139,13 +139,14 @@ const EMPTY = () => ({ events: [], todos: [], holdings: [] });
 async function loadPrivate() {
   if (!cfg.token || !cfg.dataRepo) { state.priv = null; return; }
   try {
-    const [d, p, g, hi, ap, mv] = await Promise.all([
+    const [d, p, g, hi, ap, mv, fx] = await Promise.all([
       ghFile(cfg.dataRepo, "data.json"),
       ghFile(cfg.dataRepo, "prices.json").catch(() => null),
       ghFile(cfg.dataRepo, "gcal.json").catch(() => null),
       ghFile(cfg.dataRepo, "history.json").catch(() => null),
       ghFile(cfg.dataRepo, "apt.json").catch(() => null),
       ghFile(cfg.dataRepo, "movers.json").catch(() => null),
+      ghFile(cfg.dataRepo, "fx.json").catch(() => null),
     ]);
     state.priv = { ...EMPTY(), ...d.json };
     if (p) state.prices = p.json;
@@ -153,6 +154,7 @@ async function loadPrivate() {
     state.history = hi ? hi.json : null;
     state.apt = ap ? ap.json : null;
     state.movers = mv ? mv.json : null;
+    state.fx = fx ? fx.json : null;
     state.privError = null;
   } catch (e) {
     state.priv = null;
@@ -713,15 +715,86 @@ function historyChart() {
     </div>
     <div class="hist-legend"><span><i class="lg-v"></i>평가금액</span>${costIn ? `<span><i class="lg-c"></i>매입금액</span>` : last.cost ? `<span class="muted">매입금액 ${manwon(last.cost)}원 (그래프 범위 밖)</span>` : ""}</div>`;
 }
+// ---------- 환율 변동 (my-data/fx.json): 자산 추이와 같은 기간, 시작일 대비 등락률(%)로 두 통화를 한 그래프에 ----------
+const FX_CUR = [["USD", "달러", "1달러"], ["JPY", "엔", "100엔"]];
+function fxChart() {
+  const fx = state.fx;
+  const head = `<div class="card-head"><h3>환율 변동</h3><span class="muted sm">원화 기준 · 자산 추이와 같은 기간</span></div>`;
+  if (!fx?.USD?.length) return head + `<div class="empty" style="padding:28px 0">환율 기록이 아직 없습니다. 다음 시세 수집 때 만들어집니다.</div>`;
+  const range = store.get("histRange", "3m");
+  const cut = { "1m": addDays(today(), -31), "3m": addDays(today(), -92), "1y": addDays(today(), -366), all: "0000" }[range] || "0000";
+  // 두 통화의 날짜를 합쳐 한 줄로 (한쪽만 있는 날은 직전 값으로 채움)
+  const maps = Object.fromEntries(FX_CUR.map(([k]) => [k, new Map(fx[k] || [])]));
+  const dates = [...new Set(FX_CUR.flatMap(([k]) => (fx[k] || []).map((r) => r[0])))].filter((d) => d >= cut).sort();
+  const lastSeen = {};
+  for (const [k] of FX_CUR) lastSeen[k] = (fx[k] || []).filter((r) => r[0] < (dates[0] || "")).at(-1)?.[1] ?? null;
+  const pts = dates.map((d) => {
+    const row = { d };
+    for (const [k] of FX_CUR) { if (maps[k].has(d)) lastSeen[k] = maps[k].get(d); row[k] = lastSeen[k]; }
+    return row;
+  }).filter((r) => FX_CUR.every(([k]) => r[k] != null));
+  if (pts.length < 2) return head + `<div class="empty" style="padding:28px 0">기록이 이틀 이상 쌓이면 그래프가 그려집니다.</div>`;
+  const base = Object.fromEntries(FX_CUR.map(([k]) => [k, pts[0][k]]));
+  const chg = (k, v) => (v / base[k] - 1) * 100;
+  const all = pts.flatMap((r) => FX_CUR.map(([k]) => chg(k, r[k])));
+  let lo = Math.min(0, ...all), hi = Math.max(0, ...all);
+  if (hi - lo < 1) { const mid = (hi + lo) / 2; lo = mid - 0.5; hi = mid + 0.5; } // 아주 작은 흔들림이 과장되지 않게 최소 1%p
+  const padv = (hi - lo) * 0.12; lo -= padv; hi += padv;
+  const W = 640, H = 200, P = { l: 8, r: 8, t: 14, b: 22 };
+  const X = (i) => P.l + (i / (pts.length - 1)) * (W - P.l - P.r);
+  const Y = (v) => P.t + (1 - (v - lo) / (hi - lo)) * (H - P.t - P.b);
+  const line = (k) => pts.map((r, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(chg(k, r[k])).toFixed(1)}`).join("");
+  const lbl = (d) => `${+d.slice(5, 7)}/${+d.slice(8)}`;
+  const nf = new Intl.NumberFormat("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const last = pts.at(-1);
+  const sum = FX_CUR.map(([k, , unit]) => {
+    const c = chg(k, last[k]);
+    return `<div class="fx-sum-i"><span class="muted sm"><i class="lg-${k.toLowerCase()}"></i>${k} · ${unit}</span>
+      <b>${nf.format(last[k])}<small>원</small></b><span class="${sign(c)}">${c > 0 ? "+" : ""}${c.toFixed(2)}%</span></div>`;
+  }).join("");
+  const y0 = Y(0).toFixed(1);
+  return head + `
+    <div class="fx-sum">${sum}</div>
+    <div class="hist-wrap fx-wrap" data-fx='${esc(JSON.stringify(pts.map((r) => [r.d, r.USD, r.JPY])))}' data-fx-base='${esc(JSON.stringify([base.USD, base.JPY]))}'>
+      <svg viewBox="0 0 ${W} ${H}" class="hist" preserveAspectRatio="none" role="img" aria-label="환율 변동 그래프">
+        ${[0.25, 0.5, 0.75].map((f) => `<line class="hist-grid" x1="${P.l}" x2="${W - P.r}" y1="${(P.t + f * (H - P.t - P.b)).toFixed(1)}" y2="${(P.t + f * (H - P.t - P.b)).toFixed(1)}"/>`).join("")}
+        <line class="fx-zero" x1="${P.l}" x2="${W - P.r}" y1="${y0}" y2="${y0}"/>
+        <path d="${line("JPY")}" class="fx-line fx-jpy"/>
+        <path d="${line("USD")}" class="fx-line fx-usd"/>
+        <line class="hist-cursor" x1="0" x2="0" y1="${P.t}" y2="${H - P.b}" style="display:none"/>
+      </svg>
+      <div class="hist-y"><span>${(hi - padv) > 0 ? "+" : ""}${(hi - padv).toFixed(1)}%</span><span>${(lo + padv).toFixed(1)}%</span></div>
+      <div class="hist-axis"><span>${lbl(pts[0].d)}</span><span>${lbl(last.d)}</span></div>
+      <div class="hist-tip" hidden></div>
+    </div>
+    <div class="hist-legend"><span><i class="lg-usd"></i>달러(USD)</span><span><i class="lg-jpy"></i>엔(JPY, 100엔)</span><span class="muted">${lbl(pts[0].d)} 대비 등락률</span></div>`;
+}
+function renderFx() { const el = $("#invFx"); if (el) el.innerHTML = fxChart(); }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-hist-range]");
   if (!b) return;
   store.set("histRange", b.dataset.histRange);
   $("#invHistory").innerHTML = historyChart();
+  renderFx();
 });
 document.addEventListener("pointermove", (e) => {
   const wrap = e.target.closest?.(".hist-wrap");
   if (!wrap) return;
+  if (wrap.dataset.fx) { // 환율 그래프
+    const pts = JSON.parse(wrap.dataset.fx), [bu, bj] = JSON.parse(wrap.dataset.fxBase);
+    const r = wrap.querySelector("svg").getBoundingClientRect();
+    const i = Math.max(0, Math.min(pts.length - 1, Math.round(((e.clientX - r.left) / r.width) * (pts.length - 1))));
+    const [d, u, j] = pts[i];
+    const x = 8 + (i / (pts.length - 1)) * (640 - 16);
+    const cur = wrap.querySelector(".hist-cursor");
+    cur.setAttribute("x1", x); cur.setAttribute("x2", x); cur.style.display = "";
+    const f = (v, b) => `${v.toLocaleString("ko-KR", { maximumFractionDigits: 2 })}<span class="muted"> (${v >= b ? "+" : ""}${((v / b - 1) * 100).toFixed(2)}%)</span>`;
+    const tip = wrap.querySelector(".hist-tip");
+    tip.hidden = false;
+    tip.innerHTML = `<b>${+d.slice(5, 7)}/${+d.slice(8)}</b> $ ${f(u, bu)} · ¥100 ${f(j, bj)}`;
+    tip.style.left = `${Math.min(Math.max((x / 640) * 100, 22), 78)}%`;
+    return;
+  }
   const pts = JSON.parse(wrap.dataset.hist);
   const r = wrap.querySelector("svg").getBoundingClientRect();
   const i = Math.max(0, Math.min(pts.length - 1, Math.round(((e.clientX - r.left) / r.width) * (pts.length - 1))));
@@ -837,6 +910,7 @@ function renderInvest() {
   const pf = portfolio();
   $("#aptBox").innerHTML = aptCard();
   $("#invHistory").innerHTML = historyChart();
+  renderFx();
   renderInvMovers();
   $("#invMetrics").innerHTML =
     metric("매입금액", `${won(pf.cost)}<small>원</small>`, "",

@@ -40,7 +40,7 @@ MOCK = r"""<script>
       return j({content:b64(JSON.stringify(data)),sha:'s'});
     }
     if(url.includes('my-data/contents/mail/')) return j({message:'Not Found'},404);
-    for(const f of ['gcal','history','apt','prices','movers']) if(url.includes(`/contents/${f}.json`)) return file(`mock-${f}.json`);
+    for(const f of ['gcal','history','apt','prices','movers','fx']) if(url.includes(`/contents/${f}.json`)) return file(`mock-${f}.json`);
     if(url.includes('news-feed/contents/')) return file(url.split('/contents/')[1].split('?')[0]);
     if(url.includes('/dispatches')) return new Response(null,{status:204});
     return j({permissions:{push:true}});
@@ -70,6 +70,13 @@ for i in range(60, -1, -1):
     days.append({"d": (today - datetime.timedelta(days=i)).isoformat(), "value": round(v), "cost": 7_100_000, "pnl": round(v) - 7_100_000,
                  "groups": {"주식·ETF": round(v * .45), "금": round(v * .35), "코인": round(v * .2)}})
 dump("mock-history.json", {"v": 1, "days": days})
+u, j, fxu, fxj = 1380.0, 905.0, [], []
+for i in range(60, -1, -1):
+    d = today - datetime.timedelta(days=i)
+    if d.weekday() >= 5: continue
+    u *= 1 + random.uniform(-0.006, 0.007); j *= 1 + random.uniform(-0.007, 0.006)
+    fxu.append([d.isoformat(), round(u, 2)]); fxj.append([d.isoformat(), round(j, 2)])
+dump("mock-fx.json", {"updatedAt": datetime.datetime.utcnow().isoformat() + "Z", "start": days[0]["d"], "USD": fxu, "JPY": fxj})
 deals = [{"apt": f"테스트 {random.choice([1, 2])}단지", "date": (today - datetime.timedelta(days=i * 9)).isoformat(), "area": random.choice([84.909, 84.982]),
           "price": random.randint(118, 135) * 10_000_000, "floor": random.randint(2, 25), "dong": "", "kind": "중개거래", "canceled": i == 3, "firstSeen": "init"} for i in range(20)]
 dump("mock-apt.json", {"updatedAt": datetime.datetime.utcnow().isoformat() + "Z", "targets": [{"name": "테스트단지", "found": True, "minArea": 80, "maxArea": 90,

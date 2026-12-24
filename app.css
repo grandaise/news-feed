@@ -556,6 +556,20 @@ a.tab { text-decoration: none; color: var(--text); border-radius: 980px; display
 .hist-legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 6px; }
 .hist-legend i { display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--accent); vertical-align: middle; margin-right: 5px; }
 .hist-legend i.lg-c { border-top: 2px dashed var(--faint); }
+/* 환율 변동 */
+.fx-sum { display: grid; grid-template-columns: repeat(2, max-content); gap: 6px 28px; margin-bottom: 8px; }
+.fx-sum-i { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.fx-sum-i > .sm { flex-basis: 100%; }
+.fx-sum-i b { font-size: 22px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.fx-sum-i b small { font-size: 13px; font-weight: 500; margin-left: 2px; }
+.fx-line { fill: none; stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.fx-usd { stroke: var(--accent); }
+.fx-jpy { stroke: var(--orange); }
+.fx-zero { stroke: var(--faint); stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+.hist-legend i.lg-usd, .fx-sum i.lg-usd { border-top-color: var(--accent); }
+.hist-legend i.lg-jpy, .fx-sum i.lg-jpy { border-top: 2px solid var(--orange); }
+.fx-sum i { display: inline-block; width: 12px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 5px; }
+@media (max-width: 759px) { .fx-sum { grid-template-columns: 1fr 1fr; gap: 6px 16px; } .fx-sum-i b { font-size: 20px; flex-basis: 100%; } }
 #invHistory { margin-bottom: 16px; }
 #invMovers { margin-bottom: 16px; }
 /* 투자 탭: 종목을 칸으로 나눠 요약형으로 (PC 2~3칸, 모바일 1칸) */

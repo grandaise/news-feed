@@ -42,7 +42,7 @@
 
 ### 데이터 흐름
 - 사이트는 브라우저에 저장된 **GitHub 토큰**(fine-grained, Contents·Actions 읽기/쓰기)으로 GitHub Contents API를 직접 호출합니다.
-  - 공개 데이터: 이 저장소 / 개인 데이터: `grandaise/my-data` (data.json, wbs.json, prices.json, history.json, apt.json, gcal.json, mail/)
+  - 공개 데이터: 이 저장소 / 개인 데이터: `grandaise/my-data` (data.json, wbs.json, prices.json, history.json, fx.json, apt.json, gcal.json, mail/)
   - 쓰기는 `mutate()` 패턴: 최신 파일과 sha를 받아 고친 뒤 PUT.
 - 메일
   - Gmail: 브라우저에서 Google OAuth(`gmail.modify`, 읽음 표시만 바꿈)로 직접 읽음. 토큰은 sessionStorage(1시간).
@@ -54,6 +54,7 @@
 - 구글 캘린더 '지금 동기화' 버튼: my-data의 gcal.yml을 실행하고 gcal.json이 바뀔 때까지 최대 5분 확인.
 - 실거래가: API가 12개월 모두 실패하면 이전 자료를 유지하고 `stale`(마지막 정상 수집 시각)을 남김 → 화면에 안내 문구.
 - 금일 자산 변동 가이드(홈: 실거래가 아래 · 투자 탭: 자산 추이와 투자 목록 사이, 칸으로 나눈 요약형): my-data `scripts/movers.mjs`가 시세 수집 때마다 보유 종목 중 ±1% 이상 종목을 골라 뉴스(네이버 종목 뉴스·구글 뉴스·Yahoo)와 증권사 리포트(네이버 리서치 API)를 모아 `movers.json`에 저장. 요약은 기사·리포트 제목과 요약문을 규칙에 따라 정리한 것(AI 요약 아님).
+- 환율 변동(투자 탭: 자산 추이와 금일 자산 변동 가이드 사이): my-data `fx.json`(prices.mjs가 Yahoo 일봉으로 만듦)의 달러·100엔 환율을 첫날 대비 등락률(%)로 한 그래프에. 기간은 자산 추이의 기간 버튼을 따라감.
 - 배당 캘린더: 국내 ETF는 '월말 마지막 영업일 기준일' 규칙, 해외는 Yahoo 배당락 기록을 1년 뒤로 옮겨 추정 (모두 '예상').
 
 ### 배포할 때
