@@ -46,7 +46,7 @@
   - 쓰기는 `mutate()` 패턴: 최신 파일과 sha를 받아 고친 뒤 PUT.
 - 메일
   - Gmail: 브라우저에서 Google OAuth(`gmail.modify`, 읽음 표시만 바꿈)로 직접 읽음. 토큰은 sessionStorage(1시간).
-  - 네이버·다음: my-data의 수집기가 IMAP으로 받아 AES-256-GCM으로 암호화해 저장 → 사이트에서 '메일 암호'(MAIL_KEY와 같은 값)로 복호화.
+  - 네이버·다음: my-data의 수집기가 IMAP으로 받아 AES-256-GCM으로 암호화해 저장 → 사이트에서 '메일 암호'(MAIL_KEY와 같은 값)로 복호화. 한 기기에서 맞는 암호가 확인되면 my-data `data.json`의 `settings.mailKey`에도 저장 → 다른 기기는 GitHub 토큰만 넣으면 자동으로 열림(토큰이 곧 메일을 여는 열쇠가 됨. 되돌리려면 이 값을 지우고 MAIL_KEY를 바꿈).
   - 읽음 동기화: 사이트가 `my-data/mail/seen-queue.json`에 id를 모으고 약 10분 뒤 mail.yml 실행 → 수집기가 IMAP에 \Seen 표시, 처리한 id는 `seen-done.json`.
   - 더 많은 메일 보기: Gmail은 바로 더 읽고, 네이버·다음은 `my-data/mail/more.json`에 요청을 남긴 뒤 mail.yml 실행 (1~2분, 요청 후 7일 유지).
 - WBS: 대시보드와 같은 토큰으로 `my-data/wbs.json`(projects, tasks)을 읽고 씀. 상태는 예정·제작중·검토중·수정중·완료, 직군은 기획·디자인·퍼블·개발. 프로젝트마다 연도가 있음. 왼쪽 위 제목 메뉴로 대시보드·포트폴리오·My Point와 오감 (네 화면 모두 같은 메뉴, 항목을 바꾸면 `index.html`·`wbs/index.html`·`portfolio/index.html`과 별도 저장소 grandaise/mypoint의 `index.html`까지 모두 고침). My Point(`/mypoint/`)는 네이버페이·링크부 클릭 적립 모음으로, 이 대시보드와 같은 디자인을 씀.

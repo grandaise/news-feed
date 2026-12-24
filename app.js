@@ -1358,8 +1358,9 @@ const mail = {
 const mailSettings = () => state.priv?.settings || {};
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
-async function mailKey(saltB64) {
-  const pass = store.get("mailKey") || "";
+// 메일 암호: 이 기기에 저장된 값 → 없으면(또는 틀리면) my-data에 저장된 값.
+// GitHub 토큰만 넣으면 다른 기기에서도 따로 입력하지 않고 네이버·다음 메일을 볼 수 있게 함
+async function mailKey(saltB64, pass) {
   if (!pass) return null;
   if (mail.key && mail.keySalt === saltB64 + pass) return mail.key;
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
@@ -1367,6 +1368,13 @@ async function mailKey(saltB64) {
     base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
   mail.keySalt = saltB64 + pass;
   return mail.key;
+}
+let mailKeySharing = false;
+function shareMailKey(pass) {
+  if (mailKeySharing) return;
+  mailKeySharing = true;
+  mutate("메일 설정: 메일 암호 저장 (다른 기기 자동 연동)", (d) => { d.settings = { ...(d.settings || {}), mailKey: pass }; })
+    .finally(() => { mailKeySharing = false; });
 }
 async function openBox(box) {
   const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(box.iv) }, mail.key, unb64(box.ct));
@@ -1379,8 +1387,21 @@ async function loadImapMail() {
   mail.imapErr = "";
   try {
     const meta = await ghRaw(cfg.dataRepo, "mail/meta.json");
-    if (!(await mailKey(meta.salt))) { mail.imap = null; mail.imapErr = "nokey"; return; }
-    mail.imap = await openBox(await ghRaw(cfg.dataRepo, "mail/index.enc.json"));
+    const local = store.get("mailKey") || "", shared = mailSettings().mailKey || "";
+    const tries = [...new Set([local, shared].filter(Boolean))];
+    if (!tries.length) { mail.imap = null; mail.imapErr = "nokey"; return; }
+    const box = await ghRaw(cfg.dataRepo, "mail/index.enc.json");
+    let lastErr;
+    for (const pass of tries) {
+      try {
+        await mailKey(meta.salt, pass);
+        mail.imap = await openBox(box);
+        if (pass !== local) store.set("mailKey", pass); // 맞는 암호를 이 기기에도 기억
+        if (pass !== shared) shareMailKey(pass); // 처음 맞춘 기기에서 한 번 저장 → 다른 기기는 입력 불필요
+        return;
+      } catch (e) { lastErr = e; mail.key = null; }
+    }
+    throw lastErr;
   } catch (e) {
     mail.imap = null;
     mail.imapErr = e.status === 404 ? "none" : e.name === "OperationError" ? "badkey" : e.message;
