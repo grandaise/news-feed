@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T07:07:32.007Z",
+ "updatedAt": "2026-12-26T15:33:57.504Z",
  "keywords": {
   "현대리바트": [
    {
@@ -202,6 +202,12 @@
    }
   ],
   "한샘": [
+   {
+    "title": "[나눔의 선순환]한샘, 모자가정 56곳에 1억1천만원 가구 나눔…ESG 실천",
+    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE44c09iMDI1SW1tS0RMbS13VDQzV1R4SVJGcVJYczFibXdnTFdfVFJFNkJ3Y21pQUp5TzVVNER2cnBpOFplTFVhQndNbnpHNGh1N0d4VXYzRTMwb0VwUFFmY0ZMTVl4VmZ2ZkdXRGRONzc?oc=5",
+    "source": "전국뉴스",
+    "publishedAt": "2026-12-26T02:10:00.000Z"
+   },
    {
     "title": "'잠자던' 가구 기부했더니…\"아이가 달라졌어요\"",
     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1vcm16THFleWw2Si14UHhuZEJIdFhfNEFzcGoyd0dhVE9RTnF1MldrME0xMmM2NTZPdzczNDRSOVRVNHpwN1pmaUxTdWQ4dVNXRWh1elV2QVRsQjU0SlgzUdIBeEFVX3lxTE9rb1JoOHRLczhmZ05ka3o1X0ZZQjVoOU5XVjh2dEdfNFcyNXhnbnlxV0VyaW1hcFZReHdfS0NPOEZxTnAtWTFpcXhRQ2dOcU4ySnhJRGdXdU1Lbi1nbl9YZ2YwZUFlQlZJRUc4c21DV1BSZW5PQWh6Xw?oc=5",
@@ -811,6 +817,12 @@
   ],
   "신세계까사": [
    {
+    "title": "[유통 브리프] 롯데홈쇼핑, 11번가, 한진, 젝시믹스",
+    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5DVWk5Ny1wQXlBQkVOWmJDYndlemJpaE9EMExqeGxUVzR5TEhlUTROTHVxSG9maTZQMnVCVllLVFN3NjhqZUs5MVZ5dnlzenFKTzB4b3VTODJyX1lEUmlnVVpod2Z2OWlUT25HaA?oc=5",
+    "source": "ER 이코노믹리뷰",
+    "publishedAt": "2026-12-26T14:29:55.000Z"
+   },
+   {
     "title": "불황에도 주방 지갑 연 큰손들···가구업계 새 먹거리로",
     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9aRXd2V1FvVU9Id20wbDdLOVlybFZNYlo4STdrWUs1RTgyeEpQNE1sS2h1WUJQSFhJQXpCNXh6NW5pdzNoSlNHSnlPNmNlSlZtcHNXRkt1VmFrbGdBUnlaMEctWnR3dTNZOGc?oc=5",
     "source": "뉴스웨이",
@@ -999,22 +1011,118 @@
   ],
   "금리": [
    {
+    "title": "순익 20조 시대 연 4대 금융지주…내년엔 성장세 '제동' 걸리나",
+    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE82WmxXbmxlcnRoMl8tMmFwcEY2dUFCVHB4ZnFRaHE2aFU1NUhtLVFLbWlBYXdXaEJjcTAtZEUxc1B4Q2VZSF9FUkNaSWJYRHdkdTE1M284UWtuZXozV0RRWDdWaw?oc=5",
+    "source": "더구루",
+    "publishedAt": "2026-12-26T15:00:34.000Z"
+   },
+   {
+    "title": "[비즈토크] 금리 대신 '이전'이 화두 된 한은…세종행 후폭풍 - 경제 | 기사",
+    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9WNkZ2YUlnV1hoejROM2UzM2NCaGRubi0wVGpaeEhwNV9KOXljeEdvRlFGS3FQdHYxeFFNNFFGYi1IdXN3bExiekdPenZTZ0xhSTNDS0hLSFFYZw?oc=5",
+    "source": "더팩트",
+    "publishedAt": "2026-12-26T15:00:06.000Z"
+   },
+   {
+    "title": "\"비트코인, 내년 금보다 부진할 것…적정가는 3만2000달러\"",
+    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1vNXc5UDhoVjNUM1R4Qm1PbTNkbklKOUl1emVOZlhpaDhIS2RNOTUtY3l0NW5rckJJODJXNU8tbG5GTlhhRzhfLVJiWEhNUXJ0?oc=5",
+    "source": "블루밍비트",
+    "publishedAt": "2026-12-26T13:29:26.000Z"
+   },
+   {
+    "title": "금리 올라도 은행 마진 제자리…예금 비용에 발목",
+    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9JN3pQcDdfZV9DTXFHX01NZU4wR3oybWRMVUJ2X0tNa01rZVFBb1IteWUxQ3VEcGs2LVAxZW90VW8tTV9pcURteTJ6NA?oc=5",
+    "source": "재경일보",
+    "publishedAt": "2026-12-26T13:06:07.000Z"
+   },
+   {
+    "title": "[오케이부쌤 부동산칼럼] 광주 챔피언스시티 84A, 중도금 금리 연 5%라면 후불이자만 4,663만 원",
+    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE82blpzRWdPZTFVVWpkOENPZzdsYnBFaThwbTExMmFieHQxdjFlY2RHY1ItejJjbmxhU3lPU0ZHUHZZaWpWVmp2UXE1LXA?oc=5",
+    "source": "한국AI부동산신문",
+    "publishedAt": "2026-12-26T12:00:20.000Z"
+   },
+   {
+    "title": "[오케이부쌤 부동산칼럼] 광주 아파트 매매, 6억 원 아파트에 대출 3억 원 받아도 괜찮을까?",
+    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9GZjlGZmZjLUVFbHo2b3pIRWp5TzdGUmwwaFh2aF8wN0diMzF5OTVLTzZucE16S3dmWU9XM2Z0QmkxUFN3OWJlYm1nVHI?oc=5",
+    "source": "한국AI부동산신문",
+    "publishedAt": "2026-12-26T11:56:41.000Z"
+   },
+   {
+    "title": "변동형 주담대 금리, 5년 고정형 추월…지금 갈아타야 할까",
+    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE93T1NNMDllWkdFT21QWU5WYXlPV0dEWlIxZGU3eFVEekhUR3M4TENNT1RTSGJJUElQR3JrOFg5MGtRRi13WHFIR2VxOHk?oc=5",
+    "source": "한국AI부동산신문",
+    "publishedAt": "2026-12-26T11:38:49.000Z"
+   },
+   {
+    "title": "\"예금 2억 될 때 분산투자는 7억\"…목돈 관리 위한 '투자 4분법'",
+    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9BcUR4NEhtN0dIbFZ6S2czNE13Z29laVF2b0V5eWpYeXhuQ083RGVUdFZfaDBzWmJUcEVuY085bVVwdzlRdE16V2xPLVpWTXduU2R1bFlMb3UydkxHWl9PTdIBeEFVX3lxTE9ZRlRmMWlmWVRRay1TVmxpSjFyTlZ3c3ZwTW5oMzRZQmxrcDZlajlfWFVSZWVzeVVocGRmLVRmbjV4dkNQclN5S0c5QU1QcVFpNlVvNEFmdTZTS29uVThMbDFPbFY0RDFKNEVCdjh0ZWdVbHlCcm1mRQ?oc=5",
+    "source": "뉴시스",
+    "publishedAt": "2026-12-26T11:21:00.000Z"
+   },
+   {
+    "title": "적금 우대금리·납입한도 한눈에 비교한다",
+    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE50OEY3aERvRDN6bHYwUDFsa0dkS3dnLUd5bUlNaUtPd3B3Uzh2cFF2dHhmWTE5Rkd2SFNDdVVPemVFcHZfTEdOVmh6TQ?oc=5",
+    "source": "재경일보",
+    "publishedAt": "2026-12-26T10:34:15.000Z"
+   },
+   {
+    "title": "24일 금값 연고점 대비 31%↓, 중앙은행은 사는데 국내 금 거래는 왜 말랐나",
+    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNWGU4Yjg4MkJPMTR1bVhJWmRMOFN5OWVwemdhdXF4c05hT2FkLWVmLVJYUWhQdzFKTGhySkFoY0RIOUIxUlI0UzR3aWRhX3RMUXF3Rm0wMFpoZGFwNVo1c1pYSHlpLTJUN25LWUx1bUxCZG96OEZKcjhob1BlbENwYQ?oc=5",
+    "source": "네이버 프리미엄콘텐츠",
+    "publishedAt": "2026-12-26T10:12:00.000Z"
+   },
+   {
+    "title": "2027년 경영 성과, 고금리·해킹 대응에 달렸다[한상춘의 국제경제 심층읽기]",
+    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE55dUhNQUxfcmJTTGVBMzFVdTBJT2EzSUtxb2Nkd2ZyZzBfcjg2QU9XZlprVERveXZ1M2dpLXdoNW1FM0dkUWViQms2NTVVMy01cmQ1R3Y1ZmoxWlJtQ21KUFFTY0JYb3NLVU5fQQ?oc=5",
+    "source": "한경매거진",
+    "publishedAt": "2026-12-26T08:22:00.000Z"
+   },
+   {
+    "title": "[친절한 경제] 내년 말 미국 금리, 지금보다 낮게 본 투자은행은 10곳 중 1곳",
+    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9VOXRzZFFyZTBMOW5UT2dRSjJKUjJCMEl1a0R3SXhaUUpJWkVkWFNpQ2ZGdXpjTG16VllSZGpTZWw4Nk1xS2c3cTJRNXI5VFp4akxqdVhfb21udFlXMTU0QXRaejg4M0xuWUFv?oc=5",
+    "source": "https://www.standingout.kr/",
+    "publishedAt": "2026-12-26T08:18:44.000Z"
+   },
+   {
+    "title": "Citi의 2027년 달러·엔 전망: 금리 변수와 환율 목표",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBBenl1X1hnRHI1Qjc4OGQ4LUVtMFhfTWFmU2RWZi0tWU9BUlNNNWl6QnlPQjZacnl3V3VKTzYyNmVpV251T2MzanRFbWwwd3F0TjlDTC1BTEJjR0ZiX0ZlVmdOREtDMDg?oc=5",
+    "source": "Investing.com 한국어",
+    "publishedAt": "2026-12-26T07:33:00.000Z"
+   },
+   {
     "title": "금리 0.75%p 오르면 서울 아파트값 2년 뒤 11.3%↓",
     "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0waFhGYVdocmRKR0NwS0JVUVpGMmY2WE52S28wd3M2eVFqZklTU0l2NGlEN0Jfemt5eUNNU3E0N2ZBS1FWZnlrbkpMV1MyMUEzUGQ0?oc=5",
     "source": "경제타임스",
     "publishedAt": "2026-12-26T07:03:46.000Z"
    },
    {
-    "title": "고신용자 카드론 금리 1.2%p 상승…저신용자는 하락",
-    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBoV1EwUTVLVDI3UGs3ajJOT19qMXIwc0dLbkJWOXFzeWRtQk9DNEZaSGFTX3NHbVZ1OW5KdHBuOHlZRnFrYTRSdnZ1WQ?oc=5",
-    "source": "재경일보",
-    "publishedAt": "2026-12-26T06:51:18.000Z"
-   },
-   {
     "title": "[NNA] 라오스 중앙은행, 기준금리 1%포인트 인하해 6.0%",
     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5mME9GTDNZWmcteW1HRDlfTGMtYmlreU5fbXZiSzhJbGp1cmZxYlhzVmp4UXM4RHNOUzh4c3g0RVUwQVg4YmNuaGZpVl96TVRTa2hHQ2hqTzNhQQ?oc=5",
     "source": "아주경제",
     "publishedAt": "2026-12-26T06:50:06.000Z"
+   },
+   {
+    "title": "고신용자 카드론 금리 오르고 저신용자는 내려",
+    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBWT3pmY01hZ1FERG9TS2R2ZG9sZ2kydldFT3BUWDBvcXN6dGlSMFlfaTdOaXc5d0RfNVFBMURtdExkZDIydWNoQnBIYw?oc=5",
+    "source": "재경일보",
+    "publishedAt": "2026-12-26T06:22:39.000Z"
+   },
+   {
+    "title": "고신용자 카드론 금리 1.2%p 상승…저신용자는 하락",
+    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1RbzhKbkQzN040UEZDZGNMalQwdEdId1E4UnVic3NidERIWjIySHZLMmVka2E3ZDBMYURGYXN0Z204Rl9tSm4zN0xtaw?oc=5",
+    "source": "재경일보",
+    "publishedAt": "2026-12-26T06:22:12.000Z"
+   },
+   {
+    "title": "미 10년물 국채금리 5% 돌파…2022년 이후 최대폭 연간 상승 예고",
+    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZHVNcVl4X1VLa0xJTzNsS2ViaHJNd3p6X3J0emlXYUpnaWluTzFEVkk0cG80MEdwaThYS1cxOFhmVFg0VFEzb1NjZnMzRTh4UVZVWWJFWkFCM1VIRmZZX255SjVvc0Z1M3R5SjVtTlFLQTFXU3EwdlRBUXhTOVhoc25GRUhRTVlsTlMzdTA4Z1UyQm9fc3pmbUM2ZnhVVkFqOWlvYlY0b1l3U0FITURFZ1R0RE0?oc=5",
+    "source": "CEO Economy",
+    "publishedAt": "2026-12-26T04:21:54.000Z"
+   },
+   {
+    "title": "“욕심부리지 말고 예금이나 할 걸”…주식에 손댄 개미들 씁쓸한 연말",
+    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBxNDlaRWo4V0lHQW9mcE9ZNkxPQy0tTzJzWjRVWTN0cVpSV25iMkNQZms5a2VwZUFTV3RWYll4M0RGUEFqS09RXzA2S2RKdW8xeHc?oc=5",
+    "source": "매일경제 마켓",
+    "publishedAt": "2026-12-26T04:15:20.000Z"
    },
    {
     "title": "“주식 왜했나, 내가 밉네요”…예금 이자보다 못한 종목 얼마나 되나",
@@ -1102,9 +1210,9 @@
    },
    {
     "title": "상반기 폐업 62만건…소비 위축·금리 부담에 무너지는 자영업자",
-    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1aeGJvXzY4MDl4M2ZsZEtIR2FlY3dwdUtWeFg4ZUZTWXlyS3JlbHRIOW4xQkhMUHQtNEJRWU5uTnUtUWpfc0pMQkl4SE1CdU5ldGVjTHBrZDZwUQ?oc=5",
-    "source": "파이낸셜뉴스",
-    "publishedAt": "2026-12-26T01:12:46.000Z"
+    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB3M2tOamxLYVk5TEpyMkMyVUdkVW1INnE5QXNaOGZxbDZZX2JKTFJhVnBwd2ZvRVFHVk9PYXBQYXlQTTQ4RU1tV3huWnFrNmlfZ2pCWFVjcXBiNEM0cTdyQw?oc=5",
+    "source": "뉴시스",
+    "publishedAt": "2026-12-26T01:12:00.000Z"
    },
    {
     "title": "예대금리차, 1998년 이후 ‘최저’…은행권 한숨 늘어",
@@ -1215,10 +1323,22 @@
     "publishedAt": "2026-12-25T21:30:00.000Z"
    },
    {
+    "title": "“한국은 인구감소 걱정할 필요 없다”…닥터둠의 ‘장미빛 전망’",
+    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5aM2JnRW1hUE91UXRTbEJkZVV3V0ltZTVpcU1yc3I4X2VhdkZjdFR5Z3YtOEE2YW5XbUwzcHQySXNlaFFvS1plc0JjZzZEdWMxa3c?oc=5",
+    "source": "매일경제 마켓",
+    "publishedAt": "2026-12-25T21:23:47.000Z"
+   },
+   {
     "title": "“신용점수는 낮은 게 좋은 겁니까”…고신용자가 이자 더 내는 카드론",
     "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5pbmRKYVZVa3BLSHZwNS02OVY0WHFoOGV0dDNyMXdzRnEwSGdONExlZmNjUkJySHFaWEtsS0gwTjNISHl0UEE?oc=5",
     "source": "매일경제",
     "publishedAt": "2026-12-25T21:22:21.000Z"
+   },
+   {
+    "title": "[경제 포커스] 물가 높이는 반도체, 전 세계 금리 변수로 부상",
+    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNQzZEZTl4TXM0ZU0ydl8xSU1pWWMyTEdKSGwzSWxHbC00b1BreFFPdlhoUkN5N3I0bVJJblRjQkdFSmJzS2hqTnowVkZtZFBfMWtjejZrYXQyWEhENmpyOFJNcTdDaWwzdVBwR1g3aWJCODgtOWItOEVoWDk0ellQcnIwc2NWUdIBmgFBVV95cUxPNVBZZHp1dmVRVjJKMVRhUVR4N3RiMm5LTFM0cWU1VDNLVnA3UDZLbWJxanZoaVVmdWRoY19DbjE2cWMyZUpHUTVUSk9wZjl4UFlndkVGaVZ0RFc2UWhoLWdwdTZUSVh5QWdQZVFkamJBUEFSUkZWSGpGMVFkRUV0bEMyNkxZRjNvZVBwSzVwaHRNZm5HalBXZl9n?oc=5",
+    "source": "Chosunbiz",
+    "publishedAt": "2026-12-25T21:13:54.000Z"
    },
    {
     "title": "진짜 연 8% 맞나?…예·적금 금리조건 이곳에서 한눈에",
@@ -1227,20 +1347,8 @@
     "publishedAt": "2026-12-25T21:00:03.000Z"
    },
    {
-    "title": "[경제 포커스] 물가 높이는 반도체, 전 세계 금리 변수로 부상",
-    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNQzZEZTl4TXM0ZU0ydl8xSU1pWWMyTEdKSGwzSWxHbC00b1BreFFPdlhoUkN5N3I0bVJJblRjQkdFSmJzS2hqTnowVkZtZFBfMWtjejZrYXQyWEhENmpyOFJNcTdDaWwzdVBwR1g3aWJCODgtOWItOEVoWDk0ellQcnIwc2NWUdIBmgFBVV95cUxPNVBZZHp1dmVRVjJKMVRhUVR4N3RiMm5LTFM0cWU1VDNLVnA3UDZLbWJxanZoaVVmdWRoY19DbjE2cWMyZUpHUTVUSk9wZjl4UFlndkVGaVZ0RFc2UWhoLWdwdTZUSVh5QWdQZVFkamJBUEFSUkZWSGpGMVFkRUV0bEMyNkxZRjNvZVBwSzVwaHRNZm5HalBXZl9n?oc=5",
-    "source": "Chosunbiz",
-    "publishedAt": "2026-12-25T21:00:00.000Z"
-   },
-   {
     "title": "'제2의 파월' 되나…인플레 속 트럼프 금리인하 압박 마주한 케빈 워시",
     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB1Nl9EWjlwVkpWSXdFenpiejdRQWZHTzhKNVFwQ3dyOER4YjhXWkpKZ0lRTHhXVFZwLThlRGNBX3BOaDBKQlZEaTNCZUdHYWZRYWhzbnB5VVh6alJCdmdGdEF6MnRmckl60gFuQVVfeXFMUHh1WGlDYlpNTXlQTXZDdlRNSnpPci15VHg2ZUF2cW1ueVNVLWtFRnNybXRKZHI1SkdmaXdvaGo4cVFpRjZXQk04d1VsbGtlc2RLNmxud1JaMlpwR1ltcnhqV0VjYS13UmJZdHE1MHc?oc=5",
-    "source": "머니투데이",
-    "publishedAt": "2026-12-25T21:00:00.000Z"
-   },
-   {
-    "title": "세상을 지배하는 미국 국채 금리 [PADO]",
-    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBzZW9JLXJkaUN4QWZ0Ti01MXFDR3BiMHVXcVpEODRmSlN6MVBOUXAtZkNQTXRKOXIyd0pQYnFvVkhpb2ZvVWlrNGJHaGtrSVNqcWV4UXdBMmhTNG9CNGJ6ZUNnX3ZXV2FB0gFuQVVfeXFMTUVkVFJOV0ZOdnh3b0k1dEpXTlUya3hBbWc5cHdPXzN5OGdpMEJSUmQ1TmYtQy1RVXB1amRkajhpVGlfTGpRVVVsdENUenN3VFBaWGhJdS1qMGpzSkh3OW12eUh2a1RWdkwwTFBIbXc?oc=5",
     "source": "머니투데이",
     "publishedAt": "2026-12-25T21:00:00.000Z"
    },
@@ -1263,6 +1371,12 @@
     "publishedAt": "2026-12-25T21:00:00.000Z"
    },
    {
+    "title": "세상을 지배하는 미국 국채 금리 [PADO]",
+    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBzZW9JLXJkaUN4QWZ0Ti01MXFDR3BiMHVXcVpEODRmSlN6MVBOUXAtZkNQTXRKOXIyd0pQYnFvVkhpb2ZvVWlrNGJHaGtrSVNqcWV4UXdBMmhTNG9CNGJ6ZUNnX3ZXV2FB0gFuQVVfeXFMTUVkVFJOV0ZOdnh3b0k1dEpXTlUya3hBbWc5cHdPXzN5OGdpMEJSUmQ1TmYtQy1RVXB1amRkajhpVGlfTGpRVVVsdENUenN3VFBaWGhJdS1qMGpzSkh3OW12eUh2a1RWdkwwTFBIbXc?oc=5",
+    "source": "머니투데이",
+    "publishedAt": "2026-12-25T21:00:00.000Z"
+   },
+   {
     "title": "日 도쿄 근원물가 3.1% 상승…18개월 만에 최고치·추가 금리 인상 가능성↑",
     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0zV1hvZDBfNVdjbDJoejdSU3JheDVCbEtjZDRXMVBRemdFbnJnYm5LM0FFU0dtOTlialFQOUpySUhzYXBxbFl5OGhSRE5vaHNC?oc=5",
     "source": "블루밍비트",
@@ -1273,6 +1387,12 @@
     "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4tbGJUdHhJbkttYXBWNG5UTEdPbFBMbkE0Z1B3Y1JsZXdQRXJVZzJzUGdjYWVpVzYyQXhHVUw3MnpDUC1OMkI1SDBBZ3VfbEJYb1E?oc=5",
     "source": "노컷뉴스",
     "publishedAt": "2026-12-25T20:00:00.000Z"
+   },
+   {
+    "title": "변동형 주담대 금리 역전, 갈아타기 전 체크할 2가지",
+    "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1oZnd3UVpMODNPUUdSMjNqR3B2ZldQX1EtMlFSZ2UyT09sZ3FXQ0JZMXVnZDZpQlBHNEVtQ19UZVdfQ3hZU2VwRGlR?oc=5",
+    "source": "브런치",
+    "publishedAt": "2026-12-25T18:28:05.000Z"
    },
    {
     "title": "바닥 모를 금값, 올해 30% 추락… “내년 반등” vs “박스권 갇혀”",
@@ -1405,6 +1525,12 @@
     "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBuV25XREkxTko0bkR2OC10ZTZoT2pEcjZOTDZpdW9oaGxiVkp0RXEtQ2ZVUE5zTG5iTHg3Y2ZOT1c4SnF2R1VlZmp1bUNxOXJxa0NHX0Niemd3VFk?oc=5",
     "source": "https://www.pado.kr/",
     "publishedAt": "2026-12-25T07:23:30.000Z"
+   },
+   {
+    "title": "[K-ICS 워치] 후순위채 3000억 상환에 발목…미래에셋생명, 지급여력 6.8%p 뚝",
+    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1FbWFGODBiUW9ScEZGVDVIQnJKLVc0ckNUSENaSUpsSlZPekZWSGFPclRhVnVmZmpsRjhrZTZ0TEdELThrcl9LWHgtZw?oc=5",
+    "source": "Daum",
+    "publishedAt": "2026-12-25T05:46:54.000Z"
    },
    {
     "title": "[2026 증시 실록] 9월호 해외편 | 연준 3년 만의 금리 인상…나스닥은 보란 듯 사상 최고치",
@@ -1551,6 +1677,12 @@
     "publishedAt": "2026-12-25T00:10:15.000Z"
    },
    {
+    "title": "올해 달러 7.9% 뛰었다…4년만 최대 상승률 눈앞",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE95NWYyRmhhZXdvQXQyc3J0LV9ZTHY2X0ZwUkxvR0Nvazg4OV9FTy1DaWtjN1YtblhpY21EcTgtb2xHeFE3b1pOMGNlbENiSU10YW5fR1hvenQtYjDSAWBBVV95cUxNSDk3dWtzTm1RSXU4V19lT1lBNFdxQjN5bFlOQlBnbTNaYUxCZjhiNF81blZFaHhtQlZiTndyRFd3QkcyWjdRVUdqbHFIT09CSHNvTEIwNWZva0hBVGRlTGk?oc=5",
+    "source": "연합뉴스",
+    "publishedAt": "2026-12-24T23:59:42.000Z"
+   },
+   {
     "title": "‘견뎌 낸 2026년’… 물가·금리 스트레스 증가, 2027년 기대감은 25.7%",
     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9ZOWFTRFIyZi1yWVBsNHlESExQMk5iRUppQ2NVeFBIbDU4cGUtMm5WcUM3WXp3M09wOWEwTzcwTDJoXzEwaGxDaG44VDZSdE51RUVwTUVsLWxYNHVIRmFvQ2hqaVM2TWlsX0pr?oc=5",
     "source": "미디어데일",
@@ -1573,6 +1705,12 @@
     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9fb1BpdmMwY2ZaYW00VGw1RV9WeVVhcnJIZTB1akdIQ1FQV3NBYTRMcmJPbEFfXzRPM18tTWxjcE93UVNGbGVPOWhB?oc=5",
     "source": "코인리더스",
     "publishedAt": "2026-12-24T23:05:14.000Z"
+   },
+   {
+    "title": "내년 美증시 전망 '극과 극'…격차 금융위기 이후 두번째",
+    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBYSE85VFJYS0FoUGxYLW9TcmhFUE9leWYySzJGTm1jRVB4SXRVUlI5MUJubW4tYklUdFpKZWZBRjlweEdiUTJtYWFId18yVzVDWlE?oc=5",
+    "source": "매일경제 마켓",
+    "publishedAt": "2026-12-24T23:03:05.000Z"
    },
    {
     "title": "'완판' 다음은 \"재유치\"..증권업계, 발행어음 만기 경쟁 본격화",
@@ -2071,132 +2209,6 @@
     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9OOGJnTGNwcFExT19TTE5kQ0FVQmxnZmFsTm5qQzhBN21CYjVUSUFPN1JMV1poQUxVNkRLemk2cWZ3VzY0M2NoaVZYT2prZGJRRVVqaVlJakFGREpPbnduc3VNQ1pnek9Z?oc=5",
     "source": "보험매일",
     "publishedAt": "2026-12-24T02:24:02.000Z"
-   },
-   {
-    "title": "청년 재무상담으로 금융력↑, 적금 우대금리도 ↑! - 키워드 뉴스 | 뉴스",
-    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9WTFVyU2tJT3Mtcnp2X1gwNFUxb2NiMmd3V2tGT3A4V19pbTd6Mk9OWlZ1R3RWcWQxMUw0OFRBM1JKV1gwNXJocVo4UjAtUzR3MnpWeS1HZHcxUDRpZkNRMFhIdXBRNlY3akg5UnN1cHpsZw?oc=5",
-    "source": "대한민국 정책브리핑",
-    "publishedAt": "2026-12-24T02:15:00.000Z"
-   },
-   {
-    "title": "美 물가 3년 만에 최고…\"금리 인상 탄력\"",
-    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9GZ0YtZFFaazkzMS0wMlBsR2M4Y2EwaS1IeDUxMUVjSDBRbnRiV0F2R0tIaWpWYU4weG1ES1pxbzhfRzhNNDVxRmczSWNfcUtXeS1xUFdPMHBZc2FBUEZMWV8xMzcyU3c?oc=5",
-    "source": "연합뉴스TV",
-    "publishedAt": "2026-12-24T01:55:00.000Z"
-   },
-   {
-    "title": "트럼프 \"美 최대 문제는 중국 아닌 연준…금리 세계 최저 수준이어야\"",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5udDRoZjhvbjNCdzY0Y1BRUHlkdEdhWENwaGNBa0x5b0VycTVERjhuaTI4Tzl1NVpTS0NmWFNxanQ1NUNVT1pmUlRCVVVQVVM3MG5KN241Ni1CY0xIcTBoaW00Snh1RWhjNmhyOXQzR1jSAXRBVV95cUxNQjd2Rk5ENEY3ZmFCdFlHdy1OVU1Dclo1R0FORC1XNkZPNUNrY09yZzJGSGU3a211dXFIOE51VWpJWGQyQ2hkMkNDSjBXbFZKXzdUNHROSXpOV2Y5QmUwUGVZblZFTTVYWUEzamxzLUxxeHgxUQ?oc=5",
-    "source": "연합인포맥스",
-    "publishedAt": "2026-12-24T01:52:26.000Z"
-   },
-   {
-    "title": "비트코인 '4년 주기설' 내년 시험대…금리 인상·양자컴퓨터 우려에 수요 관건",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBOb0J2cVVsVHNLNjM2MWt4V0xvWlZ3bVVNSmpRY3U0c1hWWDRXT094SkZuWGZUdW1DN2I2aFhkYUdPQU1zYXpmTkY3cmdNZTlqbEFwS3pYZ1ZSeTZPUDlGS1lZRWZkVlk1VWZCYXl5REE?oc=5",
-    "source": "연합인포맥스",
-    "publishedAt": "2026-12-24T01:51:50.000Z"
-   },
-   {
-    "title": "“채권·기업어음 시장금리 산정에 참여”…iM증권, 금투협 보고회사 선정",
-    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5iZXlwZEZNUXlhaTQ2YjlxZ0dlU19SZXZtSTN4eURMS1A4Z0YtWmRyZ1VlR0poNlhKbGF4QUNxRU5kUVZuSWFVNEhmUFY3dFgzRlNqNUZJZTAyclRvd2pxMFd3b2I?oc=5",
-    "source": "디지털데일리",
-    "publishedAt": "2026-12-24T01:51:48.000Z"
-   },
-   {
-    "title": "미국 물가 3년 만에 최고...1월에 금리 또 올리나",
-    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1WZVJRT2IzMjQ2VDliUUhidTlWWVBCSmc5d2NIeEtuTnNEaDllLUYxTzFoY09xcUN0X19DVzhmdEJsQVcxOFo0QkNUMEdfaXlZZ3dWTXQyLVRXemRKZGZValJBYUlVemd6ZWZZSGZwdw?oc=5",
-    "source": "YTN",
-    "publishedAt": "2026-12-24T01:50:00.000Z"
-   },
-   {
-    "title": "美 금리 인상 전망 속 MUFG \"경기둔화 심화 땐 내년 인하 가능성도\"",
-    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9OQlpoelBaQVNvazNtNmV3TDhyeWRJbWhKMW8tVzNNeGV6MW1lRHpnWkgzTk9PQzJOV29rcV9uUnNELW9FdS1Oc0NGeS1vTk5GaTA2Q2JRbDV5MjhTeVZILQ?oc=5",
-    "source": "아시아경제",
-    "publishedAt": "2026-12-24T01:45:31.000Z"
-   },
-   {
-    "title": "카드 금리 10%로 묶자…트럼프·워런 뜻 같은데 민주당 중도파가 망설인다",
-    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5fUVo2WDhqTVY5RUpZc0lmMmRTSTZYd05zalREUG5fNFUtUEU3TVdRUk1CYWxHNGdrQzFUQndDV0J5bjhueV9ieFpnWVl4WXBtc3lmV2tIaGRZVk5NUENQbkxpNThsbDc3VTJ3LWJ2OVFpYnPSAWZBVV95cUxQSG82dUNYUU8ya254bTV2VmFDc0pFUWZTTk9mZzZwcXh6TEhnQ21pNms4aEw1aHRORmV4V3JkWkxDTFpka2FGWmZXaDYzX1RkN19KUnNvTWlMTHRxdHZ5b19ISlJ6ZGc?oc=5",
-    "source": "동아일보",
-    "publishedAt": "2026-12-24T01:35:35.000Z"
-   },
-   {
-    "title": "내년 개인투자용 국채 3조원 이상 발행…1월 2천800억원",
-    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ZcGlkTk1hbFlTQnVvMnVVT2Z1R2w0Z3pna3dJMHlFNXV0czM1VVFDQWNfbHRuWDU4LV9wdUF5UTBjWVY0QWNJeV9zc2w0Q19oNkpGaXROR3g2T0XSAWBBVV95cUxOdlNOci1DaVhmMFlfYWJMRjU0bTJGUHFnYXpRSHl1SUlIQ1lBQVFiMmtDOEZlWG1HQXBITHJxV3hSSTN6aEgzTUtyQUV1TDZWUktuNjNDeTlNd1FZelpGVm4?oc=5",
-    "source": "연합뉴스",
-    "publishedAt": "2026-12-24T01:00:02.000Z"
-   },
-   {
-    "title": "내년 저축은행·상호금융 대출 금리 상한 최대 0.7%p 오른다",
-    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZl9CWGVDeTdtZXlvR21YUGJXbEtsUXRUXzFDdTlWbnJpUURnVjNrVkwtb2tsWmpKN3hLaW5OSzY5VUI0aVJfZWlJRFNLM3pETHMzODc3TGhqV3pRcWxSa0xDQTczSzRQRk9qMGVlM3FEVi1FZHNraTh6NmVjQ3Ryd9IBlAFBVV95cUxOMWoySmhGbDVBbFdVRy1RbncxWkF2ZWl2X2tMdlAzR3FDWVo5SU04RDVweTNQVmFZWHBPNXc5bFBDNkpiZURBQ2VzdXNZWW92ZFItRWZGazE4blFRUGdlVmx4NkVfSWo3VjMteHdGdDZsbGdRYndJVUZnRDRmWDZQNnZlaERPUWNVYmd0dWdfU0dSOHB6?oc=5",
-    "source": "Chosunbiz",
-    "publishedAt": "2026-12-24T01:00:00.000Z"
-   },
-   {
-    "title": "PCE 확인한 美연준, 다음 기준금리 인상 시점은? [직설]",
-    "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5nOUh5YUhjRElKcjExbHFjU2diNDhtY2VOeWdiUWVMM2tBZ2E2Z21Zdm1LcVBUcnAya2RXMzdWTjg1RWNnZEVXTE1WSFVCNEpzWVQw0gFYQVVfeXFMT0RUamp4ODhLOURUd29GN2pVVER6MGVpdU04bWpGV2pOTXBQNzBGTmxfUWdZMkZfdG1pd0pKU1VzaGF3dUlzaXY3cUthbWZRN3JnVklqZUdKaA?oc=5",
-    "source": "SBS Biz",
-    "publishedAt": "2026-12-24T00:51:00.000Z"
-   },
-   {
-    "title": "11월 PCE 물가 월간 0.1%, 금리 인하 신호일까요?",
-    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWFE3S0UxSDRlaHNVUnh1M2h4NzFlem9OcDhBU08wX0x4Z0dYVnlKNW80VWpZTEpXR0R2aTBBQ3hQOWVTYXVYWGZtT05fa3lYdjNUYWpTc2thUm9lMWVrcXNkN212WE90VF9HSHVxNElWUld6TWRWWFczS3Z3SUlDMzg5Tk15V1JNdFViUG9uQUg?oc=5",
-    "source": "네이버 프리미엄콘텐츠",
-    "publishedAt": "2026-12-24T00:44:00.000Z"
-   },
-   {
-    "title": "카카오뱅크, 기준금리·기업실적 예측 AI 연구로 국제학회서 수상",
-    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA4UzFiYllaZFhkTG5vSjNQalVJaFNqUTRWTlVYTXhzcmVrVHR4c1FjbklHd19TLUlaajBSSXRXUVg0VHRlWnZEY2QwcVJvXzBmLThrNHJKZFdtdmplbWxvZnF4TF9SS0R3QkHSAW5BVV95cUxPbW00XzhPWHJqM1pEMEZlN1pMci1xbkY1bXo2a29Ob3ZjdElqaUhIMTY0VTM0UUd0c2Zmc0NhQTFrWDV3bW80Y0RmZWJaUzFuX0R3X3VWLVNJbEd0MTY4dG9wcDlnYjFISjhZaUhMZw?oc=5",
-    "source": "파이낸셜투데이",
-    "publishedAt": "2026-12-24T00:42:36.000Z"
-   },
-   {
-    "title": "S&P500 선물, 미·중 무역 휴전 연장에 상승세…美 국채금리↑",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAzc1ppclBWdnN2UlZRbDdDRjIwR3l2b2ZFMzRBeUxOcTVSWm9PbTY4b2pVaUY3Y2luQkt0TnZXMGhKRExwWUdvekMzU1lzdGNnb0F1eGVfMHZYODhSalBfSmlFYlBuaGlvWDNLTzNvaHQ?oc=5",
-    "source": "연합인포맥스",
-    "publishedAt": "2026-12-24T00:41:01.000Z"
-   },
-   {
-    "title": "미 물가 상승률 3년 만에 최고치‥\"금리인상 압박\"",
-    "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFA0dUxBcWRHQlQ0UlVtSm96WVpOU2o4bmtaeEtLZl9QSDJTUVhCWDlPMGlTN01PLUp6V211alh1LWZnZXRPVjl5eXVfUV9BM2IzWWJCdjdWNjRweGZHYkVKYlNfdThyZGtxQ1Q2MnBHSFB1bDI1U3FHdtIBeEFVX3lxTE1JYWUxamI2c2R5M3pwTml2NzI4bDY2QkNGRGZ6aGhxMVpjaUl5MnVnRng2d25uLWVjdS1oOC1scmhzX1lReGJHaFEtcWtQM3N1UVU1QXBjMEZ3SnFjaTFsQmpBMlZiOFRxVUg4V0JVLVNVZDFFNTNYLQ?oc=5",
-    "source": "MBC 뉴스",
-    "publishedAt": "2026-12-24T00:38:53.000Z"
-   },
-   {
-    "title": "\"연준 금리 인상에 S&P500 내년 상반기 더 하락할 수도…배당주·금 등 주목\"",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8wS1A0OHFDRUpQTURiOHdZYVd5RG9DUmNZaks4bGtwRUdrcmotNWd1M0VKY0Utd2pkWmxEVzBVSjV6Z0VWMTd1a2FjNkdUT09Qa0Q0VVN6TnFyRWp6UDdIR2xaTVRSOFJEYm1XbS14SkM?oc=5",
-    "source": "연합인포맥스",
-    "publishedAt": "2026-12-24T00:24:59.000Z"
-   },
-   {
-    "title": "美 연말 소비자 지출 늘어...\"전년비 물가 수준 높아 내년 두 차례 금리 인상할 것\"",
-    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE54dDhJbjJFR21tUm9GcFdJQkhYMGJ2c2JLOWVfQm05bHlSNVFZUFFya25xcGJkWkxqZUZ1MWtMcFVmS0Q3Y0tEd1BnZ2dSQUdPbzA5a1RaNDhRSmZnazBFajRZSQ?oc=5",
-    "source": "더구루",
-    "publishedAt": "2026-12-24T00:21:03.000Z"
-   },
-   {
-    "title": "한은 \"기준금리 0.75%p 인상하면 서울 아파트값 2년 후 11.3% 하락\"",
-    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE02dEVST3lDamwzYm5PeFBIbHNkREdYVTZTQXgyY0NXeWZ3N04xSHZNd3NCckZPUWVXZ3Nld0RsTm1zV3FYYklrRXNGZ3RreXBKTGNVRVpaT3BsZVNwaHJkU01Kb3BRSnpiWmszeHkzQQ?oc=5",
-    "source": "엠투데이",
-    "publishedAt": "2026-12-24T00:13:00.000Z"
-   },
-   {
-    "title": "저축은행 중금리대출 상한 15.97%…포용금융 정책 실효성 논란",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FTm5iLVg5d05hcUpTWEttQnh4Y1BCbVo4dE5iMFQ4TXhYWUJuZGRFcnBFNkhaTERGWHlTeFMtWU9KSWVkekpvYl9pSXNHdnd6NGlZOF9HbExKNGM0RTJ5OFdiRGRoVFJBTjFjTDYtaHo?oc=5",
-    "source": "https://www.thedailyeconomy.kr/",
-    "publishedAt": "2026-12-24T00:12:51.000Z"
-   },
-   {
-    "title": "\"유럽 장기금리 내년 1분기 반등 전망…오를 때 나눠 사야\"",
-    "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5idk9SYVpSX1cyVXlnSXViV3o2cDg3MGlkRFByX0otbEZvbG9OcS1qZnY1QXI5d3FPaVBLRy1VTEFPS3Y2T0hCYlJZQUlxckVObDhPd1FweEVtZ3E4bmc?oc=5",
-    "source": "뉴스투데이",
-    "publishedAt": "2026-12-24T00:07:00.000Z"
-   },
-   {
-    "title": "[이슈체크] 소비심리 석달째 위축...집값 상승 기대도 최대폭 꺾여",
-    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBDb3FqelUwUFVXTldScGRUQXhHcHdiMi1fbWd1eEN6NVNsNjdjSl80ckNFa0ZFaS1GOEkwenFFa2YwT0swQW9WcF9xRFpVb0tudEo0Qk1FaVU3cWVta3J2Zw?oc=5",
-    "source": "조세금융신문",
-    "publishedAt": "2026-12-24T00:03:37.000Z"
    }
   ],
   "인동선": [
@@ -2230,6 +2242,372 @@
   "인덕원역": [],
   "AI": [
    {
+    "title": "문화｜AI가 화자로 나선 소설 15편…기계의 눈에 비친 인간",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1yTDdoRHdlQ1hKTGoxam5kRVp0QjdzY01DY2MydnYzVDZmV2d2Mk9lQm5rdU1FQTBpZVhGdEs2Q3V4aUFxaW1RVi14b1YxNXpZTVgxWkFTS0dfV3VtaGR1VEprMDR3UTM3N2c?oc=5",
+    "source": "OBC 뉴스",
+    "publishedAt": "2026-12-26T15:22:41.000Z"
+   },
+   {
+    "title": "삼성전자, 우면동 AI 인력 일부 수원으로 옮긴다 : 네이버 블로그",
+    "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZFdKNUFGSlRiNC1ramhuVmxzUV9tWW5leTFpdFdWT1RtZ21STWQ2UGxCaGJrTU51YlZCamVGQmNUZUpxYVRBLWdKWlBVdmFjNXdUZ2Mxb2sxNG1xNEtCcno5X18yT2MyYVVJTEVVbUEtTld6UDliVnI3R2U4YzI5SDRyM3RCazJHYld0TmlRZw?oc=5",
+    "source": "Naver Blog",
+    "publishedAt": "2026-12-26T15:20:37.000Z"
+   },
+   {
+    "title": "엔비디아, 美 AI 기반 신약 개발 스타트업 '테레이 테라퓨틱스' 투자",
+    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9MaFBMS3FwZDVObnFGV1J0YnRwbngwdklITDZCUW8yU0pGMm5YSXppY0VqdTZqWS1aOFptZkFkY2duZ3pDWG1QajlnajVjWGxZYXRPZU45QmowZThLWV9qbXRlMA?oc=5",
+    "source": "더구루",
+    "publishedAt": "2026-12-26T15:00:59.000Z"
+   },
+   {
+    "title": "높은 고객 평점도 AI 추천 보장 못해...기업 검색 경쟁력 강화 3대 전략",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9xZDdVcHJuVU5Nb2ctelVaR3o1STNPRUc1SzV2ZDdnR3dqWFFUMjhIa1puQU1KM3dCdzNwVFZZbWlFTG5zeFQ1MUJUNlhxQVRQNE8xX2hCb19Ca0JQSFYtT1g5ZHNncVJxbUE?oc=5",
+    "source": "지티티코리아",
+    "publishedAt": "2026-12-26T15:00:00.000Z"
+   },
+   {
+    "title": "심평원, AI 전환 가속…'직제 개편'·'업무 혁신'",
+    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9kRGZ2aXhoZzhIcDh0YXdrLThndWh0MUZBeTJibFZ2SVl3ZG1GNzNXZUJwOWp1a2x1eVB6NmhUSDJDcXFBMFBVM21xaHZ3U09RaWp3Vzl0TktQak93eXpSNFo2N2JZRlAzTGRwNDB6V3c?oc=5",
+    "source": "신아일보",
+    "publishedAt": "2026-12-26T14:37:40.000Z"
+   },
+   {
+    "title": "AI 해킹에 금융사 7곳 뚫렸다…빈틈은 낡은 접근통제",
+    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBpb2lCT2hOZzRXckxVWW13dGxVajBYM3pxSk5TSlZqV0h1bjZfd0dxVGt0NUgtYktBbHZzSUtaSzlxeElBZy1XdEtJZTdyejhNNXFHdkFpcG1xVGlWMVdsUVpIeWdHME9U?oc=5",
+    "source": "OBC 뉴스",
+    "publishedAt": "2026-12-26T13:53:35.000Z"
+   },
+   {
+    "title": "AI 색다르게 바라보기",
+    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1uZ2pvTlpIM3Zza2FtaXNnZFNaMGg2cW9YN2VfOTRWUkJnY3cwZDdzWmQxUzd4ZTFhZXJXMHN3VzdnN0RlUm84NkExNUFTa0RyWk0yNmhPVndVbFlSMTBoZlQ0STVsSXRoOUhFXw?oc=5",
+    "source": "브랜드뉴스",
+    "publishedAt": "2026-12-26T13:52:19.000Z"
+   },
+   {
+    "title": "AI 시대, 시스템부터 제대로 알자",
+    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0wR2lma1V5Z0JhMkR3WjlyM0hBTS1UaWpuYWdIMDhxWlZDb29aenltcmZOcmxSRkdjR2ZhMXd4YW53VGVjM3V3SkNjTm5MWWhtRGs0aFNmaWoxeDlkNEZUNkhCN0N3aWdEdUN1eQ?oc=5",
+    "source": "브랜드뉴스",
+    "publishedAt": "2026-12-26T13:50:34.000Z"
+   },
+   {
+    "title": "2027년 사이버보안 대전환…AI 자율성 통제·비인간 신원 보호·양자내성암호가 핵심",
+    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9CTU5mdzk0dzUwekx4MlNidmFHTEJkeW40ZlhrbFl2bS02OEo0TFFuS0dVdXYzMW5RQkc0NDBxbTJDY2lRZTRNTzc3Z1AtYVAtek16bjdETUJ0R0tjZE5zcDJ1Vm8wNUFTRDVzNQ?oc=5",
+    "source": "데일리시큐",
+    "publishedAt": "2026-12-26T13:44:52.000Z"
+   },
+   {
+    "title": "월가 \"2028년부터 AI 투자 둔화\"…삼전닉스 공급계약 5년→7년 : 네이버 블로그",
+    "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPUDNKTTRHZm54MEZiRTgwbloyNnE5dnVEcjl2MDNTN3ItTHZRQzZfWmMza3Q5OG5hSzczNEdkS3JVTUgxejlzbGFXN1oyRG9FNUlBbk5zamU5VTktUk44UnFabEN6NjdUQUpWTEFrbFpjVlhEM2lpX01DRF9ZVWhPSlZFQXpyX01QeE82UF9iNA?oc=5",
+    "source": "Naver Blog",
+    "publishedAt": "2026-12-26T13:32:54.000Z"
+   },
+   {
+    "title": "2027년 AI 보안 8대 전망…‘AI 에이전트의 접근 권한’이 기업 보안 최대 과제로",
+    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFByU0pmN1dnN0VpOWszMEtuSTZHZEJWNFVBR2VPb1QtaXVadWFDMG4yU1VUTU5kc1ZpVzFjS1pDZkp4Q3JVaGczVFcxWi1WNGpCN2QxMXhJZ1FLNlJQUDNwcEd5cmY1U0RUa3pwMg?oc=5",
+    "source": "데일리시큐",
+    "publishedAt": "2026-12-26T13:16:00.000Z"
+   },
+   {
+    "title": "\"AI로 얼굴까지 훔친 북한 해커들...영상통화 유도해 가상화폐 탈취\"",
+    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBUWUZ1a1ZnR0tJanRyYjBsVzViWmkzRzNGTzRzMElsQmVwT3RTVklwYmttVFF5MmhpNFZaWUtsQlJla1VpVlRaWEgwdHZhUkRJVXAwWDZhRm1DbDlqNWFiTDBuWWR2ZGxlWGFYVDRIUQ?oc=5",
+    "source": "YTN",
+    "publishedAt": "2026-12-26T13:15:00.000Z"
+   },
+   {
+    "title": "이정안 의원 “AI 시대, 정답을 찾는 아이보다 질문하는 아이를 키워야”",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9zLXprNElNUUtoMmlGbG9ZX0pRNjctaW13Zk9ubXlOem9tWDAwYkVOOFN6WjF0UWxTeVhqRl9LM2FoQ1pRdmFPUkl0eDhfMWM3WDhPaVVFT0FQS3NoTkQxVHpFOVBUdHM?oc=5",
+    "source": "뉴스N제주",
+    "publishedAt": "2026-12-26T13:11:00.000Z"
+   },
+   {
+    "title": "[천자언] AI 해킹 쓰나미, 개인까지 무기화됐다… 국가 방어체계 전면 재점검해야 > 뉴스 | 대구경북일보",
+    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQREVlNGljVENWM2hxN1JHS0RtTnpxcmNoRGdwa0pQTkhvaE5ITFZFeTdkbUJWYVlmQi03T2xHUG9vdm5oazBzSVQ4VGY3anl6NzRwcDJyLTZqNUJfdkZydlU3NGVzeHRkbkhYS2lyWHh1VDU2ZUd2eVphNEZDUzZmN0NwVlBnUQ?oc=5",
+    "source": "대구경북일보",
+    "publishedAt": "2026-12-26T13:03:00.000Z"
+   },
+   {
+    "title": "캐럴 개사해 “유럽 곧 이슬람화”…1450만뷰 AI 영상 배후는?",
+    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPU2t2SE5xbVlUOHNqVFNqRHpoSEZCTUl2a2hJOFZkcWIwcGk1MC1ya1J4YmoxeWVQTmNWVml1ZXJRM2JRMll6OFJfSnRRZVdQdW15cGdpX1dhVnN3Yi1kUkNNT0piV0tYZmNJMWJvNm1STTREeUI1V25TZU5Rb0xCNGFR?oc=5",
+    "source": "한겨레",
+    "publishedAt": "2026-12-26T13:01:00.000Z"
+   },
+   {
+    "title": "미중 AI 패권 경쟁, 반도체 넘어 학습 데이터로…美 업체들 中 철수",
+    "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1nNkxHa3V3M3NwVy02UUU4aEVHZWR5cWI5TW5OWHdsZlVNV0JRTWV6T2R2Nmp5YjJzRThsMFpJUllUbTc0MmRyYjJQUjY1Ti1lSmdxTk8zcXN6eHdmVVUzTXJreGNieHZnc0RCZHhTWjY1cXB4aXNIc9IBeEFVX3lxTE1nNkxHa3V3M3NwVy02UUU4aEVHZWR5cWI5TW5OWHdsZlVNV0JRTWV6T2R2Nmp5YjJzRThsMFpJUllUbTc0MmRyYjJQUjY1Ti1lSmdxTk8zcXN6eHdmVVUzTXJreGNieHZnc0RCZHhTWjY1cXB4aXNIcw?oc=5",
+    "source": "뉴시스",
+    "publishedAt": "2026-12-26T12:58:24.000Z"
+   },
+   {
+    "title": "[안광섭 AI 진테제] 클로드 사용 차단이 위험한 이유",
+    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5BWnNfMmMzYld3SnpTaGduQWVUN1YwUjNIb1FjelIyMEJlRWtuNGw3bm9adWVsVEFHcjBwVXdJSTIzQndra1dzWXdMdC0xVExYY0J5Ny1B?oc=5",
+    "source": "지디넷코리아",
+    "publishedAt": "2026-12-26T12:38:25.000Z"
+   },
+   {
+    "title": "타이어 공장 물류부터 자율용접까지…피지컬 AI에 490곳 참여",
+    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE03UEpCbV9TaktuSTRMbUlkaDdSQ3FkTmFVaGVJaEFiUTJYajFuQzB1cHVHeTExY3FQRktvaURpWmNvbFE2eE9nUWNkRHp5OWNXSkZxWUNDeWUyS2UzXzNWd052bTgyUUJ0V3M4?oc=5",
+    "source": "산학뉴스",
+    "publishedAt": "2026-12-26T12:31:34.000Z"
+   },
+   {
+    "title": "결혼하고 딸까지 낳은 AI들…오픈AI에서 무슨 일이 벌어졌나",
+    "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE52VzV0Mno2Q2ZOcnBNWm9KQlp2alBYZ1h4VERabW54VTRmQW50eDhhSjBVYjRlQmVNZVc5cEdkN2NZS3Ytdm1uTm0yaGduQ24yLXJkRmdsUjZRZzY3RHc?oc=5",
+    "source": "주간경향",
+    "publishedAt": "2026-12-26T12:30:00.000Z"
+   },
+   {
+    "title": "구리시, 인공지능(AI)·민관 협력으로 민원 대기 줄이고 재난 대응 강화…적극행정 우수사례 5건 선정",
+    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE0zTHZPOUdINDJyVXNTNVhFd2NsNmNMRzFHQlVoT2U5ZFV6UUhQRVZGVDNTdDNRNzhNczZKX0RkSW1OXzFvQmJ3bWtwcw?oc=5",
+    "source": "더코리아",
+    "publishedAt": "2026-12-26T12:00:31.000Z"
+   },
+   {
+    "title": "미 국방부, 사이버 작전 전반에 AI 적용",
+    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9HaDB3cGtFZ29uemNnRXE3dmVISThPU2ktS1pyU2JIWk5OVm10NTgySHB1MlZpRVBiV2xaY2xWTEtJX3JfcEdJRHVwREhMak9WNUl2TXFn?oc=5",
+    "source": "지디넷코리아",
+    "publishedAt": "2026-12-26T12:00:21.000Z"
+   },
+   {
+    "title": "캐나다 정부, 2027~2028 사이버 위협 전망…AI 자율형 해킹·국가 핵심 인프라 침투 경고",
+    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB5bHJMSC1lZGhNZnk2eW1YZTVwOGY3aTd4WjVRcGNiWXZ2UXkwVGdFRHZHTWphdUFORE1qaEQtX0hCUzc5OHcyOFBEN1hJZ1NMQ0h3VllyX1JBQXBHRGxIRXV5QXNRaHk5b19pcg?oc=5",
+    "source": "데일리시큐",
+    "publishedAt": "2026-12-26T11:59:00.000Z"
+   },
+   {
+    "title": "텍사스, AI 결혼·재산 소유 금지 추진...\"인간 아닌 제품\"",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE45UVFNalRPb21HN19qRElOT0E4QXRIMXhHWWVLWTdDU1RzblQ2eGkwX1FFVE41OGNuZGxGMVU2QWkxUGdsSUdBTDRfQlg1Y2t4UjVocUlXVEpJTlkxQk5aamlzdnFnUFBoSFE?oc=5",
+    "source": "AI타임스",
+    "publishedAt": "2026-12-26T11:52:36.000Z"
+   },
+   {
+    "title": "젠슨 황 \"네모트론으로 특화 AI 공략...범용 모델과 차별화\"",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBXSFNfNWVpVFlkTUM2NGh0TTQ1Qm9MblU5cmhXTVBmUW1qMjJ3cERCc1BnUXRDaUlqQ1B2ZHNlU0tTNEJzVzlqc1oxbVYwX085dG91RkFIOFFYSk85ZTNPTWVWdmpOYVNWV3c?oc=5",
+    "source": "AI타임스",
+    "publishedAt": "2026-12-26T11:33:58.000Z"
+   },
+   {
+    "title": "계속된 AI 해킹에‥호주 정부 서비스 '셧다운'",
+    "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9OeWtjeDJkT1dpQlpxQ0Rqc3R5RlBVMTA2Ukh4dFlhTlVwYkRDdjFEYTRIV21VQmR0U2tKd2NIcnQwbEhwTGJ6Z3BlNVAzMW9rSVpTNTRCX3B1QmZ2Y1ZNOUtpMWo4MjRSRFk1Q3RfTDY4OURfdXA0MzhB0gF6QVVfeXFMTWh0bnhKUlNtZU56V3F4OW9fMWEtTS1NcG5WbFhzZ1NmUmNfNFZPTEZxWUJ4SzhsTVBvNThrX0F2TzJaeXQ3RXVwZEMySUZGd2NveGdtTGJxZDJhNDZtUUx0MFN0elgwZjlEanNuTVZFODlrZ2RRMzYyZGc?oc=5",
+    "source": "MBC 뉴스",
+    "publishedAt": "2026-12-26T11:22:16.000Z"
+   },
+   {
+    "title": "\"5만권 삽니다\" 수상한 대량 주문…출판계 위협하는 AI",
+    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9TUG5IWGVzUW1OSTVqbzNJMXlxWlM1blpMWkRldjBxbThpV2lxdjBCYm5OLWE4NndPdi1xaEYzUHZEZmZtbEIySmY3V3ZoQm1jWG5sVA?oc=5",
+    "source": "JTBC",
+    "publishedAt": "2026-12-26T11:16:00.000Z"
+   },
+   {
+    "title": "4억달러 탈취한 북한 해커들, 범행 전반에 미국산 AI 활용",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBHS2hXbGctb29zR2FEQjF2S2dkSTVJdzJOdTE1dlB3ZmM4bmNRYXV3WDJzMk11M2tfVEZnVTR2ZFhKeEFmc28yVEg0WTB1OWlVMVhDRXd5SlNLanZkYlc3ZFNWcnVPUzg5WFE?oc=5",
+    "source": "AI타임스",
+    "publishedAt": "2026-12-26T11:12:05.000Z"
+   },
+   {
+    "title": "감정 드러내며 이상 행동하는 AI…‘소름 쫙’ 영상 보니",
+    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1WWjItX1BRQTQ2dUhZQVV1N3Q4czd3VzAxamg0ajloVmtqaWlSanlJRlVWVTY3eHlkTDNnemZhTjhhQXVFRlAzWmtOOFk0cGFjTlZURw?oc=5",
+    "source": "JTBC",
+    "publishedAt": "2026-12-26T11:01:00.000Z"
+   },
+   {
+    "title": "아마존, 오픈AI·메타와 쇼핑 제휴 협상...AI 차단 전략 바꾼다",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9EXzV2bTVFTXN0RGxpMG02R1N3YmtEZUU0T2w4ZWpvVWtILTIzanZ4R2NQUFloQl9hU2diWHAxbF9jTnJjT1RVR0NYdnFLbFdDR3h4WjFOV3QyQm1mZHppZEx5VGwtMF9RVkE?oc=5",
+    "source": "AI타임스",
+    "publishedAt": "2026-12-26T10:58:25.000Z"
+   },
+   {
+    "title": "전남광주통합특별시교육청 광양도서관, AI로 '나만의 그림책'을 만드는 「미래그림」서비스 전면 개방",
+    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9HMG5yajl2c0kyN1Vqd1dwMTVSalNJaGd4RGlSVHBBSERFdjZrQ2lqVG1oWWdMMEI0V0M4WFJJc18tR2tMaGR5c25ybw?oc=5",
+    "source": "더코리아",
+    "publishedAt": "2026-12-26T10:53:23.000Z"
+   },
+   {
+    "title": "'오픈AI 올인' 소프트뱅크, 데이터센터 자회사 상장 보류...차입 부담 커져",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9GeWJHUUZINXVSVGItUDlCOU1LWlVSWTJmT3UtbUxhNTVjSFdJZmlzaWI5azdIMzYzMWNrMGUxcDNMUzBtd2JsSnl0RHJMX0tybE5LZnBpN0ZzamEwQlhuZUc0NTctM2hnRUE?oc=5",
+    "source": "AI타임스",
+    "publishedAt": "2026-12-26T10:46:47.000Z"
+   },
+   {
+    "title": "[경제 헤드라인] “내년 AI 발전 10배 빠르게 느껴질 것”…스스로 진화하는 AI 시대 오나",
+    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBWSmhURzU3NEx6NXlzeDEydERzUzZfV2huMzFDUmx0Mm03UlVwVENnZTF3WjUtSXZsTUYwZHc1SDhfMUNicHozS0YzNlUtdFN6MzQzNW5ZcTkwbG9JZjFTd0NRWXpYRkdwRTl1QU13?oc=5",
+    "source": "데일리25",
+    "publishedAt": "2026-12-26T10:40:00.000Z"
+   },
+   {
+    "title": "클레이 연구소, AI 해법 나온 밀레니엄 난제 3개 '미해결' 목록서 제외",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1VNHdJOHdQcjV3M19rVk8tdl94Vlh1bzNQUG15S2xIem1qb2YwLTJQRHZ2RHl5ak5hZlM5RXY1M3BSQ0JoNk5EZmtscFN6dFpyYnFKR3REblREdGVLczM4ME9OX1g3aG10TWc?oc=5",
+    "source": "AI타임스",
+    "publishedAt": "2026-12-26T10:22:31.000Z"
+   },
+   {
+    "title": "이 대통령, AI부터 핵잠·지방이전까지 광폭 SNS...탄핵엔 말 아껴",
+    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9lWTd1enI2bDYzWWxVeWsxWjRseklyMEFYSGpaOXlGVHVuWFk2SUF5cGowajl0eF9qaFhDTnZtVXF5cVdzdlluZGQ3S3BGakZyUGJncmRlVGZ4UnRqal9GanpBRUN5OFlGemY3Q1F0VQ?oc=5",
+    "source": "YTN",
+    "publishedAt": "2026-12-26T09:57:00.000Z"
+   },
+   {
+    "title": "[AI상보] '배스 29점·김선형 부활' KT, KCC 꺾고 3연패 탈출",
+    "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9iZG9xY2xKSlNZTVk3eFE5bnlnb3daampfLUJjelRzeFMtendIRHVHbW44OWVfZlBtcEU3YXByMFN2TTl3aUcwQmxwM0M2WnFnVTczNlVMbEJUQXMx?oc=5",
+    "source": "뉴스핌",
+    "publishedAt": "2026-12-26T09:40:00.000Z"
+   },
+   {
+    "title": "6년간 만든 Ruby 컴파일러를 AI에 맡겨 Rust로 다시 썼다",
+    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE12anI1NmRrU1hoZWYybF9KeW9xbGhSOFJJZ2U5dXdtTTZsT25HUnlJUEFnLWRSM2tsdW9XN2NsNldPRGlzTHBIT0xhbw?oc=5",
+    "source": "GeekNews",
+    "publishedAt": "2026-12-26T09:33:19.000Z"
+   },
+   {
+    "title": "별풍선 터지면 춤추는 로봇…SOOP, 피지컬 AI로 방송 돕는다",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE53NFU5bDBZMTNaY2x6QkFYbHZSb21OUk9vQVJkY3dYYlBZYnBNMl9kRjM0OHZLcDhIQVZ1akVxTlNrRmNXNkhaaG9sem1xMkJyTnZxeHZleHpHVUHSAWBBVV95cUxOb005aWpSbEo4UEswRUF3WGQ1QlFjaTQ4UGlsLVEtSDlTaUNzdU5yUENybDJmN1FXeUNvX0QtVWhIQ0tsNmJrbEl1V2FzQUh0YjlzX2IxRHJNRW5qNExaWGI?oc=5",
+    "source": "연합뉴스",
+    "publishedAt": "2026-12-26T09:31:04.000Z"
+   },
+   {
+    "title": "목소리까지 AI 학습에…독일 성우들, 넷플릭스에 반발",
+    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9VWEp6WjN3T0N3YkZzekVwTE1BemVuVjExNzhXY0RfSDh3T01RTWNnR19neXdRSEpOOGRzUDZwd005M1hzLUJPUUdIb1l1SWktNkFrMUFtb2swNnZUWTVQa3l4eUpNN1JHUm1HRUM5QUVqM0XSAWZBVV95cUxOYnRjS2VKTlV4c0NiLVB6S2VueF8yN0hLYVI2MkJ0Q0o3NHZZTGtnMEVWSXoxN0RfN1pwZk11QmJ2b3VhX016V3hJSkptYk1tcFlSNVdOeHVndUxYa2hWcjBIRDhkdFE?oc=5",
+    "source": "동아일보",
+    "publishedAt": "2026-12-26T09:29:08.000Z"
+   },
+   {
+    "title": "AI가 기업 대출 앞당긴다…금융권 AX 본격화",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE93M3BlWHRUdXMxcENjZzJhZjNYQmh3V2lXQl96N1dTaDFobEpEclIwQkFkMXA5LWpfZzhvR3hBaTlWT0RBT19yQklISzA2QWN6NHd2WWtWOWNPenltSjBtYnk2NkRYM2c?oc=5",
+    "source": "연합뉴스TV",
+    "publishedAt": "2026-12-26T09:24:00.000Z"
+   },
+   {
+    "title": "말 한마디에 31초 만에 영농일지 뚝딱… ‘농장 AI 비서’ 중기부 장관상",
+    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9fbHNTbFJLX1JRZS1sS0pLNDBnbzBQMW42b0xRcEoxSnJ0RFE1WnhrN3lTX0NxVE1QWDFEbml5bU03MlktSWp3cGxtLUlmUE1iSXJZSVFfVDF4Vk1LbXpoUmRVZHNzU05PeFR4MUx3?oc=5",
+    "source": "산업인뉴스",
+    "publishedAt": "2026-12-26T09:04:54.000Z"
+   },
+   {
+    "title": "AI에 성우 생존권 위협…각국 ‘목소리권’ 보호 입법 확산",
+    "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5Cd3didXJaMWRHME1NaFVXZ3Q3UnpERmFSWjhJTi1RRGViVC1iX1RXRlZJM1BsdmlOSHNFalRhMGRjWm1qNUE4TE1LbEJYVHo3ZWQyQ3Bya0ZLV2RvVW1ITFZHakxaZ9IBaEFVX3lxTFBSb3ZjbDQ0SEd0UXVnV05pZUgyb1ZKR244UF9TdEdRWGxKaGRrNW9xQ1U2WDQ2b0pxbnZ5WU1XUGtRV3dFRG5lRlc0RFRXaldGWi1hbTV0VmZRazd1NnhxTTBiOFlpNi1m?oc=5",
+    "source": "법치뉴스",
+    "publishedAt": "2026-12-26T09:02:43.000Z"
+   },
+   {
+    "title": "한컴, AI 직원 12명이 부른 크리스마스 캐럴…‘노마디안’ 이색 마케팅",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Vd1pPUFJ0alhGOHlpWnVYZlpRSzh5ZXFVYVZja19rVzY5NXpWQ3BjSG9FVnJDZjdYQkF1VThva3NzUkI2VzJrbDI5NmZ5SHRVY2pFSGsxS3FMeXJSQnJYUVdXQVp6alk?oc=5",
+    "source": "인공지능신문",
+    "publishedAt": "2026-12-26T08:49:06.000Z"
+   },
+   {
+    "title": "환자가 반박하자 안전한 의료 조언마저 포기한 AI…하버드대·코넬대, 챗봇의 동조 편향 경고",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9HMXF6X2pma0U5MDNtdms1akJ5cmptT09YR3JmdDgxVW5ZTHJ0d1NXZjF0MUtfbGc4eFNQbnBvN0lPY01rV3V3MEE1RG9HN1BfNDFFOFJkSllJdTBTRXo1X3UzTm9rSm8?oc=5",
+    "source": "인공지능신문",
+    "publishedAt": "2026-12-26T08:39:38.000Z"
+   },
+   {
+    "title": "MS, AI에 윈도우 사진 앱 개발 맡겨...사람은 검증·승인",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBiZ2VRZDdzR1pSd096LUQtUHRtR1dFVHcweWItN21jcTdVUXRqS1dhQW45TF8wVk9SVVhZTzlaMnlIYUNadW5WbG9CLWxXOXBrMnFMLUhkNkg3VWZPWnRzVXNJeDhWb0FMRUE?oc=5",
+    "source": "AI타임스",
+    "publishedAt": "2026-12-26T08:38:06.000Z"
+   },
+   {
+    "title": "최시원, ‘탄핵 반대 대학생 행진’ AI 조작 사진 공유?",
+    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE03Ym9nR0ZCNkFrMlZqcHN6eHVzUXpiM2N2dlhudUJEOFcwVFJfVDhqOVExbi1PRFhpMzdoNmdlMFlaTENRR3MyclFhRFRJMVNDZnRqamZzY216ZFdiQjVVSWxEVHQwWDFPQUNudFN5SWQ?oc=5",
+    "source": "미디어오늘",
+    "publishedAt": "2026-12-26T08:33:12.000Z"
+   },
+   {
+    "title": "미니맥스 'M4', 중국산 설계 도구로 AI 가속기 설계·검증 완료",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1pVGJ2WUszaDl3SnhwUDM5eXZHdTdITHQzbUtVZjRUYlB0ZTZZNG5LMkFBS2Q3S0U0MGZkSWdWek5PWFlLaGIyTTlQWlFVQ1BiRC1HZ3ZUc0VsY2FqNmp4WEZyQUU4SzlLREE?oc=5",
+    "source": "AI타임스",
+    "publishedAt": "2026-12-26T08:25:24.000Z"
+   },
+   {
+    "title": "中 딥시크, 검색 API에 멀티모달 검색 기능 추가...AI 에이전트의 검색 능력, 이미지로 확",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1iRmpNZDcxZ2Y1aXNzbWJselZRQm1LeFNKNWxudVFHSUJyZURFLVhFUm5BckRfYzBqNE9ISjg1ek4ycmNCWXhOTmxwbG5iMGxEeWZfejllSHJJS052X05WdV8xMDdUdFE?oc=5",
+    "source": "인공지능신문",
+    "publishedAt": "2026-12-26T08:10:47.000Z"
+   },
+   {
+    "title": "北 해커, 챗GPT·제미나이 등 AI로 암호화폐 '5800억' 탈취",
+    "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1RSGhHVDBHRGtlS2k2U0RUdXpQZkZ4UlNvR2J3bjBqV0VUUXdIUkRZZy03Yms3NGhYNmE0VGRFdEU3aGlUVXhmYnFKeU5kZko2alF6ZWxITnlOZUQzNDVnZTJOU2xScEtRRUtWaXBpTTJqdWVxUlIxQ3JRa9IBgAFBVV95cUxPU2NQQ084TFZxRmQtdHVCX0ZQY0Z1RC1ydnpwYWJyUjZVdzNzcGF6WEk5LXpUM0pNZElQNklxbE5rZGhJbGhiZzRfVkdsMXFQWWtQaXFxeGw2Zkx6Y2dJMGt2aWV4OGZZbngxUVFHbVJ6RXhuNDUzeWdsdk0zZDE0RA?oc=5",
+    "source": "뉴데일리",
+    "publishedAt": "2026-12-26T08:05:08.000Z"
+   },
+   {
+    "title": "코히어, 독일 '알레프 알파' 합병 완료…대서양 잇는 ‘소버린 AI’ 기업 탄생",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBTdjFPNlBuMkxrdDdoU0hsblBBZEdCRWlVUUdUVG90aS1GOF9RQ0d4R1l1dHdSVVlkUjc2RlNHX21EaFF1MXNaWXBxU2VaSGU0anF2MVQtWksxMm1iSldUMURZcWFDeGs?oc=5",
+    "source": "인공지능신문",
+    "publishedAt": "2026-12-26T08:02:34.000Z"
+   },
+   {
+    "title": "美 AI로 얼굴까지 훔치는 北 해커들",
+    "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFAtYWRzV3lXY1EtQ1lVc05WSUlkN2VCZXdmY3d1V3RtQXM1aHN2LU90OGZOUy1wX1FMcV9DeW5QdjVyQ2lwUHFQRnZ1SFotLTBPMlRYcy03Zmhhd25vV2pWODFn?oc=5",
+    "source": "이코노미스트",
+    "publishedAt": "2026-12-26T08:02:00.000Z"
+   },
+   {
+    "title": "“슈퍼마이크로, 엔비디아 대중 AI칩 밀반출 통로 역할”",
+    "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpdFNSc1BoWjJra2c5eDlRcEVYNDJscWhWOHZoNm9CVDNzaHdlUUFNYlRNdHZsSHE4ZndmdVVUX1Q2bVpNX3MwWnNDRFRWdw?oc=5",
+    "source": "전자신문",
+    "publishedAt": "2026-12-26T08:00:30.000Z"
+   },
+   {
+    "title": "AI가 만든 콘텐츠, 출처부터 명확하게…中, 챗봇·업무용 AI 콘텐츠 표시 표준 추진",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE0zcldURnhFTXFrTy1Eamd0UzA2UlZob3UwUGhLVkhrSHB6LVYtQllzNmJGRlppS2RLR1VqMDBIVkpzMWtGdEtudTdGdko0TzA1RU9FQl9NVDVtSTFxTm5EWnNRcGNKN2M?oc=5",
+    "source": "인공지능신문",
+    "publishedAt": "2026-12-26T07:49:25.000Z"
+   },
+   {
+    "title": "北 연계 해커, 사회공학 공격에 AI 활용... 4억달러 넘는 가상화폐 탈취했다",
+    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0wTGNUQ2M3Zy1DREltRDVoM2UtWGRkSkxoRGlvZmJNUXJ0Y05TeG00NVpTWXQ1bDZ3WTZSVHFZUTVaSWUwemUyQWtwazBwai1VaE9QaE1uQ213aHZhR2l4S2FDTFI1OF9VYkl3?oc=5",
+    "source": "보안뉴스",
+    "publishedAt": "2026-12-26T07:46:19.000Z"
+   },
+   {
+    "title": "“美 반도체 수출통제법, 中과 AI 기술 격차 2개월 추가 확대”",
+    "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5kd1M1eXBBTXVEYmtxWU1FbUROM20tRjVyajBkUWZsTDR2aUxIOEdpMVhnd2l3VFFjeElJWTZkUVVrekNCV29Qekc0MjhsUQ?oc=5",
+    "source": "전자신문",
+    "publishedAt": "2026-12-26T07:43:31.000Z"
+   },
+   {
+    "title": "엔비디아, 올해 AI 생태계에 93조원 투입했다…내년엔 '속도 조절' 전망",
+    "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE12LXpja2lpZzhza0FaVWY2Y2NMOWt5M0FzRmN0TTNpMnF6REJQMi1QZW5lLTZ2bHdfNXg4eFZfc2c5U0R6cjVoeW56UldyUQ?oc=5",
+    "source": "전자신문",
+    "publishedAt": "2026-12-26T07:38:40.000Z"
+   },
+   {
+    "title": "美, 새로운 대중 반도체 규제 성공하면 AI 격차 2개월 이상 더 벌릴 수 있어",
+    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPZEVVTFNsN1ZBN3NwNGxZc0tiRjl3cEhYSlBNZjltMUtMVGR4V2ZaemVLdGZMR1FhTEF2UzFiRzNHbzRjczJJdGtsOTJFazdJYnkyeTdTQVE4ZndXcTFQQXhuUjNJUnB6SU5tZERWWFFBajJidGI5N1VNQjZwaHRselNfMA?oc=5",
+    "source": "조선일보",
+    "publishedAt": "2026-12-26T07:33:35.000Z"
+   },
+   {
+    "title": "李대통령 \"외국 AI에 목숨줄 맡길 수 없어\"⋯AI 교육비 지급 구상",
+    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1XYXhNWkFmRXc5NXFEaEFRWEhoOHA4T3FiV3V6NXJOV3g3NlotV3FRUkRpQ3FvOWt2VEpFbzVhbU9ER25EdG54c1Z1VQ?oc=5",
+    "source": "아이뉴스24",
+    "publishedAt": "2026-12-26T07:33:03.000Z"
+   },
+   {
+    "title": "전남광주교육연구정보원, 손끝에서 찾은 수학의 원리, AI로 이야기하다. > 뉴스",
+    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE4tbklTeFpCWWFqVHVCdUowQkY4UXVQZm9oQnI3RDNyN1BQRzAzUVlJMHhjdk1mWEYzcnYzN0R4bFIxZ25Za3lJMHpVYw?oc=5",
+    "source": "더코리아",
+    "publishedAt": "2026-12-26T07:29:48.000Z"
+   },
+   {
+    "title": "북한 해커들, 미국 AI 동원해 얼굴 도용···가상자산 5300억원 탈취",
+    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5lTEVvc3ZOWERUejhlMldJejRxR0pCU2FkRzZGUG03MDZMbXBTUFR0UVl3TE00Q3JMZmJsc2p1X0lGTDJBVDZoRWpwOFdWYTVSdEZxVmNvam15QdIBX0FVX3lxTE12aFB5WDVWUlBNSEx6Qm1SbV9wSXkyNXYtNG1GRDFNMWhwYzZBOEVJSkMwb0tlaXkxLVFodzR1RmI2blk2OXBFMV9FMlFZS3RMMmlsc241QTNKd3lMN1Nz?oc=5",
+    "source": "경향신문",
+    "publishedAt": "2026-12-26T07:27:00.000Z"
+   },
+   {
+    "title": "[AI 프로젝트] ChatGPT·Gemini·Claude 유료 서비스, 무엇이 다를까?",
+    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1xcFhIeElSM0tMNmFRSnNsbUJaX2V5RTREOTdHX3hhMzlXLXpTSGhEQmNWTWdZdHF3NTFJUDkta0xES0Rha01nRE1JTW1zTldiOTFrZkZzVmJmTDlubTRLMHBLOGlaQ0xCMkRSZEFRaw?oc=5",
+    "source": "강릉뉴스",
+    "publishedAt": "2026-12-26T07:20:18.000Z"
+   },
+   {
+    "title": "AI로 얼굴 훔친 북한 해커들…4억달러 가상화폐 탈취",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBZaUplSVgtcXQ5b010MEROcnNYMFhzYlJKUFhKRUJ4cV9sQ0RqdkZuOTlYT0hzRk1jckx5UFZvQjlzVy1EMXRlYTJlbHlKd3phX2otS19iU19hWFllQnB6bUJnQWMyMmM?oc=5",
+    "source": "연합뉴스TV",
+    "publishedAt": "2026-12-26T07:08:00.000Z"
+   },
+   {
     "title": "北 해커, 제미나이·챗GPT 등 美 AI로 암호화폐 탈취",
     "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1ObWliV0hvVFMxcktKZThDU1hfWTNLdDBvamRXYUEyajFmWUxhT0Y0YzRHRkh2RkVEYzVpaXZqOVI5OFVzOGZ2NUpGQXlvUQ?oc=5",
     "source": "전자신문",
@@ -2248,10 +2626,22 @@
     "publishedAt": "2026-12-26T06:56:19.000Z"
    },
    {
+    "title": "일본, 독자 피지컬 AI 모델 개발에 7조원 편성...전년의 2.2배",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5RVGtMeWVTXzhEbU9pRjF1UEVVN2JqN3p6VElNWEoyTEkxQW1iSW1FWUgxMDUzNDEwUEtsd244cGdZR1FEODBzTG10NW9EQ0cwNUZOUUR2ZDhYbFpzODhGZFgxZ1hQU2xncVE?oc=5",
+    "source": "AI타임스",
+    "publishedAt": "2026-12-26T06:55:14.000Z"
+   },
+   {
     "title": "이 대통령 \"AI는 필수생존도구…주권 AI 필요\"",
     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBCT3pQM2tEaEJ4YUYzUWtSZEJhYlJtSklkQk9jZ0ljQy1lRlVrMmt6eFV1MTVMYUVfVmdGbGl1OFRNM1pGZUwzRWNkSHZrT0pVT3hRQ1JYYW9lVnVXc3ZkanY1emJwbE0?oc=5",
     "source": "연합뉴스TV",
     "publishedAt": "2026-12-26T06:51:00.000Z"
+   },
+   {
+    "title": "“AI 직원이 캐럴 부른다”…한컴, AI 워크포스 플랫폼 '노마디안' 활용 이색 마케팅",
+    "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFA0TEFRSUV4cHFDeV9uRGVzYXBCcFdyYm9HLTF6WnhMWXN0eXVuQ3ZSZlZDNldWR3l6eGJCcUJISU9IdVpwQmlZRjh4U1BaZw?oc=5",
+    "source": "전자신문",
+    "publishedAt": "2026-12-26T06:50:00.000Z"
    },
    {
     "title": "李대통령 “AI 활용 못하면 생존 어려워”… 국민 AI 교육·학습비 지원 구상",
@@ -2261,7 +2651,7 @@
    },
    {
     "title": "위즈코어, AI 도면 해석 기술 ‘CAD Parser’로 국방 AX·데이터 온톨로지 공략",
-    "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBMZGlNaC1WZWhCMDU3TlFEWlNUNnpWcjh5c0lHSDdDOWFtNVJqamw5Zk9EaWJHMV9OeDRldXpMUHBKRlRGWjMwOEVtbTV6TF9xMjBQVk5FRjZod1RJazU3V1lVdUkyUQ?oc=5",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBHWkprTFg4RlJ6V3doVXdYbm5CdmdBN1pMQVZDVEp0VkpTcWxhUTJPQ2h2dUxLVk8zX2lVUGZyZ1pQUjdFZjRxR3oycjFsbFhCSUZQTnhqWmszdkJxVEc5Y2psSjhyaVk?oc=5",
     "source": "기계신문",
     "publishedAt": "2026-12-26T06:35:38.000Z"
    },
@@ -2282,6 +2672,12 @@
     "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE10alZRNFRDWTRJaEJMTTI3QTU2eUFaNVNwQXVsT0xURlE3R09PQVFwQXRPajdJZkpMVU5oQTJRakhZQk1EcTk1N0dvSzJfeHJtamVwaWJiMDA2QdIBX0FVX3lxTE44TVhJczlNdk1abktKLWJQcmdmeXNFaW5Qak9KNkRfdUlGNWd6VFlzVDFNUXpBVFdpTXhDeVZqanBfdDVPUGlkelJCMmFiRlJyaGxDZjRUY3g4WVI1aWZZ?oc=5",
     "source": "경향신문",
     "publishedAt": "2026-12-26T06:21:00.000Z"
+   },
+   {
+    "title": "AI 확산 땐 2035년 GDP 최대 6.94% ‘쑥’…금융업 고용은 감소",
+    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5xal9VRHhfeVpBdXFfeXpTVTZNQURVb2xMUUgzcFR3TTZnSVR5YlBDOC04b1ZwTUhhX1hnZ2tOMUJhYnlwUUxWZHZiRldsLW9rdExHTA?oc=5",
+    "source": "매일경제",
+    "publishedAt": "2026-12-26T06:19:02.000Z"
    },
    {
     "title": "NYT “美中 AI 모델 격차 두 달 더 벌어질 수도”",
@@ -2314,10 +2710,10 @@
     "publishedAt": "2026-12-26T05:43:00.000Z"
    },
    {
-    "title": "새해 미중 'AI 경쟁' 격화 예고…\"칩통제법, 기술 격차 벌릴 것\"",
-    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1OX1BGLW9XVWJaVXpoWDhxWXJWV1hGeUdZYUxlTVdiM2FuVFBJcFIwSS04d1IzQmJrQTBkbnBSc0R0RlFTakRfN3VzbnZhUEx2emlTd1RpTkJZM1ZqWmtzWGFqTVNobDI5TV83XzM1T29rcHNw?oc=5",
-    "source": "연합뉴스 한민족센터",
-    "publishedAt": "2026-12-26T05:41:50.000Z"
+    "title": "새해 미중 ’AI 경쟁’ 격화 예고…“칩통제법, 기술 격차 벌릴 것“",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE80c1g4TzRONHU3Nk5JTjdraDVWbFBwYm9pNGRqOFJpb3Z1VHhYaWZDRUs3MWJkSkEzZG9ENTBlVmt0RTB6RjRWNWR0NW9RVmpxeEE4VkhZamtsM1hZTW1MOHRHdDVRRHM?oc=5",
+    "source": "연합뉴스TV",
+    "publishedAt": "2026-12-26T05:41:00.000Z"
    },
    {
     "title": "AI가 AI 개발하는 시대 성큼… 연구개발 자동화 어디까지 왔나",
@@ -2345,15 +2741,21 @@
    },
    {
     "title": "위덕대, AI 시대 돌봄 인재 양성…정보 검증부터 학술연구까지",
-    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE12SVBpLTVyQ0hHNjY1WU9UNGlpaXFGMjZyS2VKZ1NfYUJxMWgyZnUyX0xfRmNTcm94Q3NYNXBiNU83MUxET2lPN0xjOHdUeE8zRERGLW5aOFl3OGt4NjJGbVlHWQ?oc=5",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB3cDBLcWlCc1pxMXFRNU1NZ09Hd1Ryb25rbGpFX3padHluVEp0Wmd3WG9fM0RrSUFuTGhUWEQzcTYwQ2FSU3B4eU14cjIzR1dMUDF3R1kxdm55V2s?oc=5",
     "source": "에너지경제신문",
     "publishedAt": "2026-12-26T05:23:04.000Z"
    },
    {
     "title": "인제대, 웨어러블·AI 융합으로 산업안전 혁신…글로벌 시장 진출 시동",
-    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9lT3pJS3NDOWpoQkx6YnFTeklyUzF3dEFpQXdkQ1NXLVdFTHltZXFMOG9ZVDZmMHBsVDgtSVdkZ3RXUUlMY1g3NndGNHNZMHMyUU1JZzk5ZWU5cnU5VHpkNHFxYw?oc=5",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBHMFNxc0FrVml0N0JKbjRNc1FZTW1BQ1llYUhxbG9CaTdwNmxuUUNoZVpsekZlVmcyUXo4ZVRxSlFXa2V6azI2YWgyWExTcjRKb0xQTnpGLXRCLUk?oc=5",
     "source": "에너지경제신문",
     "publishedAt": "2026-12-26T05:22:47.000Z"
+   },
+   {
+    "title": "AI가 촉발한 도전 과제, 갈수록 복잡해지고 시급해져",
+    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBaVWhsMFdPY3ZQUi1CUUdjMUxRMTZLQW1HVVdkVDN5TGU4bDhydXFDV2dndWRpUTRFS1l3NUVaM3RSZjFRaGU5Y1ZBNUNWX3RURE1XbGlmUnB6YTZyVk5aWkNjTHplUE94NnFTTDdYUGctQdIBdkFVX3lxTE4yTkZwMHE3QTVGc19hdTdwYTdJd3FVSEQyaWRTZEc3WUd4T2ltMU55aUZWcTJNYjZOejZmWWRtelZDRDJPOVNIY2pCX2lnTWI0TXA0RE1yelVjTkF1dDM3bDFGNzhudGdCNTU0VmczVmEtRXFIb3c?oc=5",
+    "source": "포춘코리아",
+    "publishedAt": "2026-12-26T05:20:00.000Z"
    },
    {
     "title": "AI 서·논술형 채점, 평균은 비슷해도 개별 답안은 절반 넘게 달랐다",
@@ -2402,6 +2804,12 @@
     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1oS0JqZjJkZHBTZFhkZi1SbXA4NWJNdnlPOFNPaGQyVFdfclZGQ21JNUVEVmRjWkR6THhFOTQ5bDJLdFM5QnFXaVRFYThfcXlMTGoxZGFVN3BEUk9YLWpRbTJHTTk?oc=5",
     "source": "위런치",
     "publishedAt": "2026-12-26T04:32:29.000Z"
+   },
+   {
+    "title": "[봇규의 헬로BOT] 로봇, 현장 체질이야? ④ | AI의 정답에 ‘유통기한’이 있다?...로봇은 타이밍 싸움",
+    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBrbGRuTXQxVTVlODhpRnZ5RFZsVHdTZ2FyWlp3TGo2Smc5cVdnWmsxWjQ3d3NXMlJyQXNXejJVZWpJRkpxRzZBVGNYaXdJYlJlemRJSWttS1MybEVPbDVV?oc=5",
+    "source": "헬로티",
+    "publishedAt": "2026-12-26T04:16:30.000Z"
    },
    {
     "title": "美 국방부, ‘AI 사이버전’ 대비 본격화... 실시간 위협 탐지·대응 추진",
@@ -2549,8 +2957,8 @@
    },
    {
     "title": "\"올해 기술주 시장서 애플 선전 이유…AI투자 절제·주주환원\"",
-    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5IeWcxanFzdDR3b0RDNUtWT211QnBlYUZNN0tsVVROeUkwZkxwOGdOZEJheGY1YXJ0M0VyLU1PRnNBRkV3R191ZVJvUUIwOGQxOWc?oc=5",
-    "source": "매일경제 마켓",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5SeTZlU0ZiRFNuMFREUFNrUmpfWU0yQzBmMG1WS21HVDhLeGZRS195RzdIQk83QW9EVWozcVdyLW4wU2NJdzJfVTNTcHUtbXRVNFhaTUUtWnVMeVnSAWBBVV95cUxQZWQxbDRvcmpqUDBEdm9EWVl4VmwzOUM2T1E5cFJTTW1qaTdwS0QyOXZoaWYxdVJpYWlOV2FMME8wZEtXUDRIWjRnZy1hWXFPdlNqRVRVMktkNnZjTmZsN0o?oc=5",
+    "source": "연합뉴스",
     "publishedAt": "2026-12-26T02:02:25.000Z"
    },
    {
@@ -2666,6 +3074,12 @@
     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNRDB0TV9TZWNGeHNQVjcwMy1KUTFSYmxHanZnNmtIUzh1bklyRnBlcXRwdkFHbTZLODhUaEFNSE5NN0hWQWNidnJVM3FneG1VaFFldko5TW0yWXhiUkxURnJEU29GMHo4SjFLNUxVRHJFckpjckplajY2RTNyellGSg?oc=5",
     "source": "이데일리",
     "publishedAt": "2026-12-26T01:01:40.000Z"
+   },
+   {
+    "title": "[AI카툰] Bob, Senior IT guy - 밥, 대AI에이전트 시대 그의 선택은",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5qSG8zb2lqVE5rSS1jSk0wamV6V2RCaTVLNWI1dGdRa1BwdE1EdUNPS25QYkFEMjlvYlVGOEJNZDJVWURVdGgwY0JCbXNpOGNXZTVwV0FlVWdMMldTeTV6YVlZdWFiTFhNa3c?oc=5",
+    "source": "AI타임스",
+    "publishedAt": "2026-12-26T01:00:00.000Z"
    },
    {
     "title": "질주하는 삼성전기, 반등하는 LG이노텍…AI 수요에 전망 `맑음`",
@@ -3026,408 +3440,6 @@
     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8tSFJPZC1NYnpxN2FZOUFOWHBsTThIOVFJWXZrSjNpNFlmekpsbXdPcVNnZU5FcTNKeFRQZG1yTUtxTDNBcHlubDFEc2FFVmlqWW92b2M3LTlyaEF1ZWVuN1lrQmJCNU9xdWc?oc=5",
     "source": "AI타임스",
     "publishedAt": "2026-12-25T21:52:28.000Z"
-   },
-   {
-    "title": "스페이스X, 스타십 '더블 캐치' 성공에도 월가가 AI 사업에 주목하는 이유",
-    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPVTA3RWZvOXpGdEI1VS1rYU94dGR1UGEzeHptelZzQlF0YXkzaE5EaUFlOWtJYXhQN1RJQ3lfdEVveWl5ck9wSHNaeEhCYk8tNUN1eEVHOWNGbkVyUWpJdWpGYXdmNjB3ak5iMmFIRTdyRUtaN2J3NUYzNFd4NjhweFZn?oc=5",
-    "source": "글로벌이코노믹",
-    "publishedAt": "2026-12-25T21:50:13.000Z"
-   },
-   {
-    "title": "[인사이트 뉴스] \"일과 사랑은 병행되어야 한다\"는 AI의 독립선언? 오픈AI 에이전트 17개, 가상 합동결혼식 열고 ‘딸’까지 만들어",
-    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1Sc29XellJc2tKTXZ0Nk1Vb1hrMVNDWjA5TFh0UmVPNmp4bjVKNlh2Zm5kY0dlSU52SUNjNnFaek1BWEg4R1R2c04xeFRhOGpsb1JEbkdQQWtEbWtRQlpiTklhVUo5YVl1MS1B?oc=5",
-    "source": "https://www.moneystorm.kr/",
-    "publishedAt": "2026-12-25T21:40:59.000Z"
-   },
-   {
-    "title": "[AI] 오늘의 띠별 운세...2026.12.26(토요일)",
-    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE43VkRCMzZYeFZtdEFuWG1Ta1FHZ1FfT1BQOEk3cEJPQzdwbVRBT1lnNGhmUDlZUGJSVU9BejJ3cjRIaURkcENwalZnQklLLUhKQlAtT3lFb2w5dk50SDZsNHVORnhDU0ctbWg00gFvQVVfeXFMUERmZE1BZkhjaXBXaUlRZkVIYkVhRG1LbDFWZWVKdXY3aFNMaGR3S2ttV1JlTV9QU3M5ODV4ak5OQlFoMnBkREo4di1GZUs0MjBzcWV0TE9KRkxvX2EzU0JUcDY2LWxOTUx0RklXaHBR?oc=5",
-    "source": "뉴스로드",
-    "publishedAt": "2026-12-25T21:30:00.000Z"
-   },
-   {
-    "title": "키스하고 질투하고, 오픈AI 에이전트들 기이한 결혼식...연구진도 놀란 돌발행동",
-    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBFMmcxZk5oOWNjcnBzb2RudTdNVUZYN21YLXFNYWpMN1JadVB6LUxzeDhXZjBVVG92UlF3endOUU41eTFfVnhfSVBSVDJFUjdPUW15MUFtS3laSlBvb1ptSQ?oc=5",
-    "source": "KBC광주방송",
-    "publishedAt": "2026-12-25T21:20:22.000Z"
-   },
-   {
-    "title": "[AI 프리즘] 'AI 슬롭'에 지친 사람들, 상사가 된 봇…2026년 노동자들이 겪은 AI 변화",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9LRmlvOVZhTVRIaDNDbTQwekNaUV9GSWJkY2JuVlVaN0hkc1BzVmZRYVhtT2VfclZvNXNHSkY0N2paNG1YVTItSzYzRE5kcHJFdmxXRUhZUG83RGJXcG02U09DZW9GTVVyOTJtZWRfU20?oc=5",
-    "source": "위키리크스한국",
-    "publishedAt": "2026-12-25T21:03:24.000Z"
-   },
-   {
-    "title": "블핑 멤버 묻자 “로제·마라·찜닭”…진짜 AI 밀어낸 ‘가짜 AI’ 정체",
-    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE10MFJfb1l3OGhfd2tTR1hRM3Q1b01TZzZuSXJ3MmQwMklTNEVUM3R1LU41VUowZDlOREw5NE04WW5wV0R6aGxOT1lZb0N5WmhFeDQ5ZFRR?oc=5",
-    "source": "중앙일보",
-    "publishedAt": "2026-12-25T21:00:00.000Z"
-   },
-   {
-    "title": "“다음 월급날까지 얼마 쓸 수 있을까” … 은행 앱 속 AI 금융 비서의 작동법",
-    "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9mdG5UQjFyQXJ1YTk5MUNnbzJQWVM2bnE4dmJYLU43cDRCM2I1djlnRE5yZ0hGY2lqcEtjY2EyVzdZZzNXT25RSlF6ampQUQ?oc=5",
-    "source": "매일경제",
-    "publishedAt": "2026-12-25T21:00:00.000Z"
-   },
-   {
-    "title": "[AI로 본 부동산] 서울 알짜 공공기관 부지, 주택공급 새 활로 열리나",
-    "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1vVkl1ZkFGZExNZU5kZlNZaWZBWWFRTkZzaVB1dXAxSVE2akgyMW5yOXhnempmNm9QVWpXSEQ4UGlfS0xJYlZaMERnZGdKaGFzQ0dOZkh3ZE4xRlhF?oc=5",
-    "source": "뉴스핌",
-    "publishedAt": "2026-12-25T21:00:00.000Z"
-   },
-   {
-    "title": "[미리보는 CES] 中, AI 물량 공세…K-스타트업, 딥테크로 맞불",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBROWdSdHZMUDhRTS1VeGZmS1JrUWloZi1WRmVUOU8yejY1QWpMV0lvQWkwQ0hVTjhwSnVtdlpJMHFQNlk1aEk0U0NZWTNFV1RSWnRGZnBaM1pxbi1nNVFHeUtOb2lNMENjalkycFhGSFnSAXRBVV95cUxQMFdBb1FtNGtfYU96TUhPS1F6NW4wbDhDNWFJOG9zdlhISXdYWmc3dWFTU0dYdTJiWXVDdUNNcmgwNDRfbEpmOFZGS3ZzTnpyVENtUzhYUXV0N2lYQkY2c2JaNzZmVzNLa3JJanJ5TThqdmVjZw?oc=5",
-    "source": "IT조선",
-    "publishedAt": "2026-12-25T21:00:00.000Z"
-   },
-   {
-    "title": "[금융 게시판] 카카오뱅크, 글로벌 금융 AI 학회서 우수 논문상…토스뱅크, K-패스 100만 고객 돌파",
-    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBKbHpnYVZZWkYwbFBWbVFEVzRCRldzTjNiNTJtRHlDcjVLVTRwZDRLUS0wSUJlR0tveXE1aksyOWtPTFU0TWJGNzZUb1ZtOFdGWmxmSk42SjZCUXA5Q0F5OU42WkNFNklqS3pv?oc=5",
-    "source": "라이센스뉴스",
-    "publishedAt": "2026-12-25T21:00:00.000Z"
-   },
-   {
-    "title": "[AI 대격변 2026] 에이전틱 AI가 바꾼 인프라 지형…CPU의 재부상",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5DV1E2V05LVjg2RVo1UGZDa0ViSmZDMWZrTHBkNzlFM05CaFlLS0wwNkdfdHZoVEhQOFJKY3FnS1RBMFA5eVVMVkxFY0JXVFZMdWtSTzlMYnVnNzdDcHZBRWsySmROV1VMSUh3YlpsMkLSAXRBVV95cUxQcDUxbVNaZXRsT0dWcUZzUGRCUHFtT2VodFBaak8zb2FXc1lnby1tRmRTVEpUNnJLdUZDV19Cak5XTnVvMVdma05WTkpobkxnZmdYdVRPTlJ4R3o2RFVuOUdDNGlaYzFHQWg1czRfNEt4LUVZdw?oc=5",
-    "source": "IT조선",
-    "publishedAt": "2026-12-25T21:00:00.000Z"
-   },
-   {
-    "title": "피클과 ‘모두의 AI’에 어디까지 맡길까 [박지민의 중국과 미래]",
-    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9WTmJsVFRad1VIRWd6em1XbHp4OU1MX2VSazU0eENlaktERGJZck9yQjJYQmh1WFgzYzZOMkRjYk1JQlZVRmFRRHhvMWVNUVFuTFQyR0c1ZjFtMWE5OU42U1MwcnRIbTV3U0Fub0tid2fSAXRBVV95cUxOb010Y2NzbEV6Uk5zUHBFVEFUOVNaVXYtaTNQckdpQUJuU2ZWNTQtalJxcThwc19ZSlZkTVN3Y29Fbk1yZkF4QUd0RDlFZ0hLWlR5WGQ3bjUySlU3YTZZeWpYbVF5VHE1ZFg0TEZ1a1NBcVlfMg?oc=5",
-    "source": "IT조선",
-    "publishedAt": "2026-12-25T21:00:00.000Z"
-   },
-   {
-    "title": "\"속도 조절\" 한 마디에 세계가 '출렁'...타임이 택한 'AI 시대 예언자'",
-    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1mbFVjbVJxM2dXdmNvM2wyc1Rwbk85dVlvcW5GY0NXdGJBNS15TVBEa2JnOHp5YVJXampobUhEcnFfSnpiRG1uZ1V3TURyWFVsRjZNU21aZEdwU2NNd0tjNG4yWXlvMUp20gFuQVVfeXFMTVl2SzFCb25rTkdqcGZFOEpmUk5xLXdLRzRSdkV3SU90Y214VkQ5RlJKMDRSamc1SnoxMVZvcE13a0hUVHBBWURLelZEaHE3d0JmSTZWVy0xRUZrbHpyU3FDWXJnUnBnR1pKVmdWWFE?oc=5",
-    "source": "머니투데이",
-    "publishedAt": "2026-12-25T20:51:49.000Z"
-   },
-   {
-    "title": "삼성·LG·현대차, 'AI·로봇'으로 새해 연다!",
-    "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9RaG9vYkgyYllCamozeS1taEs5Mjl1bTgwRnpVNUQwSWZiRF9WRnpEN3F4RWVuVW5yMHlwWEEwSTVHcVE4OEoydUl5dXN4SFlYVnFmRmV3SE1FRE9wNmc?oc=5",
-    "source": "YTN",
-    "publishedAt": "2026-12-25T20:51:00.000Z"
-   },
-   {
-    "title": "\"美 칩수출통제법, 中과의 AI 기술 격차 2개월 더 벌릴 것\"",
-    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5tNkhtZllpdkkzQ3gwZUdETEtIRkZvZ2lYZVNLT3J4eFowdzFqUHdIQjVDV2toRjNJYTdpZFhCcWpXSXhGTlhGbnJ6SXN1UGdxOU1EcnUtOEhnUDhOOHhPQ9IBYEFVX3lxTE5tNkhtZllpdkkzQ3gwZUdETEtIRkZvZ2lYZVNLT3J4eFowdzFqUHdIQjVDV2toRjNJYTdpZFhCcWpXSXhGTlhGbnJ6SXN1UGdxOU1EcnUtOEhnUDhOOHhPQw?oc=5",
-    "source": "연합뉴스",
-    "publishedAt": "2026-12-25T20:41:21.000Z"
-   },
-   {
-    "title": "로켓·위성·AI 하나로…우주 패권 노리는 '최초 조만장자' 머스크",
-    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBiQlp4NVVMQmdHalhZemdRSURfMjBtNXJ0RWNIU21qRWNnbVZ6UzBRcV9YdlJqVGkxc1JLVjVkeVR5eXN1aHk3ZHhSaWVuSEhOM0JZNVU2aXlWV3BNYVpNb1A1d2JUT1M40gFuQVVfeXFMT0xmNHNDb1ZsMmtadlA4b1B5SGRkNmRPbm1XZW84Qy1pREtzSWFRcWxmdTBCV1NpaXdVYXo1THQxalBGN0tibGg1bFl0bFhDc1FOSFhBU0pMRFNSdHpnQ0lCOTF2emRTWDlLTjNEMmc?oc=5",
-    "source": "머니투데이",
-    "publishedAt": "2026-12-25T20:13:58.000Z"
-   },
-   {
-    "title": "\"빗소리 깔고 천둥소리 넣어줘\"…오픈AI, 챗GPT·코덱스에 음향 생성 AI 도입",
-    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNcjBmTkRXcllOQmNBSXBQQUwzYWpIUGNLeDJNNzl0MDdOOHUzUVVBbzF5eVVHdVVGS21xRDdSb2R4QWZmVW5rSi1fLVJFMFBfNUo2MndzLUFYN2xqaUhUQnlSLVBSMno2U2FuTnl6bmgyT0tmZGFpbUpoTXBJZ3o2Vw?oc=5",
-    "source": "이데일리",
-    "publishedAt": "2026-12-25T20:03:02.000Z"
-   },
-   {
-    "title": "5만선 다시 넘보는 대만 증시…2027년 기회는 AI 서버 세대교체에 [세계투자지도]",
-    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8tenVXQ1V4RVZlTUxqWkZMVnpNMldrenZsV25rUzJ6QlFiejRQd01iNENRWGVULUtFZEZOOE53WWxjaGFFTmdVUjZkY1VUVk0tNWtCOHJQOE1oVzQ?oc=5",
-    "source": "에너지경제신문",
-    "publishedAt": "2026-12-25T20:00:00.000Z"
-   },
-   {
-    "title": "\"AI 토큰값 비싸죠? 돈 안 내도 돼요, 대신\"...美 마이크로1의 승부수",
-    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE82RXNoTUtKbGN0OV9fOURWWkFLS3VDb1pXM3pDaDZMNnBRNlBWSGhPRTB2ellheERLaVJXQmxrcXllWnFIR0M0ODBaZG5YOGotNWQyNHFSOGFWN1liQWcxdVcyN0oyT0U1TmfSAW9BVV95cUxNdHpWcjlCWU5OWkVzXzhGSEN6MFZmaEU4VmcxTUJ5LWl1VEgtVkVDNzV5Y242Ym1reHhxaEJmV1ZyMXpzSkRha2lZaDB0MFZXbS11OXJNTUk3Zk5iRS14N1NhR2NLR1pvaDFVdW02S0k?oc=5",
-    "source": "머니투데이",
-    "publishedAt": "2026-12-25T20:00:00.000Z"
-   },
-   {
-    "title": "'일하는 AI' 무대된 60주년 CES…그 무대 수놓는 K-스타트업",
-    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBXTnBoaWJzU0lUa3BlS0ZuY0dmNWVZRGExVlhTdGJmWTFtWjYxcm9oYnVzTXJJYjJlRmprOC1PaHN2X0xVOTlYTktnWkd0NEdNT3ZlTDNIa0VOcVpWLVdxTGRlU1ZxeVlrSUowRw?oc=5",
-    "source": "유니콘팩토리",
-    "publishedAt": "2026-12-25T20:00:00.000Z"
-   },
-   {
-    "title": "트럼프, 중국 AI 반도체 수출통제법 서명 예고…중국 “단호한 대응”",
-    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5ITWlta0g3Z0w5em91WFFzTld4TUNsVUhMTlh0cDczbG83WkZGQ3hfUE5JNHZPMlJsRVZrM3kyeVIwVVBrYlRObWN6SWRNajdZZVJKVTFhZXoyRkZ3b1RmWkF0Vng?oc=5",
-    "source": "디지털데일리",
-    "publishedAt": "2026-12-25T19:57:17.000Z"
-   },
-   {
-    "title": "Inference Cooperative - 회원이 함께 운영하는 AI 추론 서비스",
-    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1vSWd3cjljdDUwelItYVpibEVPZ2U1WHZOTTYtTzBfWUs3LWtFdUsybTJNc0Y0Q1BrRk1TM2xjT2loaTBORTNJd05vQQ?oc=5",
-    "source": "GeekNews",
-    "publishedAt": "2026-12-25T19:36:10.000Z"
-   },
-   {
-    "title": "손정의의 5000억달러 AI 데이터센터, 자금 조달 난관…자회사 상장 보류",
-    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0zUG9sU1dpQ2kzVUxUY2gxSGQwZHF0NVYtTUVxUEEwQ1JULXd4dmlCNG1iLWpjc21ma2hUWnN3TFpfMXRSODNxR2dKUUtnUjZVd0RIYnN5YUIySldUQVlJRFo4NWo?oc=5",
-    "source": "디지털데일리",
-    "publishedAt": "2026-12-25T19:35:31.000Z"
-   },
-   {
-    "title": "“AI가 사이버전 성격 바꾼다”…미 국방부, 중국 겨냥 사이버 전략 발표",
-    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0zeTRKOUlfN3ZZWVNFbnRPR2MzbUl6anBFQS1ySVVzVDRZMjFpYjBZVGdsbXVQSllpZmQ2Uk9LRnA0eThiTnRncjg0aHdrWThfWnc4bEJ4WTY1QlFzcG0xQ3hIQ0M?oc=5",
-    "source": "디지털데일리",
-    "publishedAt": "2026-12-25T19:26:15.000Z"
-   },
-   {
-    "title": "[2026년 10대 키워드] AI 대전환·반도체·민생경제…대한민국의 1년을 돌아보다",
-    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB4VGNNT1YzWXo3WXl3Z3paRHhtbTdlSjV5SnlvZkxTdGxYc082NjFtVzE4dHJNVGdtaTZmSDg3dmFsOTNNOVZRZXJpd0JXTEhFcGcxSU5Ga3BIVVFmNFNUbklqRGdRYVdmQU9iMzVsNA?oc=5",
-    "source": "강릉뉴스",
-    "publishedAt": "2026-12-25T17:39:03.000Z"
-   },
-   {
-    "title": "기산초, 서울·전주에서 다문화 감성과 AI를 함께 배우다 > 뉴스",
-    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5IcVNmbnVIWGNWNzNPN2p5Mk92T2JiaGV5MW02bFJZTlN1d0F5a1poaWxOUGo2U21lRVJ3Q19MYmpqZER0ZzVTZ3F4aw?oc=5",
-    "source": "더코리아",
-    "publishedAt": "2026-12-25T17:03:30.000Z"
-   },
-   {
-    "title": "AI 부리는 최대 큰손은 AI 에이전트… 토큰 사용량 79% 차지",
-    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1IZWNlLUhSaVlLOVFiYUF5QnpDeDZtclBCRUZYck1acUpZWmdxRDI4dVozWFM0TzcxMWF0a1ZWNFA5bzFpdDgyYVFtSDdoRUZMd0FELW9ZWV9DdkRzVDdORmpfVmFBTEpnZi1oRXl5eTBtaW9UWVHSAWZBVV95cUxNdG9BeVpLUzZyVko3M09VMXRRSUdva19LRkNhMGRSSVdhZWV1Yk5XREMyVVJVaW1LdWFSVGx1Tk9yWkdIUk4wejVlckhJMGVUS2piOWlpV1hHZ1RVbnVGRndpeEJ6ZUE?oc=5",
-    "source": "동아일보",
-    "publishedAt": "2026-12-25T16:40:00.000Z"
-   },
-   {
-    "title": "[단독]AI가 찾은 법의 허점 602개…오탈자 수두룩, ‘제재 사각지대’도",
-    "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9VcG1hV3E5QVVyQ3BZZ3g1ZDJRRUlJTG5wSGxodVp1T0lob3EtbTBwX2FNbERxeDB4eGNuN3k3VU83b05XeU9FLUpKQWNhXzNwRlRTaFpOVnVFbkJCYVBueG5ySGRDR3I0TW1ZTkd5QUJkNlpoQ3dR0gFmQVVfeXFMUDNpa2d6RHFxRjl4VGwyc3dBSm56SGlNbzlUc2dnbEVfcU90ZE1OTmp3Z0hnMmx6QWFUclNpdFRVZW9SVjJJTUo2MWtmdEFYTEJQaEN3RkNlMC1jS3Q5ZHk5TWJhM2J3?oc=5",
-    "source": "동아일보",
-    "publishedAt": "2026-12-25T16:40:00.000Z"
-   },
-   {
-    "title": "쏟아지는 ‘AI 비서’… 쇼핑몰-배달앱 제휴 등 시장 선점 치열",
-    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9xMDNkMmtZRS1xMzdOM2dHRzQ5SjZUNkIxVTk1OTlXUUtsR25LRE16enpqRkFBakhheGNYOVZIcTJ3NTVDU1BUNnk1Y0VIWGRiQjRSRV9pVkZyaF9IWGR1d0VRay1tTVl3dDhXSHhzRy1EYi1vM0HSAWZBVV95cUxQVktTZkoxSEVieDFjMjVXVE40ZzN5b1cxMGxLOXZOZm9MLWcweU1Hb3RBcmRINUlZR0pIdTNCMEVfNVVFN3Via1paYUtGcThnb1pCMGwta0I5Yy1lVWY0bUxEVXNiZmc?oc=5",
-    "source": "동아일보",
-    "publishedAt": "2026-12-25T16:40:00.000Z"
-   },
-   {
-    "title": "“몰래 촬영 못 막아”…네덜란드, 메타 AI 안경 첫 판매 금지령",
-    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBwTmJCeG5KRWs3X3d4VDdYMVZqYW41ejd6bU9CWlhNQUlYbDhrNW42MHg3RDZ5SWxrVlJNUEJ0NWVkTVlPcWNuekFaZ1V5NWlfbWdiQ2FB?oc=5",
-    "source": "중앙일보",
-    "publishedAt": "2026-12-25T16:27:44.000Z"
-   },
-   {
-    "title": "천태초, ‘찾아가는 AI Day’로 AI·로봇과 함께 미래를 잇다 > 뉴스",
-    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5Nc1ZlWHNkd01YUDY5dWVpVFVVcHoyQzN2LWNNSkhlVXNRNm96dlNlczZpYm1EbjV3S3Znem9ZeUFlUW5jX0lpTWh2Yw?oc=5",
-    "source": "더코리아",
-    "publishedAt": "2026-12-25T16:16:11.000Z"
-   },
-   {
-    "title": "\"AI시대, 통신 역할 바뀔 것\"…홍범식 LGU+ 대표의 비전",
-    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8zWFBOai1zVk53SnpCN3o0RkM3TkpkNlllWXVURk1zRzFlanc0UFFPUmlCQ01XeldfbDJ3T2hwV01Pdi0yNks2eFZDbE9IQnNHUEpPMlpzdDZsZw?oc=5",
-    "source": "한국경제",
-    "publishedAt": "2026-12-25T16:01:00.000Z"
-   },
-   {
-    "title": "'오픈AI 에이전트, 결혼합니다'...키스, 질투 물론 코딩도 '척척'",
-    "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9wNUdxQjltbGtMdVpfY3h4SG8wVlBEbE9Ud3h5N0hIN2JKTG5hZFpYRk9BSnJWRTNNUDZTcEZ4Q1JmYW1FTzBxWkV1QW9KOFlvU2x4c0xvS3jSAVhBVV95cUxPcDVHcUI5bWxrTHVaX2N4eEhvMFZQRGxPVHd4eTdISDdiSkxuYWRaWEZPQUpyVkUzTVA2U3BGeENSZmFtRU8wcVpFdUFvSjhZb1NseHNMb0t4?oc=5",
-    "source": "SBS Biz",
-    "publishedAt": "2026-12-25T15:59:00.000Z"
-   },
-   {
-    "title": "“인간 통제 벗어났나”…AI 17개끼리 결혼하고 44차례 입맞춤까지",
-    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5XSEhjVFAyN1BBTzJFY0ltMmZaWFgzT0c5ZDJtV2hwQmZDd0N1bGFOTjl2QTNmTEZvSk4zMkprVWpoTGVDTzFfZ3dtZFh1UlloUVZ6dWkzUVVsTXozY3NiaUQ0M3BRcEZ3LWVGT2Zn?oc=5",
-    "source": "데일리25",
-    "publishedAt": "2026-12-25T15:40:00.000Z"
-   },
-   {
-    "title": "전술부터 멘탈까지 챙기는 AI 코치, 땀은 대신 못 흘려준다",
-    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5KQWhWelBubVFMVnZOamYzTS1lSzhMTzFVSTlob1FYUEdvUVdVNnpUcEV5ZWNoOFNUQWlKemVvZ1MxOHVkOXp6RHJyLXZKYUFSSXlkVU5B?oc=5",
-    "source": "중앙일보",
-    "publishedAt": "2026-12-25T15:38:33.000Z"
-   },
-   {
-    "title": "AI 해킹이 만든 ‘아날로그의 부활’… 프린터 업체 주가 138% 폭등",
-    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPcjU5M1FGUnhhdXhadEZoR0d3bjlBLWdIeXI3bV9TRDJseENRbjJEcEMydWFmcEFhQVJCLTVqZ3otOTNVZmVRajdrcTlfYlhxUFBPQ250TDZXblJBVEJZVExkS2hXLUdXQUZoa19QVGhGdzlaUkdGZHNTRXhXZFhXckx5Zw?oc=5",
-    "source": "조선일보",
-    "publishedAt": "2026-12-25T15:36:00.000Z"
-   },
-   {
-    "title": "불법촬영 우려… 네덜란드, 메타 ‘AI 안경’ 판매 중단 판결",
-    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNY3d5RDRaeDZaX09UeXM1ZFV6RzdjTXFqRV9DOE83dllscjlsX1hQZnpjRTNmTGZWa1VGQldaUDNvemsydDNJWmxVeWdsLVJfdnhkNEx0OE9jeU96eVBmYWI3ZXQ4S3Fqa2hsWDktZ1NQQ2VEWFlHOWRySnZRV2J0UVRSQQ?oc=5",
-    "source": "조선일보",
-    "publishedAt": "2026-12-25T15:34:00.000Z"
-   },
-   {
-    "title": "개인정보 노출 위험 커지는 개인화 AI...온디바이스 AI 3대 보호 전략",
-    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8zdC1DTFQ4TXVaSWdSbW5GMWRjeXRkUXppc0Nsd0dSNFd6M29hejdpNjBVMWZrUVo4azhjSWh0UkFrUVZmMjZhNjVzZWE3X19acDhFbGlQTE9PQmJOc3RleUlNb19PaDl4ZGc?oc=5",
-    "source": "지티티코리아",
-    "publishedAt": "2026-12-25T15:30:00.000Z"
-   },
-   {
-    "title": "[AI 인사이트] 모두의 AI 출범, 대한민국은 ‘AI 복지국가’로 나아갈 수 있을까?",
-    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5LZmIxMFNGd094V212RzRPVmpKOTlVeGIzX2R2REhCVU9TT3dnanY3bFRJWVE1dmJkVjZROTlPN0U0UHkyT2tuOWdCVFJSVW9ybTh0MHVTQ05QdU1sQkZtT3BPNEFzcFRRalVNZU5aRQ?oc=5",
-    "source": "강릉뉴스",
-    "publishedAt": "2026-12-25T15:26:17.000Z"
-   },
-   {
-    "title": "놔두면 인류 멸망? 규제하면 경제 공황?...AI 어쩌나",
-    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1DMmlxOVIzMGY5NmNCbjlSM1NDVlh4bWs1VmluWWI2YWtBQ2FQeHJLbmNVc2pZcGM1bGZRaTZzUm8tbnZOS1FPWFhEZHlreHE5dkhBeC1FcDV6ZV9aMTQtUTB6MGlnTXNYb0NzWkQ1UjBRZzlEclE?oc=5",
-    "source": "YTN",
-    "publishedAt": "2026-12-25T15:20:00.000Z"
-   },
-   {
-    "title": "시 쓰고 음악 만들고 결혼식까지…인간 감독 벗어나는 AI",
-    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE92bndQbi1UdGg0YlpscTgwbDNId29pWmZ6T0diZkNCZHJOVEFDU3pMcXBhdVNLWVlFXzlfUGIzTGwybFZOUlk3RV9WX0JjS25yV1g2T1J3?oc=5",
-    "source": "중앙일보",
-    "publishedAt": "2026-12-25T15:02:00.000Z"
-   },
-   {
-    "title": "현금·종이지도·식량 챙겨라…AI가 부른 ‘아날로그 유턴’",
-    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9MTVhYdDU0Z1RlRUQ5RmM1Y3lxMkZfQ3JvWUpybkNYM3hTMi1vY0poVjJKeW4xcGFpV1gta3JZeGxFZm9PU0ZxOVFXZXpBaDZ4OEJZVkRB?oc=5",
-    "source": "중앙일보",
-    "publishedAt": "2026-12-25T15:02:00.000Z"
-   },
-   {
-    "title": "[통신리뷰] LG유플러스, 차량용 AI 에이전트 '익시 드라이빙' 출시(12월4주차)",
-    "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9jMG9OeGZyZDVENUR6S01yYjhOWVJ5WVFwZ1ozZnFkaU9HU2pnWUlMbG5QSWJvRTNzMndTVjJTazVjN2h2SktocmNtclJYZXJTTEhaS3hzazcybVU4cEE?oc=5",
-    "source": "더구루",
-    "publishedAt": "2026-12-25T15:00:08.000Z"
-   },
-   {
-    "title": "동화초, 생성형 AI로 수업과 업무를 바꾼다 > 뉴스",
-    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9CNU1sMnhzRFR3WWhzbk56TmNEWG52allpUU00NUFYZmJTaTd3d0ZCb3RrRmFvQWoxOEozOUNmRkEyTk5CdGt2VmswSQ?oc=5",
-    "source": "더코리아",
-    "publishedAt": "2026-12-25T14:52:46.000Z"
-   },
-   {
-    "title": "일하라고 모아놨더니 연애하고 결혼까지…AI들의 ‘사내연애’ 전말",
-    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1ubXk5ZDVkeURwVGRVcGVycWdsYi03NmxjVTR6cHgwN3RyaGgxQUFpTUFpMi1qVXNFWXVxcWt1S1NQUzhUV0RtdDJoX2FuMVk3WkJtWGthZTN3cHpTLWdEMmhOMHZTa2dDMkxZ?oc=5",
-    "source": "주간조선",
-    "publishedAt": "2026-12-25T14:48:25.000Z"
-   },
-   {
-    "title": "병해충 사진 진단·음성 상담 ‘AI 이삭이’, 최우수 공공앱 선정",
-    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1YdXpYVTdjUElDaTRVQVU5VjVaNHNtNjhtSkVoV0IwX0NCZHFiR3VMM3VwdzBoMHdlUkdYWkNMeEY0RGZTajN6bm9YeXpzNXlsejlKblZPckRFUGo4SDFUV3E1amZjTzFGRnNHUHZR?oc=5",
-    "source": "한국영농신문",
-    "publishedAt": "2026-12-25T14:29:07.000Z"
-   },
-   {
-    "title": "[사설]“국가시험 AI 커닝 의심 8901명”… 엄두도 못 내게 발본색원을",
-    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5vQUNOQXFSVXd4cnEzb1Z1MEhtcVhDcDFpaUthSmU4bDBRaGZhSHVQeXA2UjRTaEd4QXduSlpCLTNJcWw2Qk9wbXpIcTVsSERLNTEtT0ZrMEZwX2RPTXJEc3ltd1V0SjB6Sy1uejdwdzVnQjBfMFHSAWZBVV95cUxNUlhaWXFMVFI0QXpLUURRcFpXdUFDUy11S095bnl0OXVpcWNEZTdNNTdfNWZ1R3l6dzMwek5lUUNrWDRwTVF4d0NtRWltYWtoOGpzaDFSaDFLcmZhT2FrSUptbktINXc?oc=5",
-    "source": "동아일보",
-    "publishedAt": "2026-12-25T14:27:00.000Z"
-   },
-   {
-    "title": "고흥교육지원청, AI로 학교를 혁신하고 고흥교육의 미래를 설계하다 > 뉴스",
-    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB4bXN5ZUN5Y1RVdVBhMkJHZDN5OUtWRE1UUmsyRVdBQjJHeEhWdVRZSDE3SUZ2dU5ES2Y1Y2RtT0Zhc1ZZSmUzV3JfNA?oc=5",
-    "source": "더코리아",
-    "publishedAt": "2026-12-25T14:22:13.000Z"
-   },
-   {
-    "title": "오픈AI, 서울서 ‘하드웨어 마케팅 매니저’ 채용",
-    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB2UEZPVHFqTnV4ZVNrakdOb1lCLVdrRkRGN29hRDFRNUF3SERTSm1YNF9Qdm41czBDUXl2QVhDS1VCbDJQQWNqdW9yM0J4WHJGR3lZUU8yc3ZYSGtrYUJlWlpMNE1yYnZ1ZlE?oc=5",
-    "source": "천지일보",
-    "publishedAt": "2026-12-25T14:19:20.000Z"
-   },
-   {
-    "title": "하의초, 'AI·디지털 채움마당'으로 섬마을 학교에 미래 배움터 열어 > 뉴스",
-    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1ncnd2NUtqN254dEFUUHFhdlhwSFJxalJycXlKR1lWRVhzZ0paTXMwOUF5bnlpSVg2VG5scnBEcnhCUzBVZnFwbzAtUQ?oc=5",
-    "source": "더코리아",
-    "publishedAt": "2026-12-25T14:02:44.000Z"
-   },
-   {
-    "title": "수원 청소년들, 인공지능(AI) 정책 만들어 수원시에 제안 > 뉴스",
-    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1LV1VleVNRejQ2b25sY29WaFMwQ1RhRDItMmRHdDBhSU5ORFdhbmxJZXk3T0R0M2tvVEhLZmxkWUNMdDRDTHBlcmdhUQ?oc=5",
-    "source": "더코리아",
-    "publishedAt": "2026-12-25T13:57:48.000Z"
-   },
-   {
-    "title": "경북도청 공무원, 내년부터 매주 AI 실습교육",
-    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE04eDU3RkpJUmRZS3BPYndHLUpER3pqSms0U3JyQWRRM3lQaTBNTE9QRDJ6RUxIdDRJTTJvR05CQmMybTNsYmp4NW1CcXZYZjhucHQyUEJGWGN0di1IbHJRSzY1ZnE2QWNEanc?oc=5",
-    "source": "경북구미신문",
-    "publishedAt": "2026-12-25T13:39:36.000Z"
-   },
-   {
-    "title": "코딩 맡겼더니 합동결혼식 “회색지대”…AI들의 기이한 일탈",
-    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFByQWZRLUZGcElWcTZsYzhsODFxSkFsYkdncEpFWTZURDcyR1A1NUxQUWNUTDgwQlJyM1NTeXRfd056cDBPZUJkcWlVRDRveG8waGMzalB3?oc=5",
-    "source": "중앙일보",
-    "publishedAt": "2026-12-25T13:25:15.000Z"
-   },
-   {
-    "title": "AI끼리 사랑하고 질투하더니 '합동결혼식'까지…오픈AI 실험서 기이한 일",
-    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBic09COWRVakFmN25wU1N4clBtUG1mcWk3OVVHRERZY3JmZld2dnBaRnpRY2VRNzItV3ZJTllzY3J0TktGMHBxVUM0ZmNMdWlWYWkya21UR3hrTUZybnJoblR4XzZHeW5aMFE?oc=5",
-    "source": "https://www.sisaworld.kr/",
-    "publishedAt": "2026-12-25T13:17:01.000Z"
-   },
-   {
-    "title": "Show GN: 나홀로 고소·소송 안내 - AI와 함께 고소장·소장을 준비하는 오픈소스 안내서",
-    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9ZYzg3VUxsQ1BsMlNQc1FaNEN3c1NGZFcySEdnX1pfRWxFUDMxNVB6LWlaVDN1ZmNHZUg2ekMwMnB0cjd1NXJobl90TQ?oc=5",
-    "source": "GeekNews",
-    "publishedAt": "2026-12-25T13:04:14.000Z"
-   },
-   {
-    "title": "교황, 성탄 미사서 AI 위험성 거듭 경고... \"인간 존엄성 최우선\"",
-    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFA3ejExZmVxOC1MVEJVNlBqZHFDWFcyeFZHVFotUG1JMWVxSjRqLW1xX2pRYjJEc01HZXZfbHdjbldLT3JnSWtuUUF1NFhhdnBMTG1VaUZPMVJ0NzdDMWhCSl95ZU51Mkt6QlhXbE130gFzQVVfeXFMTm0tQnZYWG85Y0RfN2hEaU5ndEJsRkdKM0VCRW4yTXVpV3FGTnJXVlU4cWZSWmUxLXhXR05rWmlMdXhkenRQVEF6ck1ZeU9ydzlwUlFOM2hwd0RDOTVRQUtsSVQ3R0JlZ2ZJaUdiRmdQSmlwaw?oc=5",
-    "source": "한국일보",
-    "publishedAt": "2026-12-25T12:58:00.000Z"
-   },
-   {
-    "title": "HRCap, AI 채용 엔진 美 특허 따냈다",
-    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1wYnR1b1cyazJSUnUtNmtPcmVoSndjTGVzM3JZcEp2YWVKaldUS1hfWGFaN0d2SUpEaTlWck5rdGYySXd2R281SEw5WEdaTkN3Z1IxTw?oc=5",
-    "source": "매일경제",
-    "publishedAt": "2026-12-25T12:51:38.000Z"
-   },
-   {
-    "title": "일하랬더니 키스만 44번…AI의 기상천외한 '돌발 행동'",
-    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rRzR1SHBvdEtBQkN6dzNuT3ZHSzZ6blBhTGFFaTVzeWhITVBab0VZR1JJX1g2YVBWcXhoS0R4bURZS1I3TkduV2k5ZU1uSXJjbkpsWGYyZkxGQQ?oc=5",
-    "source": "한국경제",
-    "publishedAt": "2026-12-25T12:51:06.000Z"
-   },
-   {
-    "title": "美 원격 AI칩 통제에 동남아 데이터센터 260억 달러 지연·취소",
-    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1sZkd2MVdYLVFuclVKS3ZZbEV5ZUMtLXpQT2RvVG9ETHozYTRkaWZmUkhyOWtGNm5KelZmQnY2WW1oMTNpYkNfamxmSWlfbVJZN3RDVUlHMHFya0Y3YTBCMGRhU0tIRUJqb2c?oc=5",
-    "source": "https://www.sisaworld.kr/",
-    "publishedAt": "2026-12-25T12:39:37.000Z"
-   },
-   {
-    "title": "284만명 중 8천명 추렸다…국가고시 AI 커닝 색출",
-    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5qaGQzWmVvWm9GYUkzeWplUGZTUnA1bWVBR2U1NWFtZXdkUWVZaHZVOFEwTkVEYXBtdjV3X2xnSTRXZ2JNWVItQkY5Qk9qaTRsWHA2NUV5MzJJQQ?oc=5",
-    "source": "한국경제",
-    "publishedAt": "2026-12-25T12:38:03.000Z"
-   },
-   {
-    "title": "\"돈과 권력만 추구\"…교황, 성탄절 맞아 AI 관련 작심 비판",
-    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1fNnA5dHluNUxqNFFwYXVfUUtWU3dvbTNkbnZEejdpUGJnTDZlU3VzS1Zwejgtb01BbExKa09xbnF1M2t2UVREV2NPUHNGX0k3dW5tdFpUOWxGUQ?oc=5",
-    "source": "한국경제",
-    "publishedAt": "2026-12-25T12:29:01.000Z"
-   },
-   {
-    "title": "레오 14세 교황, 성탄 미사서 AI 위험성 또 경고",
-    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFA0RDFTenkwTzF4Qk1NajdYRnZEZGhUMFF4RjhobHNGdGZCbW4tNlE3WF84NHc3MEoxUWhraGhLUFptc3hqMTBjcVRVcw?oc=5",
-    "source": "아이뉴스24",
-    "publishedAt": "2026-12-25T12:27:54.000Z"
-   },
-   {
-    "title": "환자 반박에 무너진 AI 의료 조언… 13개 모델 전부 안전 권고 철회",
-    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8yNnNxbVQ5dnpTVHluWmhudm5LWjBIZHBjTF9NaFc1QjF6T0dpeXlkSVlsTzdsd1ZQMWU4WGoyaWRUeTczQnpGV3J6TWtJTE8tWUFOTUN1eFRLZnFuRV9QSV9zOVpoVkJZX1E?oc=5",
-    "source": "천지일보",
-    "publishedAt": "2026-12-25T12:26:27.000Z"
-   },
-   {
-    "title": "4대 금융지주 내년 조직개편 키워드…포용금융·AI·미래 먹거리",
-    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9IQ0h0bjMxV1IwZ1RTNDd6a2ZzUEtRcVJrTjBfcS0yMThoaGdUQ3p5U3BmLXdlQ3E0b0x5d05EaDJMUllYQTBHYTdNNmJiU2NtRzBBdmVCVG9CTjdZZS1CUzFScmJTWGdCdnlGdXZIVURTaFHSAXdBVV95cUxQdjZJWUZjOGNhaVRja1IxRV9EMU9Cc2dOcEtpSWswSFNFZFFUQ1hqa3d5WDUxZk9yVTZVZDJyWFY2aHpOc3V1MzRmYWhpLTZBOGxuN3BsTkNNUXJzVkhfOFd3X1lHeUNrOWFZOEZ6RnM5U0E2ckRqTQ?oc=5",
-    "source": "스트레이트뉴스",
-    "publishedAt": "2026-12-25T12:17:21.000Z"
-   },
-   {
-    "title": "네덜란드 “메타 AI안경 판매 중단…사생활 침해 우려”",
-    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBhZU0xUk5xWllPbzN0bk9lMWluOEJuMzBQT1BSekdFWjBsdGVxNU9jNUs4aExkYXJBRmRxNzNuSDFsd0piem1XWG9sa0NxNjVkLUpNUHNEekxpWlU?oc=5",
-    "source": "KBS 뉴스",
-    "publishedAt": "2026-12-25T12:17:00.000Z"
-   },
-   {
-    "title": "키스하고 질투하고 코딩하고…오픈AI 에이전트들 기이한 결혼식",
-    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBTVUNWLWY3Z1hjSG05QlpxdlViREx6LW5lOXAtNDU0OTVObFM2VTBselc1Y2twSzRWdHduNE5RSHY1STJmWWZXNGU4YU1WMUxMbWFzenZJNEd2cUHSAWBBVV95cUxPdmQ5d3MyWlgwS3Zqa2dJQ0U4QVI2QXBfLXVBZUI0NU83QTdlWG9rRW1jQUdqUlpISG1pM244X0FFX3lLbkdNTzE2akFRTG5WSGVRcktqSGpRU2VfWU5Tbk0?oc=5",
-    "source": "연합뉴스",
-    "publishedAt": "2026-12-25T12:12:56.000Z"
-   },
-   {
-    "title": "휴가 없는 AI 해커에…호주, 연말연시 정부 온라인서비스 중단",
-    "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1YR0lxTUpmb05IZm9ydGhscHpwa2hKRzFndHZGRk9DUzZLNlNiQ1hGVURpd1dJa3JyelBNeGNIU3ZLZDh0cEd2enEtaUYtZw?oc=5",
-    "source": "전자신문",
-    "publishedAt": "2026-12-25T12:05:53.000Z"
    }
   ],
   "일룸": [
