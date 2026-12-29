@@ -39,9 +39,12 @@
 | `wbs-team/gantt.js` | '팀WBS전송' 버튼(관리자에게만 보임): 파트 WBS → 마이홈간트 단방향 전송. 버튼·창은 `dev/build-team-wbs.py` 안에 있음. 이 파일을 고치면 그 스크립트의 `gantt.js?v=` 숫자도 바꿈 |
 | `wbs-team/firebase-config.js` | Firebase 웹 앱 설정값(공개돼도 되는 값). `null`이면 팀 기능이 꺼짐 |
 | `dev/mock.py` | 테스트용 목업 사이트 만들기 (가짜 데이터) |
+| `worker/index.js` | **관문**(Cloudflare Worker `mydash-gate`): 구글 로그인 → 허용된 계정이면 세션 발급, 세션으로 GitHub API(news-feed·my-data의 contents·actions만)를 대신 호출하고 Gmail 접근 토큰을 내줌. 설정은 `worker/wrangler.toml`, 배포는 `.github/workflows/deploy-gate.yml`(worker/가 바뀌면 자동) |
 
 ### 데이터 흐름
-- 사이트는 브라우저에 저장된 **GitHub 토큰**(fine-grained, Contents·Actions 읽기/쓰기)으로 GitHub Contents API를 직접 호출합니다.
+- 연결 방법은 두 가지이고, 구글 로그인이 기본입니다.
+  - **구글 로그인(관문)**: 사이트 → `관문/auth/login` → 구글 → `관문/auth/callback` → `대시보드#gate=<세션>`. 세션(브라우저 localStorage `gateSession`, 180일)은 관문만 풀 수 있게 암호화된 {이메일, 구글 refresh token}. 사이트의 `gh()`는 세션이 있으면 `관문/gh/repos/…`로 보내고, Gmail은 `관문/auth/gmail-token`에서 1시간짜리 토큰을 받아 Gmail API를 직접 부름(만료되면 자동으로 다시 받음, 구글 창 없음). 관문 주소는 `app.js`·`wbs/index.html`의 `GATE_DEFAULT`(비어 있으면 구글 로그인 버튼이 숨음).
+  - **GitHub 토큰(예비)**: 브라우저에 저장된 fine-grained 토큰(Contents·Actions 읽기/쓰기)으로 GitHub API를 직접 호출.
   - 공개 데이터: 이 저장소 / 개인 데이터: `grandaise/my-data` (data.json, wbs.json, prices.json, history.json, fx.json, apt.json, gcal.json, mail/)
   - 쓰기는 `mutate()` 패턴: 최신 파일과 sha를 받아 고친 뒤 PUT.
 - 메일
@@ -85,6 +88,7 @@ GitHub 예약 실행은 수십 분 늦게 시작될 수 있어서, 시간이 중
 
 ### 이 저장소의 Secrets (값은 사용자만 앎)
 `NTFY_TOPIC`, `MY_DATA_DEPLOY_KEY`(my-data 읽기 전용 배포 키)
+관문 배포용: `CLOUDFLARE_API_TOKEN`(Workers 편집 권한), `CLOUDFLARE_ACCOUNT_ID`, `GATE_GITHUB_TOKEN`(관문이 쓰는 fine-grained 토큰: news-feed·my-data의 Contents·Actions Read and write), `GOOGLE_CLIENT_ID`·`GOOGLE_CLIENT_SECRET`(Gmail에 쓰던 OAuth 클라이언트, 승인된 리디렉션 URI에 `관문/auth/callback` 추가), `ALLOWED_EMAIL`(로그인 허용 구글 계정). 배포 때 Worker Secrets로 들어감. 세션 열쇠는 GOOGLE_CLIENT_SECRET·GATE_GITHUB_TOKEN에서 만들어서, 둘 중 하나를 바꾸면 모든 기기가 로그아웃됨.
 
 ## 사용자 정보·선호
 - 기기: 아이폰 12 Pro Max, PC 브라우저. 모바일 화면이 깨지지 않는 것이 중요합니다.

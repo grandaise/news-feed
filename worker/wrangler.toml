@@ -1,0 +1,12 @@
+# 대시보드 관문 (Cloudflare Worker) — 배포는 .github/workflows/deploy-gate.yml
+# 비밀 값(GitHub 토큰, 구글 클라이언트 비밀 등)은 여기 적지 않고 GitHub Secrets → 배포 때 Worker Secrets로 들어감
+name = "mydash-gate"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# 대시보드 주소(로그인 뒤 돌아갈 곳, 브라우저 접근 허용)
+ALLOWED_ORIGINS = "https://grandaise.github.io"
+# 관문을 통해 읽고 쓸 수 있는 저장소
+ALLOWED_REPOS = "grandaise/news-feed,grandaise/my-data"

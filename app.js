@@ -17,11 +17,45 @@ function defaultRepo() {
   }
   return "";
 }
+// 관문(Cloudflare Worker) 주소: 구글 로그인 한 번으로 개인 데이터·Gmail을 여는 곳 (worker/index.js)
+//   비워 두면 구글 로그인 버튼이 숨고 예전처럼 GitHub 토큰으로만 연결
+const GATE_DEFAULT = "";
 const cfg = {
   get repo() { return store.get("repo") || defaultRepo(); },
   get dataRepo() { return store.get("dataRepo") || (cfg.repo ? `${cfg.repo.split("/")[0]}/my-data` : ""); },
   get token() { return store.get("token") || ""; },
+  get gate() { return (store.get("gate") || GATE_DEFAULT).replace(/\/+$/, ""); },
+  get session() { return cfg.gate ? store.get("gateSession") || "" : ""; },
+  get on() { return !!(cfg.session || cfg.token); }, // 이 기기가 연결됐는지 (구글 로그인 또는 토큰)
 };
+// 구글 로그인에서 돌아오면 주소 끝(#gate=…)에 세션이 붙어 온다 → 저장하고 주소에서 지움
+(() => {
+  const h = location.hash;
+  const m = h.match(/[#&]gate=([^&]+)/), e = h.match(/[#&]gate_error=([^&]+)/);
+  if (!m && !e) return;
+  if (m) { store.set("gateSession", decodeURIComponent(m[1])); store.set("gateEmail", null); store.set("gateError", null); store.set("gateJustIn", "1"); }
+  if (e) store.set("gateError", decodeURIComponent(e[1]));
+  history.replaceState(null, "", location.pathname + location.search + `#${store.get("view", "home")}`);
+})();
+function gateLogin() {
+  if (!cfg.gate) return toast("관문 주소가 아직 설정되지 않았습니다.");
+  store.set("view", state.view); // 돌아와서 보던 탭을 다시 열도록
+  const ret = location.origin + location.pathname;
+  location.href = `${cfg.gate}/auth/login?return=${encodeURIComponent(ret)}`;
+}
+function gateLogout() {
+  store.set("gateSession", null); store.set("gateEmail", null);
+  mail.gmail.token = null; mail.gmail.items = []; mail.gmail.viaGate = false;
+  try { sessionStorage.removeItem("gmailToken"); } catch {}
+}
+async function gateFetch(path, opts = {}) {
+  const res = await fetch(`${cfg.gate}${path}`, { ...opts, headers: { ...(opts.headers || {}), Authorization: `Bearer ${cfg.session}` } });
+  if (res.status === 401) {
+    store.set("gateSession", null);
+    throw Object.assign(new Error("구글 로그인이 만료되었습니다. 다시 로그인해 주세요."), { status: 401 });
+  }
+  return res;
+}
 
 // ---------- 날짜 (한국시간) ----------
 const TZ = "Asia/Seoul";
@@ -62,18 +96,20 @@ function b64encode(s) {
 const b64decode = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
 
 async function gh(repo, path, opts = {}) {
-  if (!repo || !cfg.token) throw new Error("설정에서 이 기기를 먼저 연결하세요.");
-  const res = await fetch(`https://api.github.com/repos/${repo}${path}`, {
-    ...opts,
-    headers: {
-      Authorization: `Bearer ${cfg.token}`,
-      Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-      ...(opts.headers || {}),
-    },
-  });
+  if (!repo || !cfg.on) throw new Error("설정에서 이 기기를 먼저 연결하세요.");
+  const headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opts.headers || {}) };
+  // 구글 로그인 상태면 관문을 거쳐서, 아니면 이 기기의 GitHub 토큰으로 직접
+  const viaGate = !!cfg.session;
+  const res = viaGate
+    ? await gateFetch(`/gh/repos/${repo}${path}`, { ...opts, headers })
+    : await fetch(`https://api.github.com/repos/${repo}${path}`, { ...opts, headers: { ...headers, Authorization: `Bearer ${cfg.token}` } });
   if (!res.ok) {
     const msg = (await res.json().catch(() => ({}))).message || res.statusText;
+    if (viaGate) {
+      if (res.status === 404 && !opts.method) throw Object.assign(new Error(`${repo}: 파일이 없습니다.`), { status: 404 });
+      if (res.status === 409 || res.status === 422) throw Object.assign(new Error("다른 곳에서 먼저 저장했습니다. 다시 시도해 주세요."), { status: res.status });
+      throw new Error(`관문 오류 ${res.status}: ${msg}`);
+    }
     if (res.status === 401) throw new Error("토큰이 잘못되었거나 만료되었습니다. 새 토큰을 연결해 주세요.");
     if (res.status === 403 || (res.status === 404 && opts.method)) {
       const perm = path.startsWith("/actions") ? "Actions" : "Contents";
@@ -99,7 +135,7 @@ async function ghPut(repo, path, obj, sha, message) {
 
 // 공개 파일: 토큰이 있으면 API(캐시 없음), 없으면 Pages 파일
 async function loadPublic(path) {
-  if (cfg.token && cfg.repo) {
+  if (cfg.on && cfg.repo) {
     try { return (await ghFile(cfg.repo, path)).json; } catch (e) { console.warn(e); }
   }
   const res = await fetch(`${path}?t=${Date.now()}`, { cache: "no-store" });
@@ -137,7 +173,7 @@ function toast(msg, ms = 3500) {
 const EMPTY = () => ({ events: [], todos: [], holdings: [] });
 
 async function loadPrivate() {
-  if (!cfg.token || !cfg.dataRepo) { state.priv = null; return; }
+  if (!cfg.on || !cfg.dataRepo) { state.priv = null; return; }
   try {
     const [d, p, g, hi, ap, mv, fx] = await Promise.all([
       ghFile(cfg.dataRepo, "data.json"),
@@ -969,7 +1005,8 @@ function renderAll() {
   const locked = needsPriv && !state.priv;
   $$(".view").forEach((s) => s.classList.toggle("active", s.id === `view-${v}` && !locked));
   $("#needConnect").hidden = !locked;
-  if (locked && state.privError && cfg.token) {
+  renderGateBox();
+  if (locked && state.privError && cfg.on) {
     $("#needConnect p").textContent = state.privError;
   }
 
@@ -1004,7 +1041,7 @@ async function addKeyword(kw) {
   kw = kw.trim();
   if (!kw) return;
   if (state.keywords.includes(kw)) return toast("이미 등록된 키워드입니다.");
-  if (!cfg.token) {
+  if (!cfg.on) {
     pendingAdd = kw;
     openSettings({ needConnect: true });
     return toast(`이 기기를 연결하면 "${kw}"가 바로 추가됩니다.`);
@@ -1044,9 +1081,10 @@ function tokenUrl() {
 function renderChips() {
   $("#kwChips").innerHTML = state.keywords.map((k) =>
     `<span class="chip">${esc(k)}<button data-del="${esc(k)}" title="삭제">×</button></span>`).join("") || '<span class="help">등록된 키워드가 없습니다.</span>';
-  $("#kwHelp").textContent = cfg.token ? "추가·삭제하면 탭에 바로 반영되고, 1~2분 뒤 기사가 수집됩니다." : "처음 한 번은 아래에서 이 기기를 연결해야 추가·삭제할 수 있습니다.";
-  $("#connStatus").textContent = !cfg.token ? "" : state.priv ? "✓ 뉴스·개인 데이터 연결됨" : "✓ 뉴스 연결됨 · 개인 데이터 미연결";
-  if (cfg.token && !state.priv && state.privError) $("#connDetail").textContent = state.privError;
+  $("#kwHelp").textContent = cfg.on ? "추가·삭제하면 탭에 바로 반영되고, 1~2분 뒤 기사가 수집됩니다." : "처음 한 번은 아래에서 이 기기를 연결해야 추가·삭제할 수 있습니다.";
+  $("#connStatus").textContent = !cfg.on ? "" : state.priv ? "✓ 뉴스·개인 데이터 연결됨" : "✓ 뉴스 연결됨 · 개인 데이터 미연결";
+  if (cfg.on && !state.priv && state.privError) $("#connDetail").textContent = state.privError;
+  renderGateBox();
 }
 
 let pendingAdd = null;
@@ -1067,6 +1105,41 @@ async function connect() {
   toast(state.priv ? "연결되었습니다." : `뉴스는 연결됐지만 개인 데이터는 아직입니다: ${state.privError}`, 6000);
   if (pendingAdd) { const kw = pendingAdd; pendingAdd = null; addKeyword(kw); }
 }
+
+// ---------- 구글 로그인(관문) 화면 ----------
+const GATE_ERR = {
+  not_allowed: "이 구글 계정은 허용되지 않았습니다. 관문에 등록한 계정으로 로그인해 주세요.",
+  access_denied: "구글 로그인을 취소했습니다.",
+  bad_token: "구글 로그인 확인에 실패했습니다. 다시 시도해 주세요.",
+};
+let gateTokenOpen = false;
+function renderGateBox() {
+  const box = $("#gateBox");
+  if (!box) return;
+  $$("[data-gate-login]").forEach((b) => { if (b.closest("#gateBox")) return; b.hidden = !cfg.gate; });
+  box.hidden = !cfg.gate;
+  const inn = !!cfg.session;
+  $("#gateOut").hidden = inn; $("#gateIn").hidden = !inn;
+  const nb = $("#needConnectBtn");
+  if (nb) { nb.classList.toggle("primary", !cfg.gate); nb.textContent = cfg.gate ? "토큰으로 연결" : "연결하기"; }
+  const email = store.get("gateEmail");
+  $("#gateWho").textContent = inn ? `✓ ${email || "구글 계정"}으로 로그인됨` : "";
+  const err = store.get("gateError");
+  $("#gateErr").hidden = !err; $("#gateErr").textContent = err ? GATE_ERR[err] || `구글 로그인 실패: ${err}` : "";
+  // 구글 로그인을 쓰는 동안 토큰 입력은 접어 둔다
+  $("#tokenBox").hidden = !!cfg.gate && !gateTokenOpen && !cfg.token;
+  $("#tokenToggle").hidden = !cfg.gate || !$("#tokenBox").hidden;
+  if (inn && !email) {
+    gateFetch("/auth/me").then((r) => r.ok && r.json()).then((d) => { if (d?.email) { store.set("gateEmail", d.email); renderGateBox(); } }).catch(() => {});
+  }
+}
+document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-gate-login]")) { store.set("gateError", null); gateLogin(); return; }
+  if (e.target.closest("#gateLogoutBtn")) {
+    gateLogout(); state.priv = null; renderAll(); renderChips(); toast("로그아웃했습니다."); return;
+  }
+  if (e.target.closest("#tokenToggle")) { gateTokenOpen = true; renderGateBox(); }
+});
 
 function openSettings({ needConnect = false } = {}) {
   $("#repoInput").value = cfg.repo;
@@ -1343,7 +1416,7 @@ $("#holdingForm").addEventListener("submit", (e) => {
 let gcalSyncing = 0;
 $("#gcalStatus").addEventListener("click", async (e) => {
   if (!e.target.closest("#gcalSync")) return;
-  if (!cfg.token) return openSettings({ needConnect: true });
+  if (!cfg.on) return openSettings({ needConnect: true });
   if (gcalSyncing && Date.now() - gcalSyncing < 300000) return toast("동기화 중입니다. 잠시만 기다려 주세요.");
   try {
     await gh(cfg.dataRepo, "/actions/workflows/gcal.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main" }) });
@@ -1399,7 +1472,7 @@ $("#addForm").addEventListener("submit", (e) => { e.preventDefault(); addKeyword
 $("#kwChips").addEventListener("click", async (e) => {
   const kw = e.target.closest("[data-del]")?.dataset.del;
   if (!kw) return;
-  if (!cfg.token) return openSettings({ needConnect: true });
+  if (!cfg.on) return openSettings({ needConnect: true });
   if (!confirm(`'${kw}' 키워드를 삭제할까요?`)) return;
   try { await saveKeywords(state.keywords.filter((k) => k !== kw), `키워드 삭제: ${kw}`); }
   catch (err) { toast(err.message, 6000); }
@@ -1500,7 +1573,30 @@ function gmailSavedToken() {
   return false;
 }
 const GMAIL_SCOPE = "https://www.googleapis.com/auth/gmail.modify";
+// 구글 로그인(관문) 상태면 관문에서 Gmail 접근 토큰을 받아 온다 — 구글 창 없이, 1시간마다 자동으로
+let gateGmailBusy = null;
+function gateGmailToken() {
+  if (!cfg.session) return Promise.resolve(false);
+  return gateGmailBusy ||= (async () => {
+    try {
+      const res = await gateFetch("/auth/gmail-token");
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) { mail.gmail.err = d.error || `Gmail 연결 실패 (${res.status})`; return false; }
+      mail.gmail.token = d.access_token;
+      mail.gmail.exp = Date.now() + (d.expires_in || 3600) * 1000;
+      mail.gmail.canModify = (d.scope || GMAIL_SCOPE).includes("gmail.modify");
+      mail.gmail.viaGate = true;
+      try { sessionStorage.setItem("gmailToken", JSON.stringify({ token: mail.gmail.token, exp: mail.gmail.exp, modify: mail.gmail.canModify })); } catch {}
+      return true;
+    } catch (e) { mail.gmail.err = e.message; return false; }
+    finally { gateGmailBusy = null; }
+  })();
+}
 async function gmailConnect() {
+  if (cfg.session) {
+    if (await gateGmailToken()) { await loadGmail(); renderMail(); renderHomeMail(); return; }
+    return gateLogin(); // 관문에 Gmail 권한이 없거나 만료 → 구글 로그인 다시
+  }
   const clientId = mailSettings().gmailClientId;
   if (!clientId) { openSettings(); $("#mailSettings").scrollIntoView({ block: "center" }); return toast("설정에서 Gmail 클라이언트 ID를 먼저 저장하세요."); }
   await loadGis();
@@ -1525,9 +1621,13 @@ async function gmailConnect() {
   await loadGmail();
   renderMail(); renderHomeMail();
 }
-async function gapi(path) {
+async function gapi(path, retried = false) {
   const res = await fetch(`https://gmail.googleapis.com/gmail/v1/users/me/${path}`, { headers: { Authorization: `Bearer ${mail.gmail.token}` } });
-  if (res.status === 401) { mail.gmail.token = null; sessionStorage.removeItem("gmailToken"); throw new Error("Gmail 로그인이 만료되었습니다. 다시 연결해 주세요."); }
+  if (res.status === 401) {
+    mail.gmail.token = null; sessionStorage.removeItem("gmailToken");
+    if (!retried && (await gateGmailToken())) return gapi(path, true); // 관문에서 새 토큰 받아 한 번 더
+    throw new Error("Gmail 로그인이 만료되었습니다. 다시 연결해 주세요.");
+  }
   if (!res.ok) throw new Error(`Gmail ${res.status}: ${(await res.json().catch(() => ({}))).error?.message || res.statusText}`);
   return res.json();
 }
@@ -1540,7 +1640,8 @@ const decodeEntities = (s) => { const t = document.createElement("textarea"); t.
 
 async function loadGmail() {
   mail.gmail.err = "";
-  if (!mail.gmail.token && !gmailSavedToken()) return;
+  const live = mail.gmail.token && mail.gmail.exp > Date.now() + 60000;
+  if (!live && !gmailSavedToken() && !(await gateGmailToken())) return;
   try {
     if (!mail.gmail.email) mail.gmail.email = (await gapi("profile")).emailAddress || "";
     const [fresh, inbox] = await Promise.all([gmailFetch("in:inbox newer_than:7d"), gapi("labels/INBOX").catch(() => null)]);
@@ -1631,7 +1732,7 @@ function renderHomeMail() {
   }).join("");
   const notes = [];
   if (mail.loading && !all.length) notes.push("메일을 불러오는 중…");
-  if (!mail.gmail.token && mailSettings().gmailClientId) notes.push(`<button class="sm" data-gmail-connect>＋ Gmail 연결</button>`);
+  if (!mail.gmail.token && (mailSettings().gmailClientId || cfg.session)) notes.push(`<button class="sm" data-gmail-connect>＋ Gmail 연결</button>`);
   if (mail.imapErr === "nokey") notes.push(`네이버·다음은 <a class="more" data-open-mailsettings>메일 암호</a>를 입력하면 보입니다.`);
   if (mail.imapErr === "badkey") notes.push(`메일 암호가 MAIL_KEY와 다릅니다. <a class="more" data-open-mailsettings>다시 입력</a>`);
   el.innerHTML = `<div class="card-head"><h3>새 메일${unread ? ` <span class="hm-badge">${unread}</span>` : ""}</h3><a class="more" data-go="mail">메일 →</a></div>
@@ -1711,7 +1812,7 @@ function moreTargets() {
   return { gmail, folders };
 }
 async function loadMoreMail(btn) {
-  if (!cfg.token) return openSettings({ needConnect: true });
+  if (!cfg.on) return openSettings({ needConnect: true });
   if (mailMoreBusy && Date.now() - mailMoreBusy < 300000) return toast("이전 메일을 불러오는 중입니다. 잠시만 기다려 주세요.");
   const { gmail, folders } = moreTargets();
   if (!gmail && !folders.length) return toast("더 불러올 메일이 없습니다.");
@@ -2070,4 +2171,7 @@ document.addEventListener("visibilitychange", () => {
 
 if (location.hash.length > 1) state.view = location.hash.slice(1);
 renderAll();
-load();
+load().then(() => {
+  if (store.get("gateJustIn")) { store.set("gateJustIn", null); toast(state.priv ? "구글 계정으로 로그인했습니다." : `로그인은 됐지만 개인 데이터를 열지 못했습니다: ${state.privError}`, 6000); }
+  else if (store.get("gateError")) openSettings({ needConnect: true });
+});

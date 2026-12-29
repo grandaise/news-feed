@@ -301,6 +301,14 @@ dialog .field { margin-top: 10px; }
 .steps { padding-left: 0; margin: 8px 0; }
 .steps li { margin-bottom: 10px; list-style: none; }
 .btnlink { display: inline-block; font-weight: 600; margin-bottom: 4px; }
+/* 구글 로그인 */
+.google-btn { display: inline-flex; align-items: center; gap: 8px; }
+.google-btn .g-logo { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #fff; color: #4285f4; font-weight: 800; font-size: 13px; }
+#gateBox { margin: 6px 0 10px; }
+#gateBox .help { margin-top: 6px; }
+.gate-who { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 600; margin: 4px 0; }
+button.link { background: none; border: 0; padding: 4px 0; color: var(--accent); cursor: pointer; font: inherit; font-size: 13px; }
+.help.warn { color: var(--red, #ff3b30); }
 #connect.attention { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: 12px; }
 .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
 .months { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }

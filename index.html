@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="app.css?v=202612242126">
+<link rel="stylesheet" href="app.css?v=202612300823">
 </head>
 <body>
 <header>
@@ -172,7 +172,10 @@
   <div class="card connect-card" id="needConnect" hidden>
     <h3>🔒 개인 데이터 연결이 필요합니다</h3>
     <p class="muted">일정·할 일·투자는 비공개 저장소에 저장됩니다. 이 기기를 한 번 연결하면 볼 수 있습니다.</p>
-    <button class="primary" data-open-settings>연결하기</button>
+    <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap">
+      <button class="primary google-btn" data-gate-login hidden><span class="g-logo" aria-hidden="true">G</span>Google로 로그인</button>
+      <button class="primary" data-open-settings id="needConnectBtn">연결하기</button>
+    </div>
   </div>
 </main>
 
@@ -189,6 +192,18 @@
 
   <section id="connect">
     <h3>이 기기 연결 <span id="connStatus" class="help"></span></h3>
+    <div id="gateBox" hidden>
+      <div id="gateOut">
+        <button class="primary google-btn" data-gate-login><span class="g-logo" aria-hidden="true">G</span>Google로 로그인</button>
+        <p class="help">구글 계정으로 한 번 로그인하면 일정·투자·메일(네이버·다음·Gmail)이 모두 열립니다.</p>
+      </div>
+      <div id="gateIn" hidden>
+        <p class="gate-who"><span id="gateWho"></span> <button class="sm" id="gateLogoutBtn" type="button">로그아웃</button></p>
+      </div>
+      <p class="help warn" id="gateErr" hidden></p>
+      <button class="link sm" type="button" id="tokenToggle">GitHub 토큰으로 연결하기 (예비)</button>
+    </div>
+    <div id="tokenBox">
     <ol class="help steps">
       <li><a id="tokenLink" class="btnlink" target="_blank" rel="noopener">① GitHub 토큰 만들기 ↗</a><br>
         <b>Repository access → Only select repositories</b>에서 <b>news-feed</b>와 <b>my-data</b> 둘 다 선택,
@@ -201,6 +216,7 @@
       <button id="connectBtn" class="primary">연결</button>
     </div>
     <p class="help" id="connDetail">기기마다 한 번만 하면 되고, 토큰은 이 브라우저에만 저장됩니다.</p>
+    </div>
     <details class="help"><summary>고급 설정</summary>
       <div class="field"><label>뉴스 저장소</label><input id="repoInput" placeholder="grandaise/news-feed"></div>
       <div class="field"><label>개인 데이터 저장소 (비공개)</label><input id="dataRepoInput" placeholder="grandaise/my-data"></div>
@@ -265,7 +281,7 @@
 </dialog>
 
 <div id="toast"></div>
-<script type="module" src="app.js?v=202612242126"></script>
+<script type="module" src="app.js?v=202612300823"></script>
 <script>
 (()=>{const b=document.getElementById("sysBtn"),m=document.getElementById("sysMenu");if(!b||!m)return;
 const set=o=>{m.hidden=!o;b.setAttribute("aria-expanded",String(o));if(o)(m.querySelector("[aria-current]")||m.querySelector("a")).focus()};

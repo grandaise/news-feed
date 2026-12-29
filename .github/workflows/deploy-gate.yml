@@ -1,0 +1,50 @@
+name: 관문 배포 (Cloudflare Worker)
+# worker/ 가 바뀌면 자동으로, 또는 Actions 화면에서 직접 실행
+on:
+  push:
+    branches: [main]
+    paths: ["worker/**", ".github/workflows/deploy-gate.yml"]
+  workflow_dispatch:
+concurrency: { group: deploy-gate, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: 필요한 Secrets 확인
+        id: chk
+        env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACC: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GT: ${{ secrets.GATE_GITHUB_TOKEN }}
+          GID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GS: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          EM: ${{ secrets.ALLOWED_EMAIL }}
+        run: |
+          miss=""
+          [ -z "$CF" ] && miss="$miss CLOUDFLARE_API_TOKEN"; [ -z "$ACC" ] && miss="$miss CLOUDFLARE_ACCOUNT_ID"
+          [ -z "$GT" ] && miss="$miss GATE_GITHUB_TOKEN"; [ -z "$GID" ] && miss="$miss GOOGLE_CLIENT_ID"
+          [ -z "$GS" ] && miss="$miss GOOGLE_CLIENT_SECRET"; [ -z "$EM" ] && miss="$miss ALLOWED_EMAIL"
+          # 아직 설정 전이면 실패로 남기지 않고 건너뜀 (Actions 화면에서 직접 실행했을 때만 실패로 알림)
+          if [ -n "$miss" ]; then
+            echo "::warning::등록되지 않은 Secrets:$miss — 배포를 건너뜁니다."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            [ "${{ github.event_name }}" = "workflow_dispatch" ] && exit 1 || exit 0
+          fi
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+      - uses: cloudflare/wrangler-action@v3
+        if: steps.chk.outputs.ok == 'true'
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          secrets: |
+            GATE_GITHUB_TOKEN
+            GOOGLE_CLIENT_ID
+            GOOGLE_CLIENT_SECRET
+            ALLOWED_EMAIL
+        env:
+          GATE_GITHUB_TOKEN: ${{ secrets.GATE_GITHUB_TOKEN }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          ALLOWED_EMAIL: ${{ secrets.ALLOWED_EMAIL }}

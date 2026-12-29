@@ -436,15 +436,19 @@ function parseQuick(text){
 /* ---------- data (GitHub: 비공개 my-data/wbs.json, 대시보드와 같은 토큰) ---------- */
 const store={get(k,d=null){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 function defaultRepo(){const h=location.hostname;if(h.endsWith(".github.io")){const o=h.split(".")[0];return o+"/"+(location.pathname.split("/").filter(Boolean)[0]||o+".github.io")}return ""}
-const cfg={get repo(){return store.get("repo")||defaultRepo()},get dataRepo(){return store.get("dataRepo")||(cfg.repo?cfg.repo.split("/")[0]+"/my-data":"")},get token(){return store.get("token")||""}};
+/* 대시보드와 같은 연결: 구글 로그인(관문 세션) 또는 GitHub 토큰. 관문 주소는 대시보드 app.js의 GATE_DEFAULT와 같게 */
+const GATE_DEFAULT="";
+const cfg={get repo(){return store.get("repo")||defaultRepo()},get dataRepo(){return store.get("dataRepo")||(cfg.repo?cfg.repo.split("/")[0]+"/my-data":"")},get token(){return store.get("token")||""},get gate(){return (store.get("gate")||GATE_DEFAULT).replace(/\/+$/,"")},get session(){return cfg.gate?store.get("gateSession")||"":""},get on(){return !!(cfg.session||cfg.token)}};
 const FILE="wbs.json";
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function b64encode(str){const by=new TextEncoder().encode(str);let bin="";for(let i=0;i<by.length;i+=0x8000)bin+=String.fromCharCode(...by.subarray(i,i+0x8000));return btoa(bin)}
 const b64decode=x=>new TextDecoder().decode(Uint8Array.from(atob(x.replace(/\n/g,"")),c=>c.charCodeAt(0)));
 async function gh(path,opts={}){
-  if(!cfg.dataRepo||!cfg.token)throw new Error("대시보드 설정에서 이 기기를 먼저 연결하세요.");
-  const res=await fetch("https://api.github.com/repos/"+cfg.dataRepo+path,{...opts,headers:{Authorization:"Bearer "+cfg.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(opts.headers||{})}});
+  if(!cfg.dataRepo||!cfg.on)throw new Error("대시보드 설정에서 이 기기를 먼저 연결하세요.");
+  const viaGate=!!cfg.session;
+  const res=await fetch(viaGate?cfg.gate+"/gh/repos/"+cfg.dataRepo+path:"https://api.github.com/repos/"+cfg.dataRepo+path,{...opts,headers:{Authorization:"Bearer "+(viaGate?cfg.session:cfg.token),Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(opts.headers||{})}});
   if(!res.ok){
+    if(viaGate&&res.status===401){store.set("gateSession",null);throw new Error("구글 로그인이 만료되었습니다. 대시보드에서 다시 로그인해 주세요.")}
     if(res.status===401)throw new Error("토큰이 잘못되었거나 만료되었습니다. 대시보드 설정에서 새 토큰을 연결해 주세요.");
     if(res.status===404&&!opts.method)throw Object.assign(new Error("없음"),{status:404});
     if(res.status===403||res.status===404)throw new Error("토큰 권한 부족: my-data의 Contents 권한을 'Read and write'로 바꿔 주세요. ("+res.status+")");
@@ -1027,7 +1031,7 @@ teamInit();
 /* ---------- boot ---------- */
 render();
 async function load(){
-  if(!cfg.token){loadedT=loadedP=true;readOnly=true;$("#sync").textContent="연결 안 됨";
+  if(!cfg.on){loadedT=loadedP=true;readOnly=true;$("#sync").textContent="연결 안 됨";
     $("#notice").innerHTML='<div class="note warn">이 기기가 아직 연결되지 않았습니다. <a href="../#settings">My Dashboard</a>의 설정에서 GitHub 토큰을 연결하면 같은 키로 여기서도 업무를 보고 저장할 수 있습니다.</div>';render();return}
   try{const {json}=await loadFile();applyData(json);loadedT=loadedP=true;readOnly=false;$("#notice").innerHTML="";setSync();render();/*personal-only*/teamSyncSoon();/*/personal-only*/}
   catch(e){loadedT=loadedP=true;$("#sync").textContent="오류";$("#notice").innerHTML='<div class="note warn">'+esc(e.message)+'</div>';render()}
