@@ -386,6 +386,8 @@ button.link { background: none; border: 0; padding: 4px 0; color: var(--accent);
 .hl-row.h:active { background: var(--fill-2); }
 .hl-head { border-top: 0; padding: 0 0 6px; font-size: 11px; color: var(--faint); font-weight: 500; }
 .hl-head span:first-child { text-align: left; }
+.hl-head span.on { color: var(--accent); }
+.hl-row > span { min-width: 0; white-space: nowrap; }
 .hl-name { text-align: left; min-width: 0; }
 .hl-name b { display: block; font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hl-name small { display: block; font-size: 11px; color: var(--faint); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

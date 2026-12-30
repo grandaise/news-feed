@@ -480,19 +480,38 @@ function newsLi(it, showKw) {
 // 모바일 투자 목록 (종목 · 오늘 · 수익률 · 평가금액 · 비중), 긴 종목명은 … 처리
 const manwon = (n) => (n == null || isNaN(n) ? "-" : Math.abs(n) >= 1e8
   ? `${(n / 1e8).toFixed(2).replace(/\.?0+$/, "")}억` : Math.abs(n) >= 1e4 ? `${Math.round(n / 1e4).toLocaleString("ko-KR")}만` : won(n));
-function holdingsCompact(rows, pf, { total = false } = {}) {
+// 좁은 화면(휴대폰)의 투자 목록: 종목 + 숫자 4칸
+//   정렬 기준이 있으면 그 값을 첫 칸에 두고, 나머지는 기본 순서(오늘·수익률·평가금액·비중)에서 채움
+//   칸 너비가 좁아 긴 금액은 줄여 표시: 100만 원 이상 가격은 '만·억' 단위, 1,000달러 이상은 소수점 없이
+const compactPrice = (r, v) => {
+  if (v == null || isNaN(v)) return "-";
+  if (r.h.type === "us" && r.h.avgCur !== "KRW") return Math.abs(v) >= 1000 ? `$${fmtNum(Math.round(v))}` : `$${fmtNum(v, 2)}`;
+  return Math.abs(v) >= 1e6 ? manwon(v) : won(v);
+};
+const HL_COLS = {
+  today: { label: "오늘", w: 50, cell: (r) => `<span class="${sign(r.changePct)}">${pct(r.changePct)}</span>`, total: () => "<span></span>" },
+  rate: { label: "수익률", w: 56, cell: (r) => `<span class="${sign(r.rate)}">${pct(r.rate)}</span>`, total: (pf) => `<span class="${sign(pf.rate)}">${pct(pf.rate)}</span>` },
+  valueAmt: { label: "평가금액", w: 62, cell: (r) => `<span>${manwon(r.value)}</span>`, total: (pf) => `<span>${manwon(pf.value)}</span>` },
+  value: { label: "비중", w: 50, cell: (r, sh) => `<span class="hl-w">${sh(r.value).toFixed(1)}%${gauge(sh(r.value) / 100, TYPE[r.h.type].color)}</span>`, total: () => "<span>100%</span>" },
+  pnl: { label: "손익", w: 62, cell: (r) => `<span class="${sign(r.pnl)}">${r.pnl != null ? (r.pnl > 0 ? "+" : "") + manwon(r.pnl) : "-"}</span>`, total: (pf) => `<span class="${sign(pf.pnl)}">${pf.pnl > 0 ? "+" : ""}${manwon(pf.pnl)}</span>` },
+  cost: { label: "매입금액", w: 62, cell: (r) => `<span>${manwon(r.cost)}</span>`, total: (pf) => `<span>${manwon(pf.cost)}</span>` },
+  avg: { label: "평단가", w: 66, cell: (r) => `<span>${+r.h.avg ? compactPrice(r, +r.h.avg) : '<span class="up sm">미입력</span>'}</span>`, total: () => "<span></span>" },
+  price: { label: "현재가", w: 66, cell: (r) => `<span>${r.price != null ? compactPrice({ h: { ...r.h, avgCur: null } }, r.price) : '<span class="muted">대기</span>'}</span>`, total: () => "<span></span>" },
+  div: { label: "연 배당", w: 58, cell: (r) => `<span>${r.annualDiv ? manwon(r.annualDiv) : "-"}</span>`, total: (pf) => `<span>${manwon(pf.annualDiv)}</span>` },
+};
+const HL_DEFAULT = ["today", "rate", "valueAmt", "value"];
+function holdingsCompact(rows, pf, { total = false, sortKey = null } = {}) {
   const share = (v) => (pf.value ? ((v || 0) / pf.value) * 100 : 0);
+  const first = HL_COLS[sortKey] ? sortKey : null;
+  const cols = (first ? [first, ...HL_DEFAULT.filter((k) => k !== first)] : HL_DEFAULT).slice(0, 4);
+  const tpl = `style="grid-template-columns:minmax(0,1fr) ${cols.map((k) => HL_COLS[k].w + "px").join(" ")}"`;
   return `<div class="hl only-narrow">
-    <div class="hl-row hl-head"><span>종목</span><span>오늘</span><span>수익률</span><span>평가금액</span><span>비중</span></div>
-    ${rows.map((r) => `<div class="hl-row h" data-edit-holding="${esc(r.h.id)}">
+    <div class="hl-row hl-head" ${tpl}><span>종목</span>${cols.map((k) => `<span${k === first ? ' class="on"' : ""}>${HL_COLS[k].label}</span>`).join("")}</div>
+    ${rows.map((r) => `<div class="hl-row h" ${tpl} data-edit-holding="${esc(r.h.id)}">
       <span class="hl-name"><b title="${esc(r.name)}">${esc(r.name)}</b><small>${TYPE[r.h.type].label}${r.h.lots?.length > 1 ? ` · ${r.h.lots.length}개 계좌` : ""}</small></span>
-      <span class="${sign(r.changePct)}">${pct(r.changePct)}</span>
-      <span class="${sign(r.rate)}">${pct(r.rate)}</span>
-      <span>${manwon(r.value)}</span>
-      <span class="hl-w">${share(r.value).toFixed(1)}%${gauge(share(r.value) / 100, TYPE[r.h.type].color)}</span>
+      ${cols.map((k) => HL_COLS[k].cell(r, share)).join("")}
     </div>`).join("")}
-    ${total ? `<div class="hl-row hl-total"><span class="hl-name"><b>합계</b></span><span></span>
-      <span class="${sign(pf.rate)}">${pct(pf.rate)}</span><span>${manwon(pf.value)}</span><span>100%</span></div>` : ""}
+    ${total ? `<div class="hl-row hl-total" ${tpl}><span class="hl-name"><b>합계</b></span>${cols.map((k) => HL_COLS[k].total(pf)).join("")}</div>` : ""}
   </div>`;
 }
 
@@ -989,7 +1008,7 @@ function renderInvest() {
     <tfoot><tr><td>합계</td><td>100%</td><td></td><td></td><td></td><td>${won(pf.cost)}</td><td>${won(pf.value)}</td>
       <td class="${sign(pf.pnl)}">${pf.pnl > 0 ? "+" : ""}${won(pf.pnl)}</td><td class="${sign(pf.rate)}">${pct(pf.rate)}</td><td>${won(pf.annualDiv)}</td></tr></tfoot>`
     : `<tr><td class="empty" style="text-align:center">＋ 종목 추가 버튼으로 주식, 금, 코인 등을 등록하세요.</td></tr>`;
-  $("#holdingsCompact").innerHTML = rows.length ? holdingsCompact(rows, pf, { total: true }) : "";
+  $("#holdingsCompact").innerHTML = rows.length ? holdingsCompact(rows, pf, { total: true, sortKey: sk }) : "";
   if (pf.missing) $("#priceTime").textContent += ` · ${pf.missing}개 종목 시세 대기 중`;
   if (pf.noAvg) $("#priceTime").textContent += ` · 평단가 미입력 ${pf.noAvg}개는 손익 계산에서 제외 (눌러서 입력)`;
 
