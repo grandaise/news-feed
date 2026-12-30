@@ -32,12 +32,23 @@ jobs:
             [ "${{ github.event_name }}" = "workflow_dispatch" ] && exit 1 || exit 0
           fi
           echo "ok=true" >> "$GITHUB_OUTPUT"
-      - uses: cloudflare/wrangler-action@v3
+      # 처음 배포 땐 Worker가 아직 없어서 비밀 값부터 올리면 실패함 → 코드 먼저 배포, 그다음 비밀 값
+      - name: 코드 배포
         if: steps.chk.outputs.ok == 'true'
+        uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: worker
+          command: deploy
+      - name: 비밀 값 넣기
+        if: steps.chk.outputs.ok == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          command: deploy
           secrets: |
             GATE_GITHUB_TOKEN
             GOOGLE_CLIENT_ID
