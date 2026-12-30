@@ -19,7 +19,7 @@ function defaultRepo() {
 }
 // 관문(Cloudflare Worker) 주소: 구글 로그인 한 번으로 개인 데이터·Gmail을 여는 곳 (worker/index.js)
 //   비워 두면 구글 로그인 버튼이 숨고 예전처럼 GitHub 토큰으로만 연결
-const GATE_DEFAULT = "";
+const GATE_DEFAULT = "https://mydash-gate.oneulot.workers.dev";
 const cfg = {
   get repo() { return store.get("repo") || defaultRepo(); },
   get dataRepo() { return store.get("dataRepo") || (cfg.repo ? `${cfg.repo.split("/")[0]}/my-data` : ""); },

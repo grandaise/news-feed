@@ -437,7 +437,7 @@ function parseQuick(text){
 const store={get(k,d=null){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 function defaultRepo(){const h=location.hostname;if(h.endsWith(".github.io")){const o=h.split(".")[0];return o+"/"+(location.pathname.split("/").filter(Boolean)[0]||o+".github.io")}return ""}
 /* 대시보드와 같은 연결: 구글 로그인(관문 세션) 또는 GitHub 토큰. 관문 주소는 대시보드 app.js의 GATE_DEFAULT와 같게 */
-const GATE_DEFAULT="";
+const GATE_DEFAULT="https://mydash-gate.oneulot.workers.dev";
 const cfg={get repo(){return store.get("repo")||defaultRepo()},get dataRepo(){return store.get("dataRepo")||(cfg.repo?cfg.repo.split("/")[0]+"/my-data":"")},get token(){return store.get("token")||""},get gate(){return (store.get("gate")||GATE_DEFAULT).replace(/\/+$/,"")},get session(){return cfg.gate?store.get("gateSession")||"":""},get on(){return !!(cfg.session||cfg.token)}};
 const FILE="wbs.json";
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);

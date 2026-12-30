@@ -43,7 +43,7 @@
 
 ### 데이터 흐름
 - 연결 방법은 두 가지이고, 구글 로그인이 기본입니다.
-  - **구글 로그인(관문)**: 사이트 → `관문/auth/login` → 구글 → `관문/auth/callback` → `대시보드#gate=<세션>`. 세션(브라우저 localStorage `gateSession`, 180일)은 관문만 풀 수 있게 암호화된 {이메일, 구글 refresh token}. 사이트의 `gh()`는 세션이 있으면 `관문/gh/repos/…`로 보내고, Gmail은 `관문/auth/gmail-token`에서 1시간짜리 토큰을 받아 Gmail API를 직접 부름(만료되면 자동으로 다시 받음, 구글 창 없음). 관문 주소는 `app.js`·`wbs/index.html`의 `GATE_DEFAULT`(비어 있으면 구글 로그인 버튼이 숨음).
+  - **구글 로그인(관문)**: 사이트 → `관문/auth/login` → 구글 → `관문/auth/callback` → `대시보드#gate=<세션>`. 세션(브라우저 localStorage `gateSession`, 180일)은 관문만 풀 수 있게 암호화된 {이메일, 구글 refresh token}. 사이트의 `gh()`는 세션이 있으면 `관문/gh/repos/…`로 보내고, Gmail은 `관문/auth/gmail-token`에서 1시간짜리 토큰을 받아 Gmail API를 직접 부름(만료되면 자동으로 다시 받음, 구글 창 없음). 관문 주소는 `app.js`·`wbs/index.html`의 `GATE_DEFAULT` = `https://mydash-gate.oneulot.workers.dev`(비어 있으면 구글 로그인 버튼이 숨음). 구글 OAuth 클라이언트의 승인된 리디렉션 URI: `https://mydash-gate.oneulot.workers.dev/auth/callback`.
   - **GitHub 토큰(예비)**: 브라우저에 저장된 fine-grained 토큰(Contents·Actions 읽기/쓰기)으로 GitHub API를 직접 호출.
   - 공개 데이터: 이 저장소 / 개인 데이터: `grandaise/my-data` (data.json, wbs.json, prices.json, history.json, fx.json, apt.json, gcal.json, mail/)
   - 쓰기는 `mutate()` 패턴: 최신 파일과 sha를 받아 고친 뒤 PUT.
