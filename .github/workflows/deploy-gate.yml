@@ -32,6 +32,21 @@ jobs:
             [ "${{ github.event_name }}" = "workflow_dispatch" ] && exit 1 || exit 0
           fi
           echo "ok=true" >> "$GITHUB_OUTPUT"
+      # 값 자체는 출력하지 않고 형식·일치 여부만 확인 (공개 저장소라 로그가 공개됨)
+      - name: Cloudflare 값 점검
+        if: steps.chk.outputs.ok == 'true'
+        env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACC: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          acc=$(printf '%s' "$ACC" | tr -d '[:space:]')
+          [ "$acc" != "$ACC" ] && echo "::warning::CLOUDFLARE_ACCOUNT_ID 앞뒤에 빈칸이나 줄바꿈이 있습니다."
+          if printf '%s' "$acc" | grep -Eq '^[0-9a-f]{32}$'; then echo "Account ID 형식: 정상(32자리)"; else echo "::error::CLOUDFLARE_ACCOUNT_ID 형식이 아닙니다(32자리 영문·숫자여야 함, 지금 ${#acc}자)."; fi
+          v=$(curl -s -H "Authorization: Bearer $(printf '%s' "$CF" | tr -d '[:space:]')" https://api.cloudflare.com/client/v4/user/tokens/verify | jq -r '.success')
+          echo "API 토큰 확인: $v"
+          ids=$(curl -s -H "Authorization: Bearer $(printf '%s' "$CF" | tr -d '[:space:]')" "https://api.cloudflare.com/client/v4/accounts?per_page=50" | jq -r '.result[]?.id')
+          echo "토큰으로 볼 수 있는 계정 수: $(printf '%s\n' "$ids" | grep -c . || true)"
+          if printf '%s\n' "$ids" | grep -qx "$acc"; then echo "Account ID가 토큰의 계정과 일치"; else echo "::error::Account ID가 이 API 토큰의 계정과 맞지 않습니다."; fi
       # 처음 배포 땐 Worker가 아직 없어서 비밀 값부터 올리면 실패함 → 코드 먼저 배포, 그다음 비밀 값
       - name: 코드 배포
         if: steps.chk.outputs.ok == 'true'
