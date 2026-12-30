@@ -43,9 +43,10 @@ function gateLogin() {
   const ret = location.origin + location.pathname;
   location.href = `${cfg.gate}/auth/login?return=${encodeURIComponent(ret)}`;
 }
+// 로그아웃 = 이 기기에 남은 연결 정보를 모두 지움 (구글 세션, 예비 GitHub 토큰, 메일 암호, Gmail 토큰)
+//   예전에 넣어 둔 GitHub 토큰이 남아 있으면 구글 로그아웃 뒤에도 개인 데이터가 계속 보였음
 function gateLogout() {
-  store.set("gateSession", null); store.set("gateEmail", null);
-  mail.gmail.token = null; mail.gmail.items = []; mail.gmail.viaGate = false;
+  for (const k of ["gateSession", "gateEmail", "token", "mailKey"]) store.set(k, null);
   try { sessionStorage.removeItem("gmailToken"); } catch {}
 }
 async function gateFetch(path, opts = {}) {
@@ -1136,7 +1137,10 @@ function renderGateBox() {
 document.addEventListener("click", (e) => {
   if (e.target.closest("[data-gate-login]")) { store.set("gateError", null); gateLogin(); return; }
   if (e.target.closest("#gateLogoutBtn")) {
-    gateLogout(); state.priv = null; renderAll(); renderChips(); toast("로그아웃했습니다."); return;
+    gateLogout();
+    try { sessionStorage.setItem("justLoggedOut", "1"); } catch {}
+    location.reload(); // 화면에 남은 개인 데이터·메일까지 깨끗이 비우려고 새로 불러옴
+    return;
   }
   if (e.target.closest("#tokenToggle")) { gateTokenOpen = true; renderGateBox(); }
 });
@@ -2172,6 +2176,7 @@ document.addEventListener("visibilitychange", () => {
 if (location.hash.length > 1) state.view = location.hash.slice(1);
 renderAll();
 load().then(() => {
-  if (store.get("gateJustIn")) { store.set("gateJustIn", null); toast(state.priv ? "구글 계정으로 로그인했습니다." : `로그인은 됐지만 개인 데이터를 열지 못했습니다: ${state.privError}`, 6000); }
+  if (sessionStorage.getItem("justLoggedOut")) { sessionStorage.removeItem("justLoggedOut"); toast("로그아웃했습니다. 이 기기에 저장된 연결 정보를 모두 지웠어요.", 5000); }
+  else if (store.get("gateJustIn")) { store.set("gateJustIn", null); toast(state.priv ? "구글 계정으로 로그인했습니다." : `로그인은 됐지만 개인 데이터를 열지 못했습니다: ${state.privError}`, 6000); }
   else if (store.get("gateError")) openSettings({ needConnect: true });
 });
