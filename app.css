@@ -183,8 +183,6 @@ main { padding: clamp(16px, 2.4vw, 32px) var(--gutter) 64px; max-width: 1600px; 
 .divamt span.act { color: var(--green); font-weight: 600; }
 .divamt span.sel, .divlbl span.sel { color: var(--text); font-weight: 700; }
 .divamt + .divchart { margin-top: 4px; }
-/* 휴대폰에선 칸이 좁아 막대 위 금액은 숨김 (막대를 누르면 아래에 금액이 나옴) */
-@media (max-width: 759px) { .divamt { display: none; } .divamt + .divchart { margin-top: 12px; } }
 @media (max-width: 759px) { .divamt { display: none; } .divamt + .divchart { margin-top: 12px; } } /* 휴대폰은 칸이 좁아 금액 줄을 숨기고, 막대를 눌러 아래 상세로 봄 */
 .divchart.pick div { cursor: pointer; }
 .divchart div.sel { outline: 2px solid var(--text); outline-offset: 2px; }
