@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="app.css?v=202701021304">
+<link rel="stylesheet" href="app.css?v=202701021319">
 </head>
 <body>
 <header>
@@ -288,6 +288,11 @@
       <div class="field"><label id="hManualLabel">현재가 직접 입력 (선택)</label><input id="hManual" type="number" step="any" min="0" placeholder="비우면 자동"></div>
     </div>
     <div class="field"><label>배당 지급 월</label><div class="months" id="hMonths"></div></div>
+    <div class="row">
+      <div class="field"><label>분배 기준일</label>
+        <select id="hRule"><option value="end">매월 말일 (대부분)</option><option value="mid">매월 15일 (월중 분배)</option></select></div>
+      <div class="field"><label>처음 산 날 <span class="muted">(매수 기록이 없을 때)</span></label><input id="hSince" type="date"></div>
+    </div>
     <div class="field"><label>메모</label><input id="hMemo" autocomplete="off"></div>
     <div class="actions">
       <button type="button" id="holdingDelete" class="danger">삭제</button>
@@ -299,7 +304,7 @@
 </dialog>
 
 <div id="toast"></div>
-<script type="module" src="app.js?v=202701021304"></script>
+<script type="module" src="app.js?v=202701021319"></script>
 <script>
 (()=>{const b=document.getElementById("sysBtn"),m=document.getElementById("sysMenu");if(!b||!m)return;
 const set=o=>{m.hidden=!o;b.setAttribute("aria-expanded",String(o));if(o)(m.querySelector("[aria-current]")||m.querySelector("a")).focus()};

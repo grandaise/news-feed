@@ -265,14 +265,16 @@ function tradesToLots(trades, before = null) {
     .map((a) => ({ account: a.account, qty: +a.qty.toFixed(6), avg: a.noPrice ? null : +(a.cost / a.qty).toFixed(4) }));
 }
 // 그날(배당락일) 아침에 갖고 있던 수량. 매수 기록이 없으면 지금 수량
+// 매수 기록이 없고 '처음 산 날'(h.since)이 있으면, 그날 이후의 배당락일부터 보유한 것으로 봄
 function qtyAt(h, day) {
-  if (!h.trades?.length) return +h.qty || 0;
+  if (!h.trades?.length) return h.since && day <= h.since ? 0 : +h.qty || 0;
   return tradesToLots(h.trades, day).reduce((s, l) => s + l.qty, 0);
 }
 
 // ---------- 배당 일정(지급 월별) ----------
 // 지급 월 = 종목 창의 '배당 지급 월'. 배당락일은 규칙으로 추정하고, 종목 창에서 직접 고칠 수 있음(h.divs[YYYY-MM].ex)
-//   국내·기타: 지급 전달 마지막 영업일이 기준일 → 그 전 영업일이 배당락일 (월배당 ETF 규칙)
+//   국내·기타: 지급 전달 마지막 영업일이 기준일 → 그 전 영업일이 배당락일 (월말 분배 ETF 규칙)
+//   '매월 15일' 분배(h.recordRule="mid"): 그 달 15일(휴일이면 직전 영업일) 기준일 → 전 영업일 배당락, 같은 달 지급
 //   해외: Yahoo 배당락 기록(없으면 1년 전 기록 + 364일)에서 그 달 지급분을 찾고, 없으면 국내 규칙
 // 금액 = 배당락일 보유 수량 × (연간 주당 배당금 ÷ 지급 횟수) × 환율.  입금액을 넣었으면(h.divs[..].actual) 그 금액
 function defaultExDate(h, y, m) {
@@ -282,6 +284,12 @@ function defaultExDate(h, y, m) {
     const cands = [...hist.map((x) => x.d), ...hist.map((x) => addDays(x.d, 364))];
     const hit = cands.find((d) => addDays(d, 7).slice(0, 7) === ym) || cands.find((d) => d.slice(0, 7) === ym);
     if (hit) return hit;
+  }
+  // 월중 분배(매월 15일 기준일, 휴일이면 직전 영업일): 같은 달에 지급
+  if (h.recordRule === "mid") {
+    let rec = `${y}-${pad2(m)}-15`;
+    while (!isBizDay(rec)) rec = addDays(rec, -1);
+    return addBiz(rec, -1);
   }
   const pm = m === 1 ? 12 : m - 1, py = m === 1 ? y - 1 : y;
   return addBiz(lastBiz(py, pm), -1);
@@ -297,9 +305,9 @@ function divEvents(h, fx, y) {
   return months.map((m) => {
     const ym = `${y}-${pad2(m)}`, rec = h.divs?.[ym] || {};
     const ex = rec.ex || defaultExDate(h, y, m);
-    const qty = qtyAt(h, ex);
+    const qty = rec.qty != null && rec.qty !== "" ? +rec.qty : qtyAt(h, ex); // 배당락일 수량을 기록해 두었으면 그 값
     const est = fx ? qty * per * fx : 0;
-    return { ym, m, ex, qty, est, actual: rec.actual != null && rec.actual !== "" ? +rec.actual : null, exEdited: !!rec.ex };
+    return { ym, m, ex, qty, est, actual: rec.actual != null && rec.actual !== "" ? +rec.actual : null, exEdited: !!rec.ex, qtyRec: rec.qty != null };
   });
 }
 
@@ -460,6 +468,13 @@ function divMap() {
         const dt = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + k, 1));
         const y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1;
         if (!h.divMonths.includes(m)) continue;
+        if (h.recordRule === "mid") {
+          // 매월 15일 기준 분배: 지급 월 = 기준일이 있는 달
+          const ex = h.divs?.[`${y}-${pad2(m)}`]?.ex || defaultExDate(h, y, m), pay = addBiz(addBiz(ex, 1), 2);
+          if (ex >= from && ex <= to) add(ex, { title: `${r.name} 배당락`, location: `예상 · 15일 기준 분배 · 전날까지 보유 · ${w(per)}` });
+          if (pay >= from && pay <= to) add(pay, { title: `${r.name} 분배금 지급`, location: `예상 · ${w(per)}` });
+          continue;
+        }
         const rec = lastBiz(y, m), ex = addBiz(rec, -1);
         const pay = addBiz(addDays(`${m === 12 ? y + 1 : y}-${pad2(m === 12 ? 1 : m + 1)}-01`, -1), 2);
         if (ex >= from && ex <= to) add(ex, { title: `${r.name} 배당락`, location: `예상 · 기준일 ${+rec.slice(5, 7)}/${+rec.slice(8)} 전 영업일까지 보유${etf ? "" : " · 지급은 보통 1~2개월 뒤"} · ${w(per)}` });
@@ -1332,6 +1347,8 @@ function openHolding(id = null) {
   $("#hDps").value = h.dps ? +(h.dps * k).toFixed(4) : "";
   $("#hManual").value = h.manualPrice ? +(h.manualPrice * k).toFixed(4) : "";
   $("#hMemo").value = h.memo || "";
+  $("#hRule").value = h.recordRule === "mid" ? "mid" : "end";
+  $("#hSince").value = h.since || "";
   $("#hMonths").innerHTML = Array.from({ length: 12 }, (_, i) =>
     `<label><input type="checkbox" value="${i + 1}" ${(h.divMonths || []).includes(i + 1) ? "checked" : ""}>${i + 1}월</label>`).join("");
   $("#hLots").innerHTML = (h.lots || []).map(lotRowHtml).join("");
@@ -1424,7 +1441,7 @@ function renderDivLog() {
   $("#hDivLog").innerHTML = evs.map((e) => `<div class="dl-row${e.actual != null ? " done" : ""}" data-ym="${e.ym}">
       <span class="m">${+e.ym.slice(2, 4)}.${+e.ym.slice(5)}월</span>
       <span class="sub">${e.ex ? `배당락 <input type="date" class="dl-ex" value="${e.ex}" aria-label="${e.ym} 배당락일">` : ""}
-        ${e.qty != null ? `<span>보유 ${fmtNum(e.qty)}${unit}</span>` : ""}
+        ${e.qty != null ? `<span>보유 ${fmtNum(e.qty)}${unit}${e.qtyRec ? " (기록)" : ""}</span>` : ""}
         ${e.est != null ? `<span class="est">예상 ${won(e.est)}원</span>` : ""}</span>
       <input class="act" type="number" step="any" min="0" inputmode="numeric" placeholder="입금액" value="${e.actual ?? ""}" aria-label="${e.ym} 실제 입금액(원)">
     </div>`).join("");
@@ -1447,6 +1464,7 @@ $("#hDivLog").addEventListener("change", (e) => {
 });
 ["#hDps", "#hQty"].forEach((sel) => $(sel).addEventListener("input", () => renderDivLog()));
 $("#hMonths").addEventListener("change", () => renderDivLog());
+["#hRule", "#hSince"].forEach((sel) => $(sel).addEventListener("change", () => renderDivLog()));
 $("#hAvgCur").addEventListener("change", () => renderTrades());
 
 // ---------- 계좌별 보유 (연금저축·ISA 등) ----------
@@ -1633,6 +1651,8 @@ function formHolding(preview = false) {
     divMonths: $$("#hMonths input:checked").map((c) => +c.value),
     manualPrice: +$("#hManual").value || null,
     memo: $("#hMemo").value.trim(),
+    ...($("#hRule").value === "mid" && { recordRule: "mid" }),
+    ...($("#hSince").value && { since: $("#hSince").value }),
   };
   const trades = type === "etc" ? [] : dlgTrades;
   if (trades.length) {
