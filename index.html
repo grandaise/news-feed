@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="app.css?v=202612301336">
+<link rel="stylesheet" href="app.css?v=202701021239">
 </head>
 <body>
 <header>
@@ -265,6 +265,23 @@
       <div><button type="button" id="addLot" class="sm">＋ 계좌 추가</button></div>
       <datalist id="accList"><option>일반</option><option>연금저축</option><option>ISA</option><option>IRP</option></datalist>
     </div>
+    <div class="field" id="hTradesField">
+      <label>매수 기록 <span class="muted">(살 때·팔 때마다 한 줄 — 수량·평단가·계좌별 보유가 자동 계산됩니다)</span></label>
+      <div id="hTrades" class="trades"></div>
+      <div class="trade-add">
+        <input id="tDate" type="date" aria-label="날짜">
+        <select id="tSide" aria-label="매수·매도"><option value="buy">매수</option><option value="sell">매도</option></select>
+        <input id="tAcc" list="accList" placeholder="계좌 (예: 일반)" aria-label="계좌">
+        <input id="tQty" type="number" step="any" min="0" placeholder="수량" aria-label="수량">
+        <input id="tPrice" type="number" step="any" min="0" placeholder="가격" aria-label="가격">
+        <button type="button" id="addTrade" class="sm">＋ 기록 추가</button>
+      </div>
+      <p class="help" id="tHelp"></p>
+    </div>
+    <div class="field" id="hDivLogField">
+      <label>배당 기록 <span class="muted">(배당락일에 갖고 있던 수량으로 예상 · 입금액을 넣으면 그 금액으로)</span></label>
+      <div id="hDivLog" class="divlog"></div>
+    </div>
     <div class="row">
       <div class="field"><label id="hDpsLabel">연간 주당 배당금 (원)</label><input id="hDps" type="number" step="any" min="0" placeholder="없으면 비움"></div>
       <div class="field"><label id="hManualLabel">현재가 직접 입력 (선택)</label><input id="hManual" type="number" step="any" min="0" placeholder="비우면 자동"></div>
@@ -281,7 +298,7 @@
 </dialog>
 
 <div id="toast"></div>
-<script type="module" src="app.js?v=202612301336"></script>
+<script type="module" src="app.js?v=202701021239"></script>
 <script>
 (()=>{const b=document.getElementById("sysBtn"),m=document.getElementById("sysMenu");if(!b||!m)return;
 const set=o=>{m.hidden=!o;b.setAttribute("aria-expanded",String(o));if(o)(m.querySelector("[aria-current]")||m.querySelector("a")).focus()};

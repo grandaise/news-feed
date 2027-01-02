@@ -177,6 +177,10 @@ main { padding: clamp(16px, 2.4vw, 32px) var(--gutter) 64px; max-width: 1600px; 
 .divchart div { flex: 1; background: var(--fill); border-radius: 980px; min-height: 6px; transition: height .6s cubic-bezier(.2, .8, .2, 1); }
 .divchart div.past { background: color-mix(in srgb, var(--green) 45%, transparent); }
 .divchart div.now { background: var(--green); }
+.divchart div.act { background: var(--green); }
+.divlegend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: var(--faint); margin-top: 8px; }
+.divlegend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--fill); vertical-align: -1px; margin-right: 4px; }
+.divlegend i.past { background: color-mix(in srgb, var(--green) 45%, transparent); }
 .divlbl { display: flex; gap: clamp(3px, .6vw, 8px); font-size: 11px; color: var(--faint); margin-top: 6px; }
 .divlbl span { flex: 1; text-align: center; }
 .divlbl span.now { color: var(--text); font-weight: 600; }
@@ -312,6 +316,26 @@ button.link { background: none; border: 0; padding: 4px 0; color: var(--accent);
 #connect.attention { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: 12px; }
 .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
 .months { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+/* 매수 기록 · 배당 기록 (종목 창) */
+.trades { display: grid; }
+.trade { display: grid; grid-template-columns: 74px minmax(0,1fr) auto 28px; gap: 8px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13px; font-variant-numeric: tabular-nums; }
+.trade:first-child { border-top: 0; }
+.trade .d { color: var(--faint); font-size: 12px; }
+.trade .acc { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trade .sell { color: var(--down); }
+.trade button { padding: 0; width: 28px; height: 28px; border-radius: 50%; }
+.trade-add { display: grid; grid-template-columns: 1.3fr .9fr 1fr 1fr 1fr auto; gap: 6px; margin-top: 6px; }
+.trade-add > * { min-width: 0; }
+@media (max-width: 759px) { .trade-add { grid-template-columns: 1.5fr 1fr 1fr; } .trade-add #addTrade { grid-column: 1 / -1; } }
+.divlog { display: grid; }
+.dl-row { display: grid; grid-template-columns: 52px minmax(0,1fr) 96px; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; font-variant-numeric: tabular-nums; }
+.dl-row:first-child { border-top: 0; }
+.dl-row .m { font-weight: 600; }
+.dl-row .sub { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; color: var(--faint); font-size: 12px; }
+.dl-row .sub input[type=date] { width: auto; padding: 2px 6px; font-size: 12px; min-height: 0; height: 26px; }
+.dl-row .est { color: var(--text); }
+.dl-row input.act { text-align: right; padding: 6px 8px; font-size: 13px; }
+.dl-row.done input.act { color: var(--green); font-weight: 600; }
 .months label { font-size: 12px; display: flex; align-items: center; gap: 4px; justify-content: center; background: var(--fill-2); border-radius: 10px; padding: 7px 0; white-space: nowrap; cursor: pointer; }
 .lots-edit { display: grid; gap: 6px; margin-bottom: 6px; }
 .lots-edit .row input { width: 100%; }

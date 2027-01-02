@@ -240,6 +240,69 @@ const TYPE = {
 };
 const priceKey = (h) => `${h.type}:${h.type === "coin" ? h.symbol.toUpperCase() : h.symbol}`;
 
+// ---------- 매수 기록 (trades) ----------
+// h.trades = [{ id, date: "YYYY-MM-DD" | ""(기존 보유), side: "buy"|"sell", qty, price, account }]
+// 계좌별 이동평균: 매수는 평단가를 다시 계산, 매도는 수량만 줄임(증권사와 같은 방식)
+// before: 이 날짜 '전'까지의 기록만 (배당락일에 갖고 있던 수량 = 배당락일 전날까지 산 수량)
+const tradeSort = (a, b) => (a.date || "").localeCompare(b.date || "");
+function tradesToLots(trades, before = null) {
+  const acc = new Map();
+  for (const t of [...(trades || [])].sort(tradeSort)) {
+    if (before && t.date && t.date >= before) continue;
+    const k = (t.account || "").trim() || "일반";
+    const a = acc.get(k) || { account: k, qty: 0, cost: 0, noPrice: false };
+    const q = +t.qty || 0;
+    if (t.side === "sell") {
+      const avg = a.qty ? a.cost / a.qty : 0;
+      a.qty = Math.max(0, a.qty - q); a.cost = avg * a.qty;
+    } else {
+      a.qty += q; a.cost += q * (+t.price || 0);
+      if (!(+t.price)) a.noPrice = true;
+    }
+    acc.set(k, a);
+  }
+  return [...acc.values()].filter((a) => a.qty > 1e-9)
+    .map((a) => ({ account: a.account, qty: +a.qty.toFixed(6), avg: a.noPrice ? null : +(a.cost / a.qty).toFixed(4) }));
+}
+// 그날(배당락일) 아침에 갖고 있던 수량. 매수 기록이 없으면 지금 수량
+function qtyAt(h, day) {
+  if (!h.trades?.length) return +h.qty || 0;
+  return tradesToLots(h.trades, day).reduce((s, l) => s + l.qty, 0);
+}
+
+// ---------- 배당 일정(지급 월별) ----------
+// 지급 월 = 종목 창의 '배당 지급 월'. 배당락일은 규칙으로 추정하고, 종목 창에서 직접 고칠 수 있음(h.divs[YYYY-MM].ex)
+//   국내·기타: 지급 전달 마지막 영업일이 기준일 → 그 전 영업일이 배당락일 (월배당 ETF 규칙)
+//   해외: Yahoo 배당락 기록(없으면 1년 전 기록 + 364일)에서 그 달 지급분을 찾고, 없으면 국내 규칙
+// 금액 = 배당락일 보유 수량 × (연간 주당 배당금 ÷ 지급 횟수) × 환율.  입금액을 넣었으면(h.divs[..].actual) 그 금액
+function defaultExDate(h, y, m) {
+  const ym = `${y}-${pad2(m)}`;
+  if (h.type === "us") {
+    const hist = state.prices.divs?.[(h.symbol || "").toUpperCase()] || [];
+    const cands = [...hist.map((x) => x.d), ...hist.map((x) => addDays(x.d, 364))];
+    const hit = cands.find((d) => addDays(d, 7).slice(0, 7) === ym) || cands.find((d) => d.slice(0, 7) === ym);
+    if (hit) return hit;
+  }
+  const pm = m === 1 ? 12 : m - 1, py = m === 1 ? y - 1 : y;
+  return addBiz(lastBiz(py, pm), -1);
+}
+function divEvents(h, fx, y) {
+  const months = (h.divMonths || []).filter((m) => m >= 1 && m <= 12);
+  if (!months.length || !(+h.dps > 0)) {
+    // 배당금을 안 넣었어도 입금액 기록이 있으면 그것만 보여 줌
+    return Object.entries(h.divs || {}).filter(([ym, v]) => ym.startsWith(`${y}-`) && v?.actual != null)
+      .map(([ym, v]) => ({ ym, m: +ym.slice(5), ex: v.ex || null, qty: null, est: null, actual: +v.actual }));
+  }
+  const per = +h.dps / months.length;
+  return months.map((m) => {
+    const ym = `${y}-${pad2(m)}`, rec = h.divs?.[ym] || {};
+    const ex = rec.ex || defaultExDate(h, y, m);
+    const qty = qtyAt(h, ex);
+    const est = fx ? qty * per * fx : 0;
+    return { ym, m, ex, qty, est, actual: rec.actual != null && rec.actual !== "" ? +rec.actual : null, exEdited: !!rec.ex };
+  });
+}
+
 function calc(h) {
   const fx = h.type === "us" ? state.prices.fx?.USD || null : 1;
   const p = state.prices.prices?.[priceKey(h)];
@@ -276,16 +339,19 @@ function portfolio() {
     groups[g] = groups[g] || { value: 0, color: TYPE[r.h.type].color };
     groups[g].value += r.value;
   }
-  const monthly = Array(12).fill(0);
+  // 올해 월별 배당: 입금액을 넣은 달은 실제 금액, 나머지는 배당락일 보유 수량으로 계산한 예상
+  const monthly = Array(12).fill(0), monthlyActual = Array(12).fill(false);
+  const y = +today().slice(0, 4);
   for (const r of rows) {
-    const ms = r.h.divMonths || [];
-    if (!r.annualDiv || !ms.length) continue;
-    for (const m of ms) monthly[m - 1] += r.annualDiv / ms.length;
+    for (const ev of divEvents(r.h, r.fx, y)) {
+      monthly[ev.m - 1] += ev.actual ?? ev.est ?? 0;
+      if (ev.actual != null) monthlyActual[ev.m - 1] = true;
+    }
   }
   return {
     rows, cost, value, pnl: pricedValue - cost, rate: cost ? ((pricedValue - cost) / cost) * 100 : 0,
     annualDiv: rows.reduce((s, r) => s + r.annualDiv, 0),
-    groups, monthly, missing: rows.length - valued.length,
+    groups, monthly, monthlyActual, missing: rows.length - valued.length,
     noAvg: rows.filter((r) => !(+r.h.avg)).length,
   };
 }
@@ -335,10 +401,13 @@ function divChartHtml(pf) {
   const max = Math.max(...pf.monthly);
   if (!max) return `<div class="empty">종목에 배당금과 지급 월을 넣으면 월별 예상이 표시됩니다.</div>`;
   const nowM = +today().slice(5, 7);
+  const got = pf.monthly.slice(0, nowM - 1).reduce((a, b) => a + b, 0);
+  const left = pf.monthly.slice(nowM - 1).reduce((a, b) => a + b, 0);
   return `<div class="divchart">${pf.monthly.map((v, i) =>
-      `<div class="${i + 1 === nowM ? "now" : i + 1 < nowM ? "past" : ""}" style="height:${Math.max(6, (v / max) * 120)}px" title="${i + 1}월 ${won(v)}원"></div>`).join("")}</div>
+      `<div class="${i + 1 === nowM ? "now" : i + 1 < nowM ? "past" : ""}${pf.monthlyActual[i] ? " act" : ""}" style="height:${Math.max(6, (v / max) * 120)}px" title="${i + 1}월 ${won(v)}원${pf.monthlyActual[i] ? " (입금액 포함)" : " (예상)"}"></div>`).join("")}</div>
     <div class="divlbl">${pf.monthly.map((_, i) => `<span class="${i + 1 === nowM ? "now" : ""}">${i + 1}</span>`).join("")}</div>
-    <p class="muted sm" style="margin:8px 0 0">이번 달 ${won(pf.monthly[nowM - 1])}원 · 연간 ${won(pf.annualDiv)}원 (세전)</p>`;
+    <div class="divlegend"><span><i class="past"></i>지난달까지 (배당락일 수량·입금액)</span><span><i></i>앞으로 (예상)</span></div>
+    <p class="muted sm" style="margin:8px 0 0">올해 받은 배당 ${won(got)}원 · 남은 예상 ${won(left)}원 · 연간 ${won(pf.annualDiv)}원 (세전, 지금 수량 기준)</p>`;
 }
 
 // 내 일정 + 구글 캘린더 일정 (여러 날 일정은 기간 내 매일 표시)
@@ -1206,6 +1275,7 @@ function syncHoldingForm() {
   $("#hManualLabel").textContent = t === "etc" ? "현재 평가액 (원)" : `현재가 직접 입력 (${cur}, 선택)`;
   $("#hManual").required = t === "etc";
   $("#hLotsField").hidden = t === "etc";
+  if ($("#holdingDlg").open) renderTrades();
 }
 
 let editingId = null;
@@ -1229,10 +1299,106 @@ function openHolding(id = null) {
     `<label><input type="checkbox" value="${i + 1}" ${(h.divMonths || []).includes(i + 1) ? "checked" : ""}>${i + 1}월</label>`).join("");
   $("#hLots").innerHTML = (h.lots || []).map(lotRowHtml).join("");
   $("#holdingDelete").hidden = !id;
+  dlgTrades = JSON.parse(JSON.stringify(h.trades || []));
+  dlgDivs = JSON.parse(JSON.stringify(h.divs || {}));
+  $("#tDate").value = today(); $("#tSide").value = "buy"; $("#tAcc").value = ""; $("#tQty").value = ""; $("#tPrice").value = "";
   syncHoldingForm();
   syncLots();
+  renderTrades();
   $("#holdingDlg").showModal();
 }
+
+// ---------- 매수 기록 · 배당 기록 (종목 창) ----------
+let dlgTrades = [], dlgDivs = {};
+// 기타 자산(예금 등)은 매수 기록 없이 총액으로 관리
+const tradesOn = () => $("#hType").value !== "etc";
+function priceUnit() {
+  const t = $("#hType").value;
+  return t === "us" ? ($("#hAvgCur").value === "KRW" ? "원" : "달러") : t === "gold" ? "원/g" : "원";
+}
+function renderTrades() {
+  const on = tradesOn();
+  $("#hTradesField").hidden = !on;
+  const has = on && dlgTrades.length > 0;
+  $("#tPrice").placeholder = `가격 (${priceUnit()})`;
+  if (has) {
+    // 기록이 있으면 수량·평단가·계좌별 보유는 기록에서 계산
+    const lots = tradesToLots(dlgTrades), t = lotTotals(lots);
+    $("#hQty").value = t.qty ? +t.qty.toFixed(6) : "";
+    $("#hAvg").value = t.avg ? +t.avg.toFixed(4) : "";
+    $("#hQty").readOnly = $("#hAvg").readOnly = true;
+    $("#hLotsField").hidden = true;
+  } else {
+    $("#hLotsField").hidden = !on;
+    syncLots();
+    if (!$$("#hLots .lot").length) $("#hQty").readOnly = $("#hAvg").readOnly = false;
+  }
+  const money = (v) => (v ? `${fmtNum(+v, priceUnit() === "달러" ? 2 : 0)}${priceUnit() === "달러" ? "$" : "원"}` : "가격 없음");
+  $("#hTrades").innerHTML = [...dlgTrades].sort(tradeSort).map((t) => `<div class="trade">
+      <span class="d">${t.date ? `${t.date.slice(2).replace(/-/g, ".")}` : "기존 보유"}</span>
+      <span class="acc">${t.side === "sell" ? '<span class="sell">매도</span>' : "매수"} · ${esc((t.account || "").trim() || "일반")}</span>
+      <span>${fmtNum(+t.qty)} @ ${money(t.price)}</span>
+      <button type="button" class="tr-del" data-trade="${esc(t.id)}" aria-label="이 기록 삭제">×</button></div>`).join("");
+  $("#tHelp").textContent = has
+    ? "수량·평단가는 기록에서 자동 계산됩니다. '기존 보유'는 기록을 시작하기 전부터 갖고 있던 수량이에요."
+    : on ? "처음 기록을 추가하면 지금 수량·평단가(계좌별 보유 포함)가 '기존 보유'로 옮겨진 뒤 새 기록이 더해집니다." : "";
+  renderDivLog();
+}
+$("#addTrade").addEventListener("click", () => {
+  const date = $("#tDate").value || today(), side = $("#tSide").value;
+  const qty = +$("#tQty").value, price = +$("#tPrice").value || null;
+  const account = $("#tAcc").value.trim() || "일반";
+  if (!(qty > 0)) return toast("수량을 넣어 주세요.");
+  if (!dlgTrades.length) {
+    // 기록을 처음 시작: 지금 보유분을 '기존 보유'로 옮김
+    const lots = readLots();
+    const base = lots.length ? lots : +$("#hQty").value > 0 ? [{ account: "일반", qty: +$("#hQty").value, avg: +$("#hAvg").value || null }] : [];
+    dlgTrades = base.map((l) => ({ id: uid(), date: "", side: "buy", qty: l.qty, price: l.avg, account: l.account }));
+  }
+  if (side === "sell") {
+    const held = tradesToLots(dlgTrades).find((l) => l.account === account)?.qty || 0;
+    if (qty > held + 1e-9) return toast(`${account} 계좌에 ${fmtNum(held)}만큼만 있어요.`);
+  }
+  dlgTrades.push({ id: uid(), date, side, qty, price, account });
+  $("#tQty").value = ""; $("#tPrice").value = "";
+  renderTrades();
+});
+$("#hTrades").addEventListener("click", (e) => {
+  const b = e.target.closest(".tr-del");
+  if (!b) return;
+  dlgTrades = dlgTrades.filter((t) => t.id !== b.dataset.trade);
+  renderTrades();
+});
+// 지난 12개월 + 다음 2개월의 지급 예정/기록
+function renderDivLog() {
+  const h = formHolding(true);
+  const fx = h.type === "us" ? state.prices.fx?.USD || null : 1;
+  const y = +today().slice(0, 4), cutFrom = addDays(today(), -365).slice(0, 7), cutTo = addDays(today(), 62).slice(0, 7);
+  const evs = [...divEvents(h, fx, y - 1), ...divEvents(h, fx, y), ...divEvents(h, fx, y + 1)]
+    .filter((e) => e.ym >= cutFrom && e.ym <= cutTo).sort((a, b) => b.ym.localeCompare(a.ym));
+  $("#hDivLogField").hidden = !evs.length;
+  const unit = TYPE[h.type]?.unit || "";
+  $("#hDivLog").innerHTML = evs.map((e) => `<div class="dl-row${e.actual != null ? " done" : ""}" data-ym="${e.ym}">
+      <span class="m">${+e.ym.slice(2, 4)}.${+e.ym.slice(5)}월</span>
+      <span class="sub">${e.ex ? `배당락 <input type="date" class="dl-ex" value="${e.ex}" aria-label="${e.ym} 배당락일">` : ""}
+        ${e.qty != null ? `<span>보유 ${fmtNum(e.qty)}${unit}</span>` : ""}
+        ${e.est != null ? `<span class="est">예상 ${won(e.est)}원</span>` : ""}</span>
+      <input class="act" type="number" step="any" min="0" inputmode="numeric" placeholder="입금액" value="${e.actual ?? ""}" aria-label="${e.ym} 실제 입금액(원)">
+    </div>`).join("");
+}
+$("#hDivLog").addEventListener("change", (e) => {
+  const row = e.target.closest(".dl-row");
+  if (!row) return;
+  const ym = row.dataset.ym, rec = { ...(dlgDivs[ym] || {}) };
+  if (e.target.classList.contains("dl-ex")) rec.ex = e.target.value || undefined;
+  if (e.target.classList.contains("act")) rec.actual = e.target.value === "" ? undefined : +e.target.value;
+  for (const k of Object.keys(rec)) if (rec[k] === undefined) delete rec[k];
+  if (Object.keys(rec).length) dlgDivs[ym] = rec; else delete dlgDivs[ym];
+  renderDivLog();
+});
+["#hDps", "#hQty"].forEach((sel) => $(sel).addEventListener("input", () => renderDivLog()));
+$("#hMonths").addEventListener("change", () => renderDivLog());
+$("#hAvgCur").addEventListener("change", () => renderTrades());
 
 // ---------- 계좌별 보유 (연금저축·ISA 등) ----------
 function lotRowHtml(l = {}) {
@@ -1399,8 +1565,8 @@ $("#holdingDelete").addEventListener("click", () => {
   $("#holdingDlg").close();
   mutate("종목 삭제", (d) => { d.holdings = d.holdings.filter((x) => x.id !== id); });
 });
-$("#holdingForm").addEventListener("submit", (e) => {
-  e.preventDefault();
+// 종목 창 입력값 → 종목 데이터. preview=true면 검사 없이(배당 기록 미리 계산용)
+function formHolding(preview = false) {
   const type = $("#hType").value;
   let symbol = $("#hSymbol").value.trim();
   if (type === "kr") symbol = symbol.toUpperCase().replace(/[^0-9A-Z]/g, "");
@@ -1408,7 +1574,7 @@ $("#holdingForm").addEventListener("submit", (e) => {
   if (type === "gold") symbol = "gold";
   if (type === "etc") symbol = "";
   if (type === "kr" && /^\d{1,5}$/.test(symbol)) symbol = symbol.padStart(6, "0");
-  if (type === "kr" && !/^[0-9A-Z]{6}$/.test(symbol)) return toast("국내 종목 코드는 6자리입니다. (예: 005930, 0104N0)");
+  if (!preview && type === "kr" && !/^[0-9A-Z]{6}$/.test(symbol)) { toast("국내 종목 코드는 6자리입니다. (예: 005930, 0104N0)"); return null; }
   const h = {
     id: editingId || uid(), type, symbol,
     name: $("#hName").value.trim(),
@@ -1419,10 +1585,27 @@ $("#holdingForm").addEventListener("submit", (e) => {
     manualPrice: +$("#hManual").value || null,
     memo: $("#hMemo").value.trim(),
   };
-  const lots = type === "etc" ? [] : readLots();
-  if (lots.length) Object.assign(h, { lots }, lotTotals(lots));
-  if (!(h.qty > 0)) return toast("수량을 입력해 주세요.");
+  const trades = type === "etc" ? [] : dlgTrades;
+  if (trades.length) {
+    // 매수 기록이 있으면 수량·평단가·계좌별 보유를 기록에서 계산해 함께 저장 (수집기·알림은 이 값을 씀)
+    const lots = tradesToLots(trades);
+    h.trades = trades;
+    Object.assign(h, lotTotals(lots));
+    if (lots.length > 1 || (lots[0] && lots[0].account !== "일반")) h.lots = lots;
+  } else {
+    const lots = type === "etc" ? [] : readLots();
+    if (lots.length) Object.assign(h, { lots }, lotTotals(lots));
+  }
+  const divs = Object.fromEntries(Object.entries(dlgDivs).filter(([, v]) => v && Object.keys(v).length));
+  if (Object.keys(divs).length) h.divs = divs;
+  if (!preview && !(h.qty > 0)) { toast("수량을 입력해 주세요."); return null; }
   if (type === "etc" && h.qty) { h.avg /= h.qty; h.dps /= h.qty; if (h.manualPrice) h.manualPrice /= h.qty; }
+  return h;
+}
+$("#holdingForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const h = formHolding();
+  if (!h) return;
   $("#holdingDlg").close();
   const isNew = !editingId;
   mutate(`${isNew ? "종목 추가" : "종목 수정"}: ${h.name || h.symbol || "기타"}`, (d) => {
