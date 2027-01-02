@@ -325,6 +325,30 @@ function calc(h) {
   };
 }
 
+// 그 해 월별 배당 (입금액을 넣은 달은 실제 금액)
+function monthlyDivs(rows, y) {
+  const monthly = Array(12).fill(0), monthlyActual = Array(12).fill(false);
+  for (const r of rows) {
+    for (const ev of divEvents(r.h, r.fx, y)) {
+      monthly[ev.m - 1] += ev.actual ?? ev.est ?? 0;
+      if (ev.actual != null) monthlyActual[ev.m - 1] = true;
+    }
+  }
+  return { monthly, monthlyActual };
+}
+// 배당 내역을 볼 수 있는 해: 2026년(기록 시작)부터 올해까지 + 매수·배당 기록이 있는 해
+function divYears(holdings) {
+  const cur = +today().slice(0, 4), ys = new Set([cur]);
+  for (let y = 2026; y <= cur; y++) ys.add(y);
+  for (const h of holdings || []) {
+    for (const t of h.trades || []) if (t.date) ys.add(+t.date.slice(0, 4));
+    for (const k of Object.keys(h.divs || {})) ys.add(+k.slice(0, 4));
+  }
+  return [...ys].filter((y) => y >= 2000 && y <= cur + 1).sort((a, b) => a - b);
+}
+const yearChips = (years, sel, attr) => years.length > 1
+  ? `<div class="year-chips" role="group" aria-label="연도">${years.map((y) => `<button type="button" class="sm${y === sel ? " on" : ""}" ${attr}="${y}" aria-pressed="${y === sel}">${y}년</button>`).join("")}</div>` : "";
+
 function portfolio() {
   const rows = (state.priv?.holdings || []).map(calc);
   const valued = rows.filter((r) => r.value != null);
@@ -340,14 +364,7 @@ function portfolio() {
     groups[g].value += r.value;
   }
   // 올해 월별 배당: 입금액을 넣은 달은 실제 금액, 나머지는 배당락일 보유 수량으로 계산한 예상
-  const monthly = Array(12).fill(0), monthlyActual = Array(12).fill(false);
-  const y = +today().slice(0, 4);
-  for (const r of rows) {
-    for (const ev of divEvents(r.h, r.fx, y)) {
-      monthly[ev.m - 1] += ev.actual ?? ev.est ?? 0;
-      if (ev.actual != null) monthlyActual[ev.m - 1] = true;
-    }
-  }
+  const { monthly, monthlyActual } = monthlyDivs(rows, +today().slice(0, 4));
   return {
     rows, cost, value, pnl: pricedValue - cost, rate: cost ? ((pricedValue - cost) / cost) * 100 : 0,
     annualDiv: rows.reduce((s, r) => s + r.annualDiv, 0),
@@ -397,17 +414,24 @@ function allocHtml(pf) {
       `<div><span><span class="sw" style="background:${g.color}"></span>${esc(name)}</span><span>${won(g.value)}원 · ${((g.value / pf.value) * 100).toFixed(1)}%</span></div>`).join("")}</div>`;
 }
 
-function divChartHtml(pf) {
-  const max = Math.max(...pf.monthly);
-  if (!max) return `<div class="empty">종목에 배당금과 지급 월을 넣으면 월별 예상이 표시됩니다.</div>`;
-  const nowM = +today().slice(5, 7);
-  const got = pf.monthly.slice(0, nowM - 1).reduce((a, b) => a + b, 0);
-  const left = pf.monthly.slice(nowM - 1).reduce((a, b) => a + b, 0);
-  return `<div class="divchart">${pf.monthly.map((v, i) =>
-      `<div class="${i + 1 === nowM ? "now" : i + 1 < nowM ? "past" : ""}${pf.monthlyActual[i] ? " act" : ""}" style="height:${Math.max(6, (v / max) * 120)}px" title="${i + 1}월 ${won(v)}원${pf.monthlyActual[i] ? " (입금액 포함)" : " (예상)"}"></div>`).join("")}</div>
-    <div class="divlbl">${pf.monthly.map((_, i) => `<span class="${i + 1 === nowM ? "now" : ""}">${i + 1}</span>`).join("")}</div>
-    <div class="divlegend"><span><i class="past"></i>지난달까지 (배당락일 수량·입금액)</span><span><i></i>앞으로 (예상)</span></div>
-    <p class="muted sm" style="margin:8px 0 0">올해 받은 배당 ${won(got)}원 · 남은 예상 ${won(left)}원 · 연간 ${won(pf.annualDiv)}원 (세전, 지금 수량 기준)</p>`;
+function divChartHtml(pf, year = +today().slice(0, 4)) {
+  const cur = +today().slice(0, 4);
+  const { monthly, monthlyActual } = year === cur ? pf : monthlyDivs(pf.rows, year);
+  const max = Math.max(...monthly);
+  if (!max) return `<div class="empty">${year === cur ? "종목에 배당금과 지급 월을 넣으면 월별 예상이 표시됩니다." : `${year}년 배당 내역이 없습니다.`}</div>`;
+  // 지난해는 12달 모두 지난 달, 올해는 이번 달 기준
+  const nowM = year < cur ? 13 : year > cur ? 0 : +today().slice(5, 7);
+  const got = monthly.slice(0, Math.max(0, nowM - 1)).reduce((a, b) => a + b, 0);
+  const left = monthly.slice(Math.max(0, nowM - 1)).reduce((a, b) => a + b, 0);
+  const sum = year < cur
+    ? `${year}년 받은 배당 ${won(got)}원 (세전, 배당락일 보유 수량·입금액 기준)`
+    : year > cur ? `${year}년 예상 ${won(left)}원 (세전, 지금 수량 기준)`
+    : `올해 받은 배당 ${won(got)}원 · 남은 예상 ${won(left)}원 · 연간 ${won(pf.annualDiv)}원 (세전, 지금 수량 기준)`;
+  return `<div class="divchart">${monthly.map((v, i) =>
+      `<div class="${i + 1 === nowM ? "now" : i + 1 < nowM ? "past" : ""}${monthlyActual[i] ? " act" : ""}" style="height:${Math.max(6, (v / max) * 120)}px" title="${year}년 ${i + 1}월 ${won(v)}원${monthlyActual[i] ? " (입금액 포함)" : i + 1 < nowM ? "" : " (예상)"}"></div>`).join("")}</div>
+    <div class="divlbl">${monthly.map((_, i) => `<span class="${i + 1 === nowM ? "now" : ""}">${i + 1}</span>`).join("")}</div>
+    ${year > cur ? "" : `<div class="divlegend"><span><i class="past"></i>지난달까지 (배당락일 수량·입금액)</span>${year === cur ? "<span><i></i>앞으로 (예상)</span>" : ""}</div>`}
+    <p class="muted sm" style="margin:8px 0 0">${sum}</p>`;
 }
 
 // 내 일정 + 구글 캘린더 일정 (여러 날 일정은 기간 내 매일 표시)
@@ -1031,6 +1055,19 @@ $("#holdings").addEventListener("click", (e) => {
   setHoldSort(key, key === cur && store.get("holdDir", "desc") === "desc" ? "asc" : "desc");
 });
 
+function renderInvDiv(pf = portfolio()) {
+  const years = divYears(state.priv?.holdings), cur = +today().slice(0, 4);
+  let y = +store.get("divYear", cur);
+  if (!years.includes(y)) y = cur;
+  $("#invDiv").innerHTML = `<div class="card-head"><h3>월별 배당</h3>${yearChips(years, y, "data-div-year")}</div>${divChartHtml(pf, y)}`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-div-year]");
+  if (!b) return;
+  store.set("divYear", b.dataset.divYear);
+  renderInvDiv();
+});
+
 function renderInvest() {
   const pf = portfolio();
   $("#aptBox").innerHTML = aptCard();
@@ -1082,7 +1119,7 @@ function renderInvest() {
   if (pf.noAvg) $("#priceTime").textContent += ` · 평단가 미입력 ${pf.noAvg}개는 손익 계산에서 제외 (눌러서 입력)`;
 
   $("#invAlloc").innerHTML = `<div class="card-head"><h3>자산 배분</h3></div>${allocHtml(pf)}`;
-  $("#invDiv").innerHTML = `<div class="card-head"><h3>월별 배당 예상</h3></div>${divChartHtml(pf)}`;
+  renderInvDiv(pf);
 }
 
 // ---------- 전체 렌더 ----------
@@ -1301,6 +1338,7 @@ function openHolding(id = null) {
   $("#holdingDelete").hidden = !id;
   dlgTrades = JSON.parse(JSON.stringify(h.trades || []));
   dlgDivs = JSON.parse(JSON.stringify(h.divs || {}));
+  dlgDivYear = null;
   $("#tDate").value = today(); $("#tSide").value = "buy"; $("#tAcc").value = ""; $("#tQty").value = ""; $("#tPrice").value = "";
   syncHoldingForm();
   syncLots();
@@ -1369,14 +1407,19 @@ $("#hTrades").addEventListener("click", (e) => {
   dlgTrades = dlgTrades.filter((t) => t.id !== b.dataset.trade);
   renderTrades();
 });
-// 지난 12개월 + 다음 2개월의 지급 예정/기록
+// 고른 해의 지급 월별 기록 (기본: 올해)
+let dlgDivYear = null;
 function renderDivLog() {
   const h = formHolding(true);
   const fx = h.type === "us" ? state.prices.fx?.USD || null : 1;
-  const y = +today().slice(0, 4), cutFrom = addDays(today(), -365).slice(0, 7), cutTo = addDays(today(), 62).slice(0, 7);
-  const evs = [...divEvents(h, fx, y - 1), ...divEvents(h, fx, y), ...divEvents(h, fx, y + 1)]
-    .filter((e) => e.ym >= cutFrom && e.ym <= cutTo).sort((a, b) => b.ym.localeCompare(a.ym));
-  $("#hDivLogField").hidden = !evs.length;
+  const cur = +today().slice(0, 4);
+  const years = divYears([h]);
+  if (!dlgDivYear || !years.includes(dlgDivYear)) dlgDivYear = cur;
+  const evs = divEvents(h, fx, dlgDivYear).sort((a, b) => b.ym.localeCompare(a.ym));
+  const anyYear = years.some((y) => divEvents(h, fx, y).length);
+  $("#hDivLogField").hidden = !anyYear;
+  $("#hDivYears").innerHTML = yearChips(years, dlgDivYear, "data-dlg-year");
+  if (!evs.length) { $("#hDivLog").innerHTML = `<div class="muted sm" style="padding:8px 0">${dlgDivYear}년 배당 내역이 없습니다.</div>`; return; }
   const unit = TYPE[h.type]?.unit || "";
   $("#hDivLog").innerHTML = evs.map((e) => `<div class="dl-row${e.actual != null ? " done" : ""}" data-ym="${e.ym}">
       <span class="m">${+e.ym.slice(2, 4)}.${+e.ym.slice(5)}월</span>
@@ -1386,6 +1429,12 @@ function renderDivLog() {
       <input class="act" type="number" step="any" min="0" inputmode="numeric" placeholder="입금액" value="${e.actual ?? ""}" aria-label="${e.ym} 실제 입금액(원)">
     </div>`).join("");
 }
+$("#hDivYears").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-dlg-year]");
+  if (!b) return;
+  dlgDivYear = +b.dataset.dlgYear;
+  renderDivLog();
+});
 $("#hDivLog").addEventListener("change", (e) => {
   const row = e.target.closest(".dl-row");
   if (!row) return;

@@ -328,6 +328,10 @@ button.link { background: none; border: 0; padding: 4px 0; color: var(--accent);
 .trade-add > * { min-width: 0; }
 @media (max-width: 759px) { .trade-add { grid-template-columns: 1.5fr 1fr 1fr; } .trade-add #addTrade { grid-column: 1 / -1; } }
 .divlog { display: grid; }
+.year-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.year-chips button { padding: 4px 12px; border-radius: 980px; font-size: 13px; }
+.year-chips button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+#hDivYears .year-chips { margin: 2px 0 6px; }
 .dl-row { display: grid; grid-template-columns: 52px minmax(0,1fr) 96px; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; font-variant-numeric: tabular-nums; }
 .dl-row:first-child { border-top: 0; }
 .dl-row .m { font-weight: 600; }

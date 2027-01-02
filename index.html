@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="app.css?v=202701021239">
+<link rel="stylesheet" href="app.css?v=202701021304">
 </head>
 <body>
 <header>
@@ -280,6 +280,7 @@
     </div>
     <div class="field" id="hDivLogField">
       <label>배당 기록 <span class="muted">(배당락일에 갖고 있던 수량으로 예상 · 입금액을 넣으면 그 금액으로)</span></label>
+      <div id="hDivYears"></div>
       <div id="hDivLog" class="divlog"></div>
     </div>
     <div class="row">
@@ -298,7 +299,7 @@
 </dialog>
 
 <div id="toast"></div>
-<script type="module" src="app.js?v=202701021239"></script>
+<script type="module" src="app.js?v=202701021304"></script>
 <script>
 (()=>{const b=document.getElementById("sysBtn"),m=document.getElementById("sysMenu");if(!b||!m)return;
 const set=o=>{m.hidden=!o;b.setAttribute("aria-expanded",String(o));if(o)(m.querySelector("[aria-current]")||m.querySelector("a")).focus()};
